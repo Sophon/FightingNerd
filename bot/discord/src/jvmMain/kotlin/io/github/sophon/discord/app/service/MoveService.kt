@@ -153,7 +153,10 @@ internal class MoveServiceImpl(
                         val followupListResponse = moveList
                             .filter { move ->
                                 val isFollowedByPlus = (move.input.getOrNull(normalizedPrefix.length) == '+')
-                                move.input.startsWith(normalizedPrefix, ignoreCase = true) && isFollowedByPlus.not()
+                                val normalizedPrefixWithHeat = "H.$normalizedPrefix"
+                                val startsWithPrefix = move.input.startsWith(normalizedPrefix, ignoreCase = true)
+                                        || move.input.startsWith(normalizedPrefixWithHeat, ignoreCase = true)
+                                 startsWithPrefix && isFollowedByPlus.not()
                             }
                             .toListResponse(
                                 character = character,
