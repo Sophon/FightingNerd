@@ -2,7 +2,7 @@
 
 ## High prio
 
-- RevenueCat version bump
+- 
 
 ## Low prio
 
@@ -14,7 +14,6 @@
   - Wavu 
     - T7
   - DustLoop
-    - GG Xrd
     - DNF Duel
   - SuperCombo
     - [UMvC3](https://wiki.supercombo.gg/w/Ultimate_Marvel_vs_Capcom_3)
