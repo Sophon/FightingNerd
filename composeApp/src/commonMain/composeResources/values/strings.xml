@@ -83,6 +83,8 @@
     <string name="move_list_char_short_hop_height">Short Hop Height</string>
     <string name="move_list_char_full_hop_height">Full Hop Height</string>
     <string name="move_list_char_double_jump_height">Double Jump Height</string>
+    <string name="move_list_char_trait">Trait</string>
+    <string name="move_list_char_vorpal_trait">Vorpal Trait</string>
 
     <string name="quiz_frame_dat_label_startup">Startup</string>
     <string name="quiz_frame_dat_label_on_block">OB</string>

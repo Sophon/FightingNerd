@@ -1,5 +1,9 @@
 # BOT CHANGELOG
 
+## [v17.13.0] - TODO
+- `strings` - fixed command not displaying moves starting with Heat prefix
+- `char` - add Trait and Vorpal Trait to Uni
+
 ## [v17.12.0] - 2026-11-24
 - missing permissions - bot whispers to the user with permissions it needs
 
