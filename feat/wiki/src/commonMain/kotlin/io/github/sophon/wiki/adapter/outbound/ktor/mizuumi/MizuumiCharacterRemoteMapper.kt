@@ -1,6 +1,7 @@
 package io.github.sophon.wiki.adapter.outbound.ktor.mizuumi
 
 import io.github.sophon.core.util.cleanHtmlOrNull
+import io.github.sophon.core.util.toClickable
 import io.github.sophon.wiki.model.Character
 import io.github.sophon.wiki.model.CharacterGameProperties
 import io.github.sophon.wiki.model.CharacterId
@@ -81,8 +82,8 @@ private fun UniCharacterDto.toGameProperties(game: Game): CharacterGamePropertie
             bDashThrowInvulEnd = bDashThrowInvulEnd?.cleanHtmlOrNull(),
             throwWidth = throwWidth?.cleanHtmlOrNull(),
             throwRange = throwRange?.cleanHtmlOrNull(),
-            trait = trait?.cleanHtmlOrNull()?.formatBulletPoints(),
-            vorpalTrait = vorpalTrait?.cleanHtmlOrNull()?.formatBulletPoints(),
+            trait = trait?.cleanHtmlOrNull()?.toClickable(wikiBaseUrl = game.wiki.url)?.formatBulletPoints(),
+            vorpalTrait = vorpalTrait?.cleanHtmlOrNull()?.toClickable(wikiBaseUrl = game.wiki.url)?.formatBulletPoints(),
         )
 
         else -> null

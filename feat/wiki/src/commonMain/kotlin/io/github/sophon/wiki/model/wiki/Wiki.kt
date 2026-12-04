@@ -36,7 +36,7 @@ sealed class Wiki(
     data object Mizuumi : Wiki(
         id = "mizuumi",
         displayName = "Mizuumi Wiki",
-        url = "https://mizuumi.wiki",
+        url = "https://mizuumi.wiki/w",
         iconUrl = "https://mizuumi.wiki/mizulogo.png?1fe5d",
         color = MIZUUMI_TEAL,
     )

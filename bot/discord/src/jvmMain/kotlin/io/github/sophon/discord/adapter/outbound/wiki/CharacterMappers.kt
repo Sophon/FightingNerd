@@ -205,6 +205,8 @@ private fun Uni2CharProperties.toFieldList(): List<BotResponse.Field> {
     val fieldList = listOfNotNull(
         fieldOf("Prejump", jumpStartup.toFrames()),
         fieldOf("Backdash", backdash),
+        fieldOf("Trait", trait),
+        fieldOf("Vorpal Trait", vorpalTrait),
     )
 
     return fieldList
