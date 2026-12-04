@@ -83,7 +83,7 @@ kotlin {
     }
 }
 
-val featureVersion = "3.0.0"
+val featureVersion = "3.0.1"
 buildkonfig {
     packageName = "io.github.sophon.wiki"
 
