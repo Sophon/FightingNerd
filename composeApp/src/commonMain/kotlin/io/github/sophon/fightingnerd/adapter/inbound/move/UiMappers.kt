@@ -46,7 +46,9 @@ import fightingnerd.composeapp.generated.resources.move_list_char_max_run_speed
 import fightingnerd.composeapp.generated.resources.move_list_char_prejump
 import fightingnerd.composeapp.generated.resources.move_list_char_short_hop_height
 import fightingnerd.composeapp.generated.resources.move_list_char_throw_dmg
+import fightingnerd.composeapp.generated.resources.move_list_char_trait
 import fightingnerd.composeapp.generated.resources.move_list_char_umo
+import fightingnerd.composeapp.generated.resources.move_list_char_vorpal_trait
 import fightingnerd.composeapp.generated.resources.move_list_char_weight
 import fightingnerd.composeapp.generated.resources.move_list_field_damage
 import fightingnerd.composeapp.generated.resources.move_list_field_guard
@@ -346,6 +348,8 @@ private fun uni2Fields(hp: String?, umo: List<String>, props: Uni2CharProperties
         MoveListState.Field(Res.string.move_list_char_prejump, props.jumpStartup),
         MoveListState.Field(Res.string.move_list_char_backdash, backdashValue),
         MoveListState.Field(Res.string.move_list_char_umo, umo.toUmoValue()),
+        MoveListState.Field(Res.string.move_list_char_trait, props.trait?.stripMarkdownLinks()),
+        MoveListState.Field(Res.string.move_list_char_vorpal_trait, props.vorpalTrait?.stripMarkdownLinks()),
     )
     return fields
 }
