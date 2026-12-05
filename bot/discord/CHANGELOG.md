@@ -1,6 +1,9 @@
 # BOT CHANGELOG
 
-## [v17.13.0] - TODO
+## [v17.13.0] - 2026-12-05
+- temporary workaround for Kord exception log filter via Logback
+
+## [v17.13.0] - 2026-12-04
 - `strings` - fixed command not displaying moves starting with Heat prefix
 - `char` - add Trait and Vorpal Trait to Uni
 
