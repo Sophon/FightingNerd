@@ -1,0 +1,15 @@
+<!-- TODO: temporary - Kord message_snapshots workaround -->
+<configuration>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <filter class="io.github.sophon.discord.adapter.inbound.kord.KordMessageSnapshotLogFilter" />
+
+        <target>System.err</target>
+        <encoder>
+            <pattern>[%thread] %-5level %logger - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE" />
+    </root>
+</configuration>
