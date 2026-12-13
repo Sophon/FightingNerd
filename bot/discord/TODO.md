@@ -2,7 +2,7 @@
 
 ## High prio
 
-- `character` and maybe other params - shorten
+- `MEDIA` should be properly categorized under the game, not under Others
 
 ## Low prio
 
