@@ -125,7 +125,8 @@ internal fun permissionsEmbed(
         value = "- **View Channels**\n" +
                 "- **Send Messages**\n" +
                 "- **Embed Links**\n" +
-                "- **Read Message History**",
+                "- **Read Message History**\n" +
+                "- **Use Application Commands**",
     )
 
     mandatoryField(
