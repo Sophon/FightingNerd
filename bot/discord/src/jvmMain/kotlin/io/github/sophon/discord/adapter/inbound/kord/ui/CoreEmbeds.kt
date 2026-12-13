@@ -37,17 +37,23 @@ internal fun errorEmbed(
 
     mandatoryField(
         name = "Frame Data",
-        value = commandRegistry.mention(Command.Fd),
+        value = "**${commandRegistry.mention(Command.Fd)}**",
     )
 
     mandatoryField(
         name = "Character Names",
-        value = commandRegistry.mention(Command.Alias),
+        value = "**${commandRegistry.mention(Command.Alias)}**",
     )
 
     mandatoryField(
         name = "Other",
-        value = "${commandRegistry.mention(Command.Help)} | ${commandRegistry.mention(Command.Commands)}",
+        value = "**${commandRegistry.mention(Command.Help)}** | **${commandRegistry.mention(Command.Commands)}**",
+        inline = false,
+    )
+
+    mandatoryField(
+        name = "↑↑↑",
+        value = "*If not clickable, the config is wrong. Use* **${commandRegistry.mention(Command.Permissions)}**",
         inline = false,
     )
 
