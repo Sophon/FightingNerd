@@ -129,9 +129,9 @@ internal fun permissionsEmbed(
     )
 
     mandatoryField(
-        name = "Optional:",
-        value = "- Send Messages in Threads\n" +
-                "- User External Emojis\n"
+        name = "Recommended:",
+        value = "- Use External Emojis\n" +
+                "- Send Messages in Threads\n"
     )
 
     featureFooter(dataSource)
