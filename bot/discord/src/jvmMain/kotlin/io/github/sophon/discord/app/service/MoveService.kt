@@ -62,7 +62,8 @@ internal class MoveServiceImpl(
                     .flatMap { moveList ->
                         val move = moveList.findMove(game = character.game, moveQuery = moveQuery)
                         val foundMoveResult = if (move == null) {
-                            val string = "MOVE: $moveQuery (char: ${characterQuery.uppercase()}, ${character.game.id})"
+                            val string = "move: ${moveQuery.uppercase()} | char: ${characterQuery.removeGameId().uppercase()} " +
+                                    "@ ${character.game.id}"
                             Result.Error(BotError.UnknownMove(string))
                         } else {
                             Result.Success(move)
@@ -73,7 +74,7 @@ internal class MoveServiceImpl(
             }
             .mapError { error ->
                 if (error is BotError.UnknownCharacter) {
-                    BotError.UnknownCharacter("char: ${characterQuery.uppercase()}; move: $moveQuery")
+                    BotError.UnknownCharacter("char: ${characterQuery.uppercase()} | move: ${moveQuery.uppercase()}")
                 } else {
                     error
                 }
@@ -439,5 +440,9 @@ internal class MoveServiceImpl(
         }
 
         return emoji
+    }
+
+    private fun String.removeGameId(): String {
+        return this.substringBefore("::")
     }
 }
