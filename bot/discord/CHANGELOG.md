@@ -2,6 +2,7 @@
 
 ## [v17.14.0] - 2026-12-1
 - tweak error embeds
+- `permissions` - add "Use Application Commands" permission
 
 ## [v17.13.0] - 2026-12-05
 - temporary workaround for Kord exception log filter via Logback
