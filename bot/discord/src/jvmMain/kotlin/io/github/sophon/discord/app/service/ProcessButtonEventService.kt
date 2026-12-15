@@ -83,9 +83,6 @@ internal class ProcessButtonEventService(
         return remaining
     }
 
-    /**
-     * Stats are best-effort - a failed record is logged by the stats feature and never fails the response.
-     */
     private suspend fun recordUsage(
         command: Command,
         result: Result<BotResponse, BotError>,
