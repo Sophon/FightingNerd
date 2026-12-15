@@ -21,6 +21,7 @@ class MediaServiceTest {
         )
         val expected = Result.Success(
             MediaResponse.VideoMediaResponse(
+                game = move.game,
                 characterName = "Jin",
                 input = "1,2",
                 videoUrl = JAB_VIDEO_URL,
@@ -45,6 +46,7 @@ class MediaServiceTest {
         )
         val expected = Result.Success(
             MediaResponse.ImagesMediaResponse(
+                game = move.game,
                 characterName = "Jin",
                 input = "1,2",
                 url = "https://wavu.wiki/t/Jin",
@@ -67,6 +69,7 @@ class MediaServiceTest {
         val move = moveResponse(input = "1,2").copy(imageList = listOf(JAB_IMAGE_URL))
         val expected = Result.Success(
             MediaResponse.ImagesMediaResponse(
+                game = move.game,
                 characterName = "Jin",
                 input = "1,2",
                 url = "https://wavu.wiki/t/Jin",
