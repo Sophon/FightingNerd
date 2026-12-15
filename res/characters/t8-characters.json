@@ -24,7 +24,7 @@
       "id": "armor-king",
       "displayName": "Armor King",
       "wavuName": "Armor King",
-      "aliasList": ["ak", "aking", "armorking"],
+      "aliasList": ["ak", "aking", "armorking", "amk"],
       "images": {
         "portrait": "https://tekkenwarehouse.com/wp-content/uploads/2025/10/T_UI_CS_Character_Thumb_Selected_knk.png",
         "full": "https://tekkenwarehouse.com/wp-content/uploads/2025/10/T_UI_CS_Character_Thumb_Selected_knk.png"

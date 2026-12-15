@@ -19,6 +19,7 @@ internal class MediaServiceImpl(
                 when {
                     (move.videoUrl != null) -> {
                         MediaResponse.VideoMediaResponse(
+                            game = move.game,
                             characterName = move.characterName,
                             input = move.input,
                             videoUrl = move.videoUrl,
@@ -27,6 +28,7 @@ internal class MediaServiceImpl(
                     }
                     move.hitboxImageList.isNotEmpty() -> {
                         MediaResponse.ImagesMediaResponse(
+                            game = move.game,
                             characterName = move.characterName,
                             input = move.input,
                             url = move.characterUrl,
@@ -36,6 +38,7 @@ internal class MediaServiceImpl(
                     }
                     move.imageList.isNotEmpty() -> {
                         MediaResponse.ImagesMediaResponse(
+                            game = move.game,
                             characterName = move.characterName,
                             input = move.input,
                             url = move.characterUrl,

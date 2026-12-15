@@ -2,10 +2,9 @@
 
 ## High prio
 
-- `character` and maybe other params - shorten
-
 ## Low prio
 
+- `help` - *wrong move* bullet point
 - `DragDown` - char embed should have the image as avatar, not main image
 - Mizuumi
   - Pokemon CC

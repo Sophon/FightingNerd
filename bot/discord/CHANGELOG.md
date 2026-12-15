@@ -1,8 +1,12 @@
 # BOT CHANGELOG
 
-## [v17.14.0] - 2026-12-1
+## [v17.15.0] - 2026-12-15
+- stats - fixed `MEDIA` not carrying the game
+- tweak error embed `PERMISSIONS` mention
+
+## [v17.14.0] - 2026-12-01
 - tweak error embeds
-- `permissions` - add "Use Application Commands" permission
+- `PERMISSIONS` - add "Use Application Commands" permission
 
 ## [v17.13.0] - 2026-12-05
 - temporary workaround for Kord exception log filter via Logback
