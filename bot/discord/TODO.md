@@ -2,9 +2,6 @@
 
 ## High prio
 
-- Error - the `permissions` command example should be @ and not slash
-  - slash won't work if the commands above aren't clickable
-
 ## Low prio
 
 - `help` - *wrong move* bullet point

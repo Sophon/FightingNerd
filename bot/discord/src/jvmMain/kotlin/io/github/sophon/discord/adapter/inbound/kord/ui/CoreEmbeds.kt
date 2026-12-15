@@ -52,8 +52,8 @@ internal fun errorEmbed(
     )
 
     mandatoryField(
-        name = "↑↑↑",
-        value = "*If not clickable, the config is wrong. Use* **${commandRegistry.mention(Command.Permissions)}**",
+        name = "↑↑↑ **CLICK THESE** ↑↑↑",
+        value = "*If not clickable, the config is wrong. Use* `@bot permissions`",
         inline = false,
     )
 
