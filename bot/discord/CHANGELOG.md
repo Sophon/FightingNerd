@@ -1,6 +1,9 @@
 # BOT CHANGELOG
 
-## [v17.14.0] - 2026-12-1
+## [v17.15.0] - 2026-12-15
+- stats - fixed `MEDIA` not carrying the game
+
+## [v17.14.0] - 2026-12-01
 - tweak error embeds
 - `permissions` - add "Use Application Commands" permission
 
