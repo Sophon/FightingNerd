@@ -109,6 +109,15 @@
       }
     },
     {
+      "id": "ken-draken-ryuguji",
+      "displayName": "Ken Draken Ryuguji",
+      "aliasList": ["ken", "draken", "ryuguji"],
+      "images": {
+        "portrait": "https://dreamcancel.com/w/images/thumb/e/e5/FF_COTW_Ken_Draken_Ryuguji_Icon.png/57px-FF_COTW_Ken_Draken_Ryuguji_Icon.png",
+        "full": "https://dreamcancel.com/w/images/thumb/3/34/FF_COTW_Draken_Profile.png/300px-FF_COTW_Draken_Profile.png"
+      }
+    },
+    {
       "id": "ken-masters",
       "displayName": "Ken Masters",
       "aliasList": ["km", "ken", "masters"],
@@ -163,12 +172,30 @@
       }
     },
     {
+      "id": "laocorn-gaudeamus",
+      "displayName": "Laocorn Gaudeamus",
+      "aliasList": ["lao", "laocorn", "gaudeamus"],
+      "images": {
+        "portrait": "https://dreamcancel.com/w/images/thumb/3/3c/FF_COTW_Laocorn_Icon.png/57px-FF_COTW_Laocorn_Icon.png",
+        "full": "https://dreamcancel.com/w/images/thumb/6/6e/FF_COTW_Laocorn_Profile.png/300px-FF_COTW_Laocorn_Profile.png"
+      }
+    },
+    {
       "id": "mai-shiranui",
       "displayName": "Mai Shiranui",
       "aliasList": ["ms", "mai", "shiranui"],
       "images": {
         "portrait": "https://dreamcancel.com/w/images/thumb/b/bf/FF_COTW_Mai_Icon.png/75px-FF_COTW_Mai_Icon.png",
         "full": "https://dreamcancel.com/w/images/thumb/4/44/COTW_Mai_Profile.png/300px-COTW_Mai_Profile.png"
+      }
+    },
+    {
+      "id": "manjiro-mikey-sano",
+      "displayName": "Manjiro Mikey Sano",
+      "aliasList": ["manjiro", "mikey", "sano"],
+      "images": {
+        "portrait": "https://dreamcancel.com/w/images/thumb/9/9a/FF_COTW_Manjiro_Mikey_Sano_Icon.png/57px-FF_COTW_Manjiro_Mikey_Sano_Icon.png",
+        "full": "https://dreamcancel.com/w/images/thumb/9/94/FF_COTW_Mikey_Profile.png/300px-FF_COTW_Mikey_Profile.png"
       }
     },
     {
@@ -278,6 +305,12 @@
         "portrait": "https://dreamcancel.com/w/images/thumb/2/28/FF_COTW_Krauser_Icon.png/75px-FF_COTW_Krauser_Icon.png",
         "full": "https://dreamcancel.com/w/images/thumb/9/95/FF_COTW_Wolfgang_Krauser_Profile.webp/300px-FF_COTW_Wolfgang_Krauser_Profile.webp.png"
       }
+    },
+    {
+      "id": "reina",
+      "displayName": "Reina",
+      "wavuName": "Reina",
+      "aliasList": ["rei"]
     }
   ]
 }
