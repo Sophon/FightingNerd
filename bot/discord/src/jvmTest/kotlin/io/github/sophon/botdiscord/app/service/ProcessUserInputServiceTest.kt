@@ -180,6 +180,49 @@ class ProcessUserInputServiceTest {
     }
 
     @Test
+    fun `edited move choice label is read as its input`() = runTest {
+        // given
+        val label = "1+2 ___________ [ i19 | +15d | -4 | - ] ----- Uninstall "
+        val fixture = RouterFixture(moveService = FakeMoveService(frameDataResult = Result.Success(df1)))
+        val service = ProcessUserInputService(commandRouterService = fixture.router)
+
+        // when
+        service(interaction(command = "fd", argumentMap = mapOf("character" to "jin::Tekken_8", "move" to label)))
+
+        // then
+        assertThat(fixture.callList).containsExactly("findFrameData(jin::Tekken_8 1+2)")
+    }
+
+    @Test
+    fun `edited label of a long move input without fill is read as its input`() = runTest {
+        // given
+        val label = "f,F+1+2 (during Heat)  [ i12 | +8 | -9 | - ] "
+        val fixture = RouterFixture(moveService = FakeMoveService(frameDataResult = Result.Success(df1)))
+        val service = ProcessUserInputService(commandRouterService = fixture.router)
+
+        // when
+        service(interaction(command = "fd", argumentMap = mapOf("character" to "jin::Tekken_8", "move" to label)))
+
+        // then
+        assertThat(fixture.callList).containsExactly("findFrameData(jin::Tekken_8 f,F+1+2 (during Heat))")
+    }
+
+    @Test
+    fun `label-like text outside a move argument stays as typed`() = runTest {
+        // given
+        val feedback = "1+2 ___ [ i19 ] is off by one"
+        val expected = UserRequest.Source(username = USERNAME, id = USER_ID, channelId = CHANNEL_ID, serverName = "")
+        val fixture = RouterFixture()
+        val service = ProcessUserInputService(commandRouterService = fixture.router)
+
+        // when
+        service(interaction(command = "feedback", argumentMap = mapOf("feedback" to feedback)))
+
+        // then
+        assertThat(fixture.callList).containsExactly("forwardFeedback($feedback, $expected)")
+    }
+
+    @Test
     fun `blank arguments are left out`() = runTest {
         // given
         val fixture = RouterFixture()
