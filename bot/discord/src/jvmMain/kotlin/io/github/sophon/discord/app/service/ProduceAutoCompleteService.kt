@@ -3,6 +3,8 @@ package io.github.sophon.discord.app.service
 import io.github.sophon.core.architecture.Result
 import io.github.sophon.core.architecture.flatMap
 import io.github.sophon.core.util.stripMarkdownLinks
+import io.github.sophon.discord.AUTOCOMPLETE_MOVE_FILL_CHAR
+import io.github.sophon.discord.AUTOCOMPLETE_MOVE_FRAME_DATA_START
 import io.github.sophon.discord.app.model.discord.AutocompleteChoice
 import io.github.sophon.discord.app.model.discord.EncodedCharacter
 import io.github.sophon.discord.app.model.discord.Command
@@ -164,8 +166,8 @@ internal class ProduceAutoCompleteService(
             .joinToString(" | ") { it.value.formatForAutoComplete() }
 
         val rawName = buildString {
-            append("$input ".padEnd(COLUMN_MAX_GAP_L, FILL_CHAR))
-            append(" [ $frameData ] ")
+            append("$input ".padEnd(COLUMN_MAX_GAP_L, AUTOCOMPLETE_MOVE_FILL_CHAR))
+            append("$AUTOCOMPLETE_MOVE_FRAME_DATA_START$frameData ] ")
 
             if (moveName.isNullOrBlank().not()) {
                 repeat(5) { append("-") }
@@ -206,7 +208,6 @@ internal class ProduceAutoCompleteService(
 
 
 private const val COLUMN_MAX_GAP_L = 15
-private const val FILL_CHAR = '_'
 private const val DISCORD_CHOICE_MAX_LENGTH = 100
 private const val ELLIPSIS = "..."
 private const val CHOICE_FIELD_COUNT = 4

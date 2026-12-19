@@ -57,3 +57,5 @@ internal const val RNG_DONATION_PCT_FEEDBACK = 20
 internal const val NUMBER_OF_CONCURRENT_REQUEST = 3
 
 internal const val AUTOCOMPLETE_VALUE_DELIMITER = "::"
+internal const val AUTOCOMPLETE_MOVE_FILL_CHAR = '_'
+internal const val AUTOCOMPLETE_MOVE_FRAME_DATA_START = " [ "
