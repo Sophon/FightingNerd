@@ -2,6 +2,8 @@ package io.github.sophon.discord.app.service
 
 import io.github.sophon.core.architecture.Result
 import io.github.sophon.core.util.normalizeWhiteSpace
+import io.github.sophon.discord.AUTOCOMPLETE_MOVE_FILL_CHAR
+import io.github.sophon.discord.AUTOCOMPLETE_MOVE_FRAME_DATA_START
 import io.github.sophon.discord.app.model.BotError
 import io.github.sophon.discord.app.model.UserRequest
 import io.github.sophon.discord.app.model.discord.Command
@@ -54,7 +56,7 @@ internal class ProcessUserInputService(
         discordCommandInteraction: DiscordCommandInteraction,
     ): Result<BotResponse, BotError> {
         val command = Command.fromId(discordCommandInteraction.command)
-        val query = discordCommandInteraction.argumentMap.toQuery()
+        val query = discordCommandInteraction.argumentMap.toQuery(command)
         val userRequest = UserRequest(
             command = command,
             query = query,
@@ -89,15 +91,38 @@ internal class ProcessUserInputService(
         return mention
     }
 
-    private fun Map<String, String>.toQuery(): String {
+    private fun Map<String, String>.toQuery(command: Command?): String {
+        val moveArgumentNameList = command?.argumentList.orEmpty()
+            .filter { it.autoCompleteType == Command.Argument.AutoCompleteType.Move }
+            .map { it.name }
+        val decodedMap = mapValues { (name, value) ->
+            val argumentValue = if (name in moveArgumentNameList) {
+                value.decodeMoveLabel()
+            } else {
+                value
+            }
+            argumentValue
+        }
         // character goes first, the wiki resolves the character before the move
-        val orderedValueList = (listOfNotNull(get(ARG_CHARACTER)) + filterKeys { it != ARG_CHARACTER }.values)
+        val orderedValueList = (listOfNotNull(decodedMap[ARG_CHARACTER]) + decodedMap.filterKeys { it != ARG_CHARACTER }.values)
         val query = orderedValueList
             .filter { it.isNotBlank() }
             .joinToString(" ")
             .normalizeWhiteSpace()
             .trim()
         return query
+    }
+
+    // a choice edited after picking it (e.g. a trailing space) arrives as its label, not its value
+    private fun String.decodeMoveLabel(): String {
+        val decoded = if (contains(AUTOCOMPLETE_MOVE_FRAME_DATA_START)) {
+            substringBefore(AUTOCOMPLETE_MOVE_FRAME_DATA_START)
+                .trimEnd(AUTOCOMPLETE_MOVE_FILL_CHAR)
+                .trim()
+        } else {
+            this
+        }
+        return decoded
     }
 }
 
