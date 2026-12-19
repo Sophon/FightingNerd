@@ -1,5 +1,8 @@
 # BOT CHANGELOG
 
+## [v17.15.0] - 2026-12-19
+- fixed bug where autocomplete would use its label instead of value
+
 ## [v17.15.0] - 2026-12-15
 - stats - fixed `MEDIA` not carrying the game
 - tweak error embed `PERMISSIONS` mention
