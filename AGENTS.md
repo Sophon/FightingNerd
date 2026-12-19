@@ -132,9 +132,8 @@ Kord based. Hosted on cloud via Fly.io (`fly.toml`)
   6. trigger a workflow for release - `deploy-bot-immediate` or `deploy-bot-scheduled`
   7. in other words, each commit in the release branch is a release
   - the steps above are handled by `scripts/botRelease.sh` or `scripts/appRelease.sh`
-    - bot release takes version name (including the starting `v`) and then immediate or scheduled
-    - immediate creates a release immediately
-    - scheduled creates a release at 0200 UTC
+    - both take the version name (including the starting `v`) and ask you to type `RELEASE` to confirm
+    - bot release always deploys immediately
 - each merge requests requires
   - successful pass of all tests
   - successful detekt
