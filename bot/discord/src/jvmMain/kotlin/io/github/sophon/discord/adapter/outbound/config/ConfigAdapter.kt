@@ -1,6 +1,6 @@
 package io.github.sophon.discord.adapter.outbound.config
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.Result
 import io.github.sophon.core.architecture.flatMap
 import io.github.sophon.core.architecture.map
@@ -21,6 +21,8 @@ internal class ConfigAdapter(
     private val json: Json,
     private val configPath: String = CONFIG_PATH,
 ): LoadConfigPort {
+    private val logger = KotlinLogging.logger {}
+
     private var discordConfig: DiscordConfig? = null
 
     override suspend fun load(): Result<DiscordConfig, BotError> {
@@ -36,7 +38,7 @@ internal class ConfigAdapter(
     override suspend fun download(): Result<DiscordConfig, BotError> {
         val cachedConfig = discordConfig
         val remoteConfigResult = fetchRemoteConfig()
-            .onError { error -> Napier.w(tag = TAG) { "Config download failed: $error" } }
+            .onError { error -> logger.warn { "Config download failed: $error" } }
 
         val result = when {
             remoteConfigResult is Result.Success -> remoteConfigResult
@@ -80,11 +82,6 @@ internal class ConfigAdapter(
     private fun Exception.toErrorMessage(path: String): String {
         val message = "${this.message}: $path"
         return message
-    }
-
-
-    private companion object {
-        const val TAG = "ConfigAdapter"
     }
 }
 

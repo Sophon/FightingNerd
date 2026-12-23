@@ -5,13 +5,15 @@ import dev.kord.rest.builder.component.ActionRowComponentBuilder
 import dev.kord.rest.builder.component.ButtonBuilder
 import dev.kord.rest.builder.component.actionRow
 import dev.kord.rest.builder.message.MessageBuilder
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.discord.EMBED_MAX_BUTTONS
 import io.github.sophon.discord.EMBED_MAX_BUTTON_ACTION_LENGTH
 import io.github.sophon.discord.app.model.discord.DiscordButton
 import io.github.sophon.discord.app.model.response.BotResponse
 
 internal class DiscordButtonBuilder {
+    private val logger = KotlinLogging.logger {}
+
     fun createResponseButtons(
         messageBuilder: MessageBuilder,
         buttonSet: BotResponse.ButtonSet,
@@ -77,14 +79,9 @@ internal class DiscordButtonBuilder {
             ButtonBuilder.InteractionButtonBuilder(ButtonStyle.Primary, customId)
                 .apply { this.label = label }
         } else {
-            Napier.e(tag = TAG) { "custom_id exceeds Discord limit: ${customId.length}" }
+            logger.error { "custom_id exceeds Discord limit: ${customId.length}" }
             null
         }
         return buttonBuilder
-    }
-
-
-    private companion object {
-        const val TAG = "DiscordButtonBuilder"
     }
 }

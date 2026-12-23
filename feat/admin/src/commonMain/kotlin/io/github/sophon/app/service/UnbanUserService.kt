@@ -1,6 +1,6 @@
 package io.github.sophon.app.service
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.UnbanUserUseCase
 import io.github.sophon.app.outPort.AdminListPort
 import io.github.sophon.app.outPort.BanPort
@@ -16,6 +16,8 @@ internal class UnbanUserService(
     private val adminListPort: AdminListPort,
     private val banPort: BanPort,
 ): UnbanUserUseCase {
+    private val logger = KotlinLogging.logger {}
+
     override suspend fun invoke(unbanRequest: UnbanRequest): EmptyResult<AdminError> {
         if (adminListPort.isAdmin(unbanRequest.issuerId).not()) {
             return Result.Error(AdminError.PermissionDenied)
@@ -23,13 +25,8 @@ internal class UnbanUserService(
 
         val result = banPort.unban(unbanRequest.offenderId)
             .mapError { error -> AdminError.Database(error) }
-            .onSuccess { Napier.i(tag = TAG) { "Unbanned ${unbanRequest.offenderId}" } }
-            .onError { error -> Napier.e(tag = TAG) { "${unbanRequest.offenderId}: $error" } }
+            .onSuccess { logger.info { "Unbanned ${unbanRequest.offenderId}" } }
+            .onError { error -> logger.error { "${unbanRequest.offenderId}: $error" } }
         return result
-    }
-
-
-    private companion object {
-        const val TAG = "UnbanUserService"
     }
 }

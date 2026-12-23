@@ -1,13 +1,14 @@
-<!-- TODO: temporary - Kord message_snapshots workaround -->
 <configuration>
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
-        <filter class="io.github.sophon.discord.adapter.inbound.kord.KordMessageSnapshotLogFilter" />
-
         <target>System.err</target>
         <encoder>
             <pattern>[%thread] %-5level %logger - %msg%n</pattern>
         </encoder>
     </appender>
+
+    <!-- INFO by default - production never changes it, jvmRun sets DEBUG -->
+    <!-- only applies our code - libraries (Kord, Ktor) stay at root's INFO, they flood at DEBUG -->
+    <logger name="io.github.sophon" level="${LOG_LEVEL:-INFO}" />
 
     <root level="INFO">
         <appender-ref ref="CONSOLE" />

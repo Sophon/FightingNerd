@@ -1,6 +1,6 @@
 package io.github.sophon.wiki.adapter.outbound.sqldelight
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KLogger
 import io.github.sophon.core.architecture.DataError
 import io.github.sophon.core.architecture.EmptyResult
 import io.github.sophon.core.architecture.Result
@@ -8,11 +8,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
 
-/**
- * Runs [write] on [databaseWriteDispatcher] - the port only sees [DataError.Local], so the exception is logged here.
- */
 internal suspend fun runDatabaseWrite(
-    tag: String,
+    logger: KLogger,
     description: String,
     write: () -> Unit,
 ): EmptyResult<DataError.Local> {
@@ -21,7 +18,7 @@ internal suspend fun runDatabaseWrite(
             write()
             Result.Success(Unit)
         } catch (e: Exception) {
-            Napier.e(throwable = e, tag = tag) { "$description failed" }
+            logger.error(e) { "$description failed" }
             Result.Error(DataError.Local.UNKNOWN)
         }
     }

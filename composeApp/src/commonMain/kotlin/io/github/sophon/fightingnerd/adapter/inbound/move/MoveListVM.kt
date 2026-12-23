@@ -2,7 +2,7 @@ package io.github.sophon.fightingnerd.adapter.inbound.move
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.Result
 import io.github.sophon.core.architecture.onError
 import io.github.sophon.core.architecture.onSuccess
@@ -59,6 +59,8 @@ internal class MoveListVM(
     private val requestReviewUseCase: RequestReviewUseCase,
     private val shareImageUseCase: ShareImageUseCase,
 ): ViewModel() {
+    private val logger = KotlinLogging.logger {}
+
     private val _state = MutableStateFlow(MoveListState())
     private val _fullMoveList = MutableStateFlow(MoveCache.EMPTY)
     private val _downloadProgress = MutableStateFlow<Int?>(null)
@@ -195,7 +197,7 @@ internal class MoveListVM(
         viewModelScope.launch {
             wipeMediaUseCase(gameId = gameId, characterId = characterId)
                 .onError { error ->
-                    Napier.e(tag = TAG) { "onWipeMedia: $error" }
+                    logger.error { "onWipeMedia: $error" }
                     overlayService.show(error)
                 }
         }
@@ -226,7 +228,7 @@ internal class MoveListVM(
         viewModelScope.launch {
             shareImageUseCase(pngBytes = pngBytes, fileName = "move_$moveId.png")
                 .onError { error ->
-                    Napier.e(tag = TAG) { "onShareCaptured ($moveId): $error" }
+                    logger.error { "onShareCaptured ($moveId): $error" }
                     overlayService.show(error)
                 }
         }
@@ -281,7 +283,7 @@ internal class MoveListVM(
                             }
                         }
                         .onError { error ->
-                            Napier.e(tag = TAG) { "loadData: $error" }
+                            logger.error { "loadData: $error" }
                             overlayService.show(error)
                         }
                 }
@@ -297,7 +299,7 @@ internal class MoveListVM(
                 }
             }
             .onError { error ->
-                Napier.e(tag = TAG) { "loadMoveFiltersFor ($gameId): $error" }
+                logger.error { "loadMoveFiltersFor ($gameId): $error" }
                 overlayService.show(error)
             }
     }
@@ -330,7 +332,7 @@ internal class MoveListVM(
         val groupedMoveList = when (val result = groupMovesUseCase(gameId, moveList)) {
             is Result.Success -> result.data
             is Result.Error -> {
-                Napier.e(tag = TAG) { "groupMoves ($gameId): ${result.error}" }
+                logger.error { "groupMoves ($gameId): ${result.error}" }
                 GroupedMoveList(moveList = moveList, bookmarkList = emptyList())
             }
         }
@@ -380,11 +382,6 @@ internal class MoveListVM(
             else -> prevThumbs
         }
         return positions
-    }
-
-
-    private companion object {
-        const val TAG = "MoveListVM"
     }
 }
 

@@ -1,6 +1,6 @@
 package io.github.sophon.app.service
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.BanUserUseCase
 import io.github.sophon.app.outPort.AdminListPort
 import io.github.sophon.app.outPort.BanPort
@@ -19,6 +19,8 @@ internal class BanUserService(
     private val banPort: BanPort,
     private val clock: Clock,
 ): BanUserUseCase {
+    private val logger = KotlinLogging.logger {}
+
     override suspend fun invoke(banRequest: BanRequest): Result<Ban, AdminError> {
         if (adminListPort.isAdmin(banRequest.issuerId).not()) {
             return Result.Error(AdminError.PermissionDenied)
@@ -36,13 +38,8 @@ internal class BanUserService(
         val result = banPort.ban(ban)
             .map { ban }
             .mapError { error -> AdminError.Database(error) }
-            .onSuccess { Napier.i(tag = TAG) { "${ban.offenderId}: $ban" } }
-            .onError { error -> Napier.e(tag = TAG) { "${banRequest.offenderId}: $error" } }
+            .onSuccess { logger.info { "${ban.offenderId}: $ban" } }
+            .onError { error -> logger.error { "${banRequest.offenderId}: $error" } }
         return result
-    }
-
-
-    private companion object {
-        const val TAG = "BanUserService"
     }
 }

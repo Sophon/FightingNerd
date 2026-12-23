@@ -1,6 +1,6 @@
 package io.github.sophon.discord.adapter.inbound.scheduler
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.onError
 import io.github.sophon.discord.inPort.PostDailyReportUseCase
 import kotlinx.coroutines.CoroutineScope
@@ -12,14 +12,11 @@ internal class ReportScheduler(
     private val coroutineScope: CoroutineScope,
     private val postDailyReportUseCase: PostDailyReportUseCase,
 ) {
+    private val logger = KotlinLogging.logger {}
+
     fun start() {
         scheduler.startDaily { postDailyReportUseCase() }
-            .onEach { result -> result.onError { error -> Napier.e(tag = TAG) { "Daily report failed: $error" } } }
+            .onEach { result -> result.onError { error -> logger.error { "Daily report failed: $error" } } }
             .launchIn(coroutineScope)
-    }
-
-
-    private companion object {
-        const val TAG = "DailyReportScheduler"
     }
 }

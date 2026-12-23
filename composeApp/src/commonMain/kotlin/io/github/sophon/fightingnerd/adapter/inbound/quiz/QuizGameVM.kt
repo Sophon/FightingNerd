@@ -2,7 +2,7 @@ package io.github.sophon.fightingnerd.adapter.inbound.quiz
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.onError
 import io.github.sophon.core.architecture.onSuccess
 import io.github.sophon.fightingnerd.adapter.inbound.coreUi.Dialog
@@ -28,6 +28,8 @@ internal class QuizGameVM(
     private val generateQuestionsUseCase: GenerateQuestionsUseCase,
     private val requestReviewUseCase: RequestReviewUseCase,
 ): ViewModel() {
+    private val logger = KotlinLogging.logger {}
+
     private val _state = MutableStateFlow(QuizGameState())
     val state = _state.asStateFlow()
     private val screenStopWatch = ScreenStopWatch()
@@ -102,7 +104,7 @@ internal class QuizGameVM(
                     _state.update { it.copy(questionList = quizQuestionList) }
                 }
                 .onError { error ->
-                    Napier.e(tag = TAG) { "loadMoveList: $error" }
+                    logger.error { "loadMoveList: $error" }
                     overlayService.show(error)
                 }
 
@@ -137,10 +139,5 @@ internal class QuizGameVM(
             correctAnswerPct = state.value.correctAnswerPct,
         )
         requestReviewUseCase(sessionContext)
-    }
-
-
-    private companion object {
-        const val TAG = "QuizVM"
     }
 }

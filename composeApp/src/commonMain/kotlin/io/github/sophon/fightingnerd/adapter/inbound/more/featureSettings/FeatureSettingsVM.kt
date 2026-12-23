@@ -2,7 +2,7 @@ package io.github.sophon.fightingnerd.adapter.inbound.more.featureSettings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.onError
 import io.github.sophon.core.architecture.onSuccess
 import io.github.sophon.fightingnerd.adapter.inbound.more.toUiFeatureSettingList
@@ -26,6 +26,8 @@ internal class FeatureSettingsVM(
     private val subscribeToGameSettingsUseCase: SubscribeToGameSettingsUseCase,
     private val saveGameSettingsUseCase: SaveGameSettingsUseCase,
 ): ViewModel() {
+    private val logger = KotlinLogging.logger {}
+
     private val _state = MutableStateFlow(FeatureSettingsState())
     val state = _state.asStateFlow()
 
@@ -145,7 +147,7 @@ internal class FeatureSettingsVM(
                     )
                 }
                 .onError { error ->
-                    Napier.e(tag = TAG) { "saveConfiguration: $error" }
+                    logger.error { "saveConfiguration: $error" }
                     overlayService.show(error)
                 }
         }
@@ -159,7 +161,7 @@ internal class FeatureSettingsVM(
                     _state.update { it.copy(currentFeatureList = list, updatedFeatureList = list) }
                 }
                 .onError { error ->
-                    Napier.e(tag = TAG) { error.toString() }
+                    logger.error { error.toString() }
                 }
         }
     }
@@ -176,10 +178,5 @@ internal class FeatureSettingsVM(
         }.toImmutableList()
 
         return result
-    }
-
-
-    companion object {
-        private const val TAG = "FeatureSettingsVM"
     }
 }

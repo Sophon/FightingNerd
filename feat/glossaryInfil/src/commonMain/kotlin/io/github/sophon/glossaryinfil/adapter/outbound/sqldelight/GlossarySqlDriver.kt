@@ -1,7 +1,7 @@
 package io.github.sophon.glossaryinfil.adapter.outbound.sqldelight
 
 import app.cash.sqldelight.db.SqlDriver
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.sqldelight.fingerprint
 import io.github.sophon.core.sqldelight.readStoredFingerprint
 import io.github.sophon.core.sqldelight.storeFingerprint
@@ -32,7 +32,7 @@ internal fun openFingerprintedDriver(
         // the driver has just created the database
         null -> driver.also { it.storeFingerprint(expectedFingerprint) }
         else -> {
-            Napier.i(tag = TAG) { "schema changed - recreating $GLOSSARY_DATABASE_NAME" }
+            logger.info { "schema changed - recreating $GLOSSARY_DATABASE_NAME" }
             driver.close()
             delete()
             open().also { recreatedDriver -> recreatedDriver.storeFingerprint(expectedFingerprint) }
@@ -42,4 +42,4 @@ internal fun openFingerprintedDriver(
 }
 
 
-private const val TAG = "GlossarySqlDriver"
+private val logger = KotlinLogging.logger {}

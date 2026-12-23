@@ -1,6 +1,6 @@
 package io.github.sophon.discord.app.service
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.EmptyResult
 import io.github.sophon.core.architecture.Result
 import io.github.sophon.core.architecture.flatMap
@@ -16,11 +16,13 @@ internal class PostDailyReportService(
     private val statsPort: StatsPort,
     private val postReportPort: PostReportPort,
 ): PostDailyReportUseCase {
+    private val logger = KotlinLogging.logger {}
+
     override suspend fun invoke(): EmptyResult<BotError> {
         val result = statsPort.getLatestReport()
             .flatMap { usageReport ->
                 if (usageReport == null) {
-                    Napier.i(tag = TAG) { "No archived report yet, nothing to post" }
+                    logger.info { "No archived report yet, nothing to post" }
                     Result.Success(Unit)
                 } else {
                     post(usageReport)
@@ -39,10 +41,5 @@ internal class PostDailyReportService(
                 )
             }
         return result
-    }
-
-
-    private companion object {
-        const val TAG = "PostDailyReportService"
     }
 }

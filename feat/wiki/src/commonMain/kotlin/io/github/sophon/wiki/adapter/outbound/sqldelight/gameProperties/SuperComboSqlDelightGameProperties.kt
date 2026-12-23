@@ -1,6 +1,6 @@
 package io.github.sophon.wiki.adapter.outbound.sqldelight.gameProperties
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.wiki.adapter.outbound.sqldelight.LazyWikiDB
 import io.github.sophon.wiki.data.superCombo.Avl_move
 import io.github.sophon.wiki.data.superCombo.Mk1_character
@@ -20,6 +20,8 @@ import io.github.sophon.wiki.model.wiki.Game
 internal class SuperComboSqlDelightGameProperties(
     wikiDatabase: LazyWikiDB,
 ) : SqlDelightGameProperties {
+    private val logger = KotlinLogging.logger {}
+
     private val database by wikiDatabase
 
     override fun saveCharacterProperties(
@@ -52,7 +54,7 @@ internal class SuperComboSqlDelightGameProperties(
                 throw_dmg = properties.throwDmg,
             )
 
-            else -> Napier.w(tag = TAG) { "no table for ${properties::class.simpleName}" }
+            else -> logger.warn { "no table for ${properties::class.simpleName}" }
         }
     }
 
@@ -107,7 +109,7 @@ internal class SuperComboSqlDelightGameProperties(
                 flow = properties.flow,
             )
 
-            else -> Napier.w(tag = TAG) { "no table for ${properties::class.simpleName}" }
+            else -> logger.warn { "no table for ${properties::class.simpleName}" }
         }
     }
 
@@ -148,11 +150,6 @@ internal class SuperComboSqlDelightGameProperties(
             else -> emptyMap()
         }
         return propertiesByMoveRowId
-    }
-
-
-    private companion object {
-        const val TAG = "SuperComboSqlDelightGameProperties"
     }
 }
 

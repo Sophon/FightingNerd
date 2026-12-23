@@ -5,9 +5,8 @@ import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.db.SqlSchema
 import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
 import dev.kord.core.Kord
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.adminModule
-import io.github.sophon.core.architecture.Result
 import io.github.sophon.core.coreModule
 import io.github.sophon.core.featureConfig.model.WikiClientFeature
 import io.github.sophon.core.sqldelight.fingerprint
@@ -31,7 +30,6 @@ import io.github.sophon.discord.adapter.outbound.glossary.GlossaryAdapter
 import io.github.sophon.discord.adapter.outbound.kord.KordPostAdapter
 import io.github.sophon.discord.adapter.outbound.stats.StatsAdapter
 import io.github.sophon.discord.adapter.outbound.wiki.WikiAdapter
-import io.github.sophon.discord.app.model.discord.DiscordConfig
 import io.github.sophon.discord.app.outPort.AdminPort
 import io.github.sophon.discord.app.outPort.BanPort
 import io.github.sophon.discord.app.outPort.CharactersPort
@@ -131,7 +129,7 @@ internal fun dcBotModule(kord: Kord) = module {
             SupervisorJob() +
                     Dispatchers.Default +
                     CoroutineExceptionHandler { _, throwable ->
-                        Napier.e(tag = "Kord") { "Unhandled exception: $throwable" }
+                        exceptionLogger.error { "Unhandled exception: $throwable" }
                     }
         )
     }
@@ -258,3 +256,7 @@ private fun openFingerprintedDriver(
     fresh.storeFingerprint(expected)
     return fresh
 }
+
+
+// not called logger because Koin's `Scope.logger` shadows it inside definitions
+private val exceptionLogger = KotlinLogging.logger {}

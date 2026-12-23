@@ -50,7 +50,7 @@ This README serves as a technical overview for the project.
 - others
   - versioning: `BuildKonfig`
   - diagrams: `Mermaid.js`
-  - logging: `Napier`
+  - logging: `kotlin-logging`
 
 ## Architecture
 

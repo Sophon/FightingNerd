@@ -51,7 +51,6 @@ kotlin {
             implementation(project(":core"))
 
             implementation(libs.bundles.ktor)
-            implementation(libs.napier)
             implementation(libs.kotlin.date.time)
 
             implementation(libs.sqldelight.coroutines)
@@ -97,20 +96,6 @@ sqldelight {
         create("WikiDB") {
             packageName.set("io.github.sophon.wiki.data")
             dialect(libs.sqldelight.dialect.sqlite)
-        }
-    }
-}
-
-// Force JVM target to use the JVM-specific artifact (same as `core`)
-configurations.all {
-    resolutionStrategy.eachDependency {
-        if (requested.group == "io.github.aakira" && requested.name == "napier") {
-            // For JVM configurations, explicitly use the JVM artifact
-            if (name.contains("jvm", ignoreCase = true) &&
-                !name.contains("android", ignoreCase = true)) {
-                useTarget("io.github.aakira:napier-jvm:${requested.version}")
-                because("Force JVM artifact to avoid ambiguity with Android variants")
-            }
         }
     }
 }

@@ -1,6 +1,6 @@
 package io.github.sophon.app.service
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.GetRecentSetsUseCase
 import io.github.sophon.app.outPort.FetchBattleListPort
 import io.github.sophon.app.outPort.LoadPlayerPort
@@ -20,6 +20,8 @@ internal class GetRecentSetsService(
     private val loadPlayerPort: LoadPlayerPort,
     private val fetchBattleListPort: FetchBattleListPort,
 ): GetRecentSetsUseCase {
+    private val logger = KotlinLogging.logger {}
+
     override suspend fun invoke(discordId: String): Result<List<BattleSet>, EwgfError> {
         val result = loadPlayerPort.get(discordId)
             .mapError { error -> EwgfError.Database(error) }
@@ -27,9 +29,9 @@ internal class GetRecentSetsService(
             .map { battleList -> battleList.groupIntoSets() }
             .onSuccess { setList ->
                 val battleAmount = setList.sumOf { set -> set.battleList.size }
-                Napier.d(tag = TAG) { "$discordId: ${setList.size} sets, $battleAmount battles" }
+                logger.debug { "$discordId: ${setList.size} sets, $battleAmount battles" }
             }
-            .onError { error -> Napier.e(tag = TAG) { "$discordId: $error" } }
+            .onError { error -> logger.error { "$discordId: $error" } }
         return result
     }
 
@@ -41,10 +43,5 @@ internal class GetRecentSetsService(
         val battleListResult = fetchBattleListPort.fetch(player.polarisId)
             .mapError { error -> EwgfError.Download(error) }
         return battleListResult
-    }
-
-
-    private companion object {
-        const val TAG = "GetRecentSetsService"
     }
 }

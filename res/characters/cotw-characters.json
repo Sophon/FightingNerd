@@ -310,7 +310,11 @@
       "id": "reina",
       "displayName": "Reina",
       "wavuName": "Reina",
-      "aliasList": ["rei"]
+      "aliasList": ["rei"],
+      "images": {
+        "portrait": "https://dreamcancel.com/w/images/thumb/b/b9/FF_COTW_Reina_Icon.png/57px-FF_COTW_Reina_Icon.png",
+        "full": "https://dreamcancel.com/w/images/thumb/1/1f/FF_COTW_Reina_Profile.png/300px-FF_COTW_Reina_Profile.png"
+      }
     }
   ]
 }
