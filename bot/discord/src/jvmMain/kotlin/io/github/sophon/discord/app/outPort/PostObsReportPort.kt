@@ -5,5 +5,5 @@ import io.github.sophon.discord.app.model.BotError
 import io.github.sophon.discord.app.model.UsageReport
 
 internal interface PostObsReportPort {
-    fun post(usageReport: UsageReport): EmptyResult<BotError>
+    suspend fun post(usageReport: UsageReport): EmptyResult<BotError>
 }

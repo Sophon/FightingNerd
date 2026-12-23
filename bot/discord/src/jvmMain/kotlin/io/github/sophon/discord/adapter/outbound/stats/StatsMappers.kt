@@ -53,4 +53,4 @@ private fun Usage.toDomain(): UsageReport.Usage {
 }
 
 
-private const val FAILED_COMMAND_NAME = "failed"
+internal const val FAILED_COMMAND_NAME = "failed"

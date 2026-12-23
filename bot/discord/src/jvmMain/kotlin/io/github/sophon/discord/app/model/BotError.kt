@@ -12,6 +12,8 @@ sealed class BotError(private vararg val inputs: String) : Error {
 
     class ConfigError(error: String): BotError(error)
 
+    class ObsError(error: String): BotError(error)
+
     class AdminError(error: String): BotError(error)
     class PermissionDenied : BotError()
     class UserBanned(userId: String) : BotError(userId)

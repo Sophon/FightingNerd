@@ -28,6 +28,7 @@ import io.github.sophon.discord.adapter.outbound.ewgf.EwgfAdapter
 import io.github.sophon.discord.adapter.outbound.featureInfo.FeatureInfoAdapter
 import io.github.sophon.discord.adapter.outbound.glossary.GlossaryAdapter
 import io.github.sophon.discord.adapter.outbound.kord.KordPostDiscordAdapter
+import io.github.sophon.discord.adapter.outbound.obs.ObsAdapter
 import io.github.sophon.discord.adapter.outbound.stats.StatsAdapter
 import io.github.sophon.discord.adapter.outbound.wiki.WikiAdapter
 import io.github.sophon.discord.app.outPort.AdminPort
@@ -46,6 +47,7 @@ import io.github.sophon.discord.app.outPort.GlossaryPort
 import io.github.sophon.discord.app.outPort.LoadConfigPort
 import io.github.sophon.discord.app.outPort.NormalizeMoveInputPort
 import io.github.sophon.discord.app.outPort.PostDiscordReportPort
+import io.github.sophon.discord.app.outPort.PostObsReportPort
 import io.github.sophon.discord.app.outPort.RefreshGlossaryPort
 import io.github.sophon.discord.app.outPort.RefreshWikiPort
 import io.github.sophon.discord.app.outPort.StatsPort
@@ -81,6 +83,7 @@ import io.github.sophon.discord.inPort.RefreshGlossaryUseCase
 import io.github.sophon.discord.inPort.RefreshWikiUseCase
 import io.github.sophon.discord.inPort.StartFeaturesUseCase
 import io.github.sophon.ewgfModule
+import io.github.sophon.obs.obsModule
 import io.github.sophon.glossaryinfil.infilModule
 import io.github.sophon.statsModule
 import io.github.sophon.wiki.wikiModule
@@ -107,6 +110,7 @@ internal fun initKoin(
         coreModule,
         dcBotModule(kord),
         adminModule(),
+        obsModule,
         statsModule(
             directory = System.getenv(ENV_STATS_DIR).orEmpty().ifEmpty { LOCAL_STATS_DIR },
         ),
@@ -198,6 +202,7 @@ internal fun dcBotModule(kord: Kord) = module {
         bind<PostDiscordReportPort>()
         bind<ForwardPort>()
     }
+    singleOf(::ObsAdapter).bind<PostObsReportPort>()
     singleOf(::ReportScheduler)
     //endregion
 
