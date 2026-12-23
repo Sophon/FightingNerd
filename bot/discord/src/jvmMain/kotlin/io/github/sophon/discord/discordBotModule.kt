@@ -27,7 +27,7 @@ import io.github.sophon.discord.adapter.outbound.config.ConfigAdapter
 import io.github.sophon.discord.adapter.outbound.ewgf.EwgfAdapter
 import io.github.sophon.discord.adapter.outbound.featureInfo.FeatureInfoAdapter
 import io.github.sophon.discord.adapter.outbound.glossary.GlossaryAdapter
-import io.github.sophon.discord.adapter.outbound.kord.KordPostAdapter
+import io.github.sophon.discord.adapter.outbound.kord.KordPostDiscordAdapter
 import io.github.sophon.discord.adapter.outbound.stats.StatsAdapter
 import io.github.sophon.discord.adapter.outbound.wiki.WikiAdapter
 import io.github.sophon.discord.app.outPort.AdminPort
@@ -45,7 +45,7 @@ import io.github.sophon.discord.app.outPort.GetMovesOfTypePort
 import io.github.sophon.discord.app.outPort.GlossaryPort
 import io.github.sophon.discord.app.outPort.LoadConfigPort
 import io.github.sophon.discord.app.outPort.NormalizeMoveInputPort
-import io.github.sophon.discord.app.outPort.PostReportPort
+import io.github.sophon.discord.app.outPort.PostDiscordReportPort
 import io.github.sophon.discord.app.outPort.RefreshGlossaryPort
 import io.github.sophon.discord.app.outPort.RefreshWikiPort
 import io.github.sophon.discord.app.outPort.StatsPort
@@ -194,8 +194,8 @@ internal fun dcBotModule(kord: Kord) = module {
 
     //region Stats
     singleOf(::StatsAdapter).bind<StatsPort>()
-    singleOf(::KordPostAdapter) {
-        bind<PostReportPort>()
+    singleOf(::KordPostDiscordAdapter) {
+        bind<PostDiscordReportPort>()
         bind<ForwardPort>()
     }
     singleOf(::ReportScheduler)

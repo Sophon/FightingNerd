@@ -7,14 +7,16 @@ import io.github.sophon.core.architecture.flatMap
 import io.github.sophon.discord.app.model.BotError
 import io.github.sophon.discord.app.model.UsageReport
 import io.github.sophon.discord.app.outPort.LoadConfigPort
-import io.github.sophon.discord.app.outPort.PostReportPort
+import io.github.sophon.discord.app.outPort.PostDiscordReportPort
+import io.github.sophon.discord.app.outPort.PostObsReportPort
 import io.github.sophon.discord.app.outPort.StatsPort
 import io.github.sophon.discord.inPort.PostDailyReportUseCase
 
 internal class PostDailyReportService(
     private val loadConfigPort: LoadConfigPort,
     private val statsPort: StatsPort,
-    private val postReportPort: PostReportPort,
+    private val postDiscordReportPort: PostDiscordReportPort,
+    private val postObsReportPort: PostObsReportPort,
 ): PostDailyReportUseCase {
     private val logger = KotlinLogging.logger {}
 
@@ -35,10 +37,11 @@ internal class PostDailyReportService(
     private suspend fun post(usageReport: UsageReport): EmptyResult<BotError> {
         val result = loadConfigPort.load()
             .flatMap { discordConfig ->
-                postReportPort.post(
+                postDiscordReportPort.post(
                     channelIdList = discordConfig.statsConfig.statsChannelIdList,
                     usageReport = usageReport,
                 )
+                postObsReportPort.post(usageReport = usageReport)
             }
         return result
     }
