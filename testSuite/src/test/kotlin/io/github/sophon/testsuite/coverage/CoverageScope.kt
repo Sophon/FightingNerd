@@ -16,6 +16,7 @@ internal object CoverageScope {
         "feat/admin",
         "feat/ewgf",
         "feat/glossaryInfil",
+        "feat/obs",
         "feat/stats",
         "feat/wiki",
         BOT_MODULE,

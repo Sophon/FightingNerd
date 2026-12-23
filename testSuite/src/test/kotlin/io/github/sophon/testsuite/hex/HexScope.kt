@@ -23,6 +23,7 @@ internal object HexScope {
         HexModule(path = "feat/admin", rootPackage = "io.github.sophon"),
         HexModule(path = "feat/ewgf", rootPackage = "io.github.sophon"),
         HexModule(path = "feat/glossaryInfil", rootPackage = "io.github.sophon.glossaryinfil"),
+        HexModule(path = "feat/obs", rootPackage = "io.github.sophon.obs"),
         HexModule(path = "feat/stats", rootPackage = "io.github.sophon"),
         HexModule(path = "feat/wiki", rootPackage = "io.github.sophon.wiki"),
     )
