@@ -18,7 +18,6 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(project(":core"))
-            implementation(project(":feat:obs"))
 
             implementation(libs.kotlin.date.time)
 

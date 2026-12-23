@@ -1,7 +1,7 @@
 package io.github.sophon.adapter.outbound.sqldelight
 
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.admin.data.AdminDatabase
-import io.github.sophon.app.outPort.AdminLogPort
 import io.github.sophon.app.outPort.BanPort
 import io.github.sophon.app.outPort.ClearExpiredBansPort
 import io.github.sophon.app.util.toBoolean
@@ -18,8 +18,9 @@ import kotlin.time.Instant
 internal class SqlDelightAdapter(
     driverFactory: DatabaseDriverFactory,
     private val clock: Clock,
-    private val logPort: AdminLogPort,
 ): BanPort, ClearExpiredBansPort {
+    private val logger = KotlinLogging.logger {}
+
     private val queries = AdminDatabase(driverFactory.createDriver()).banQueries
 
     override suspend fun ban(ban: Ban): EmptyResult<DataError> {
@@ -34,7 +35,7 @@ internal class SqlDelightAdapter(
                 )
                 Result.Success(Unit)
             } catch (e: Exception) {
-                logPort.e(throwable = e, tag = TAG) { "save(${ban.offenderId}) failed" }
+                logger.error(e) { "save(${ban.offenderId}) failed" }
                 Result.Error(DataError.Local.UNKNOWN)
             }
         }
@@ -47,7 +48,7 @@ internal class SqlDelightAdapter(
                 queries.unban(offenderId)
                 Result.Success(Unit)
             } catch (e: Exception) {
-                logPort.e(throwable = e, tag = TAG) { "delete($offenderId) failed" }
+                logger.error(e) { "delete($offenderId) failed" }
                 Result.Error(DataError.Local.UNKNOWN)
             }
         }
@@ -60,7 +61,7 @@ internal class SqlDelightAdapter(
                 val ban = queries.getBan(offenderId, ::toBan).executeAsOneOrNull()
                 Result.Success(ban)
             } catch (e: Exception) {
-                logPort.e(throwable = e, tag = TAG) { "getBan($offenderId) failed" }
+                logger.error(e) { "getBan($offenderId) failed" }
                 Result.Error(DataError.Local.UNKNOWN)
             }
         }
@@ -73,7 +74,7 @@ internal class SqlDelightAdapter(
                 queries.cleanExpiredBans(clock.now().toEpochMilliseconds())
                 Result.Success(Unit)
             } catch (e: Exception) {
-                logPort.e(throwable = e, tag = TAG) { "clear() failed" }
+                logger.error(e) { "clear() failed" }
                 Result.Error(DataError.Local.UNKNOWN)
             }
         }
@@ -96,10 +97,5 @@ internal class SqlDelightAdapter(
             preventBotUsage = preventBotUsage.toBoolean(),
         )
         return ban
-    }
-
-
-    private companion object {
-        const val TAG = "SqlDelightAdapter"
     }
 }
