@@ -44,7 +44,6 @@ include(":bot:discord")
 include(":feat:glossaryInfil")
 include(":feat:admin")
 include(":feat:ewgf")
-include(":feat:obs")
 include(":feat:stats")
 include(":feat:wiki")
 
