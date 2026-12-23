@@ -1,6 +1,6 @@
  package io.github.sophon.fightingnerd.app.service
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.Result
 import io.github.sophon.core.architecture.onError
 import io.github.sophon.core.architecture.onSuccess
@@ -19,17 +19,19 @@ internal class RequestReviewService(
     private val reviewPort: ReviewPort,
     private val appScope: CoroutineScope,
 ): RequestReviewUseCase {
+    private val logger = KotlinLogging.logger {}
+
     override fun invoke(sessionContext: SessionContext) {
         appScope.launch {
             if (shouldTrigger(sessionContext).not()) return@launch
 
-            Napier.d(tag = TAG) { "Review: triggering (${sessionContext::class.simpleName})" }
+            logger.debug { "Review: triggering (${sessionContext::class.simpleName})" }
             reviewPort.requestReview()
                 .onSuccess {
-                    Napier.d(tag = TAG) { "Review: Success" }
+                    logger.debug { "Review: Success" }
                 }
                 .onError { error ->
-                    Napier.d(tag = TAG) { error.errorMessage }
+                    logger.debug { error.errorMessage }
                 }
         }
     }
@@ -52,7 +54,7 @@ internal class RequestReviewService(
 
         val shouldTrigger = isSessionLongEnough && isInstallationOldEnough && otherRequirementsMet
         if (shouldTrigger.not()) {
-            Napier.d(tag = TAG) {
+            logger.debug {
                 "Review: skipped (${sessionContext::class.simpleName}) - " +
                         "session duration = ${isSessionLongEnough}, " +
                         "install age = ${isInstallationOldEnough}, " +
@@ -75,7 +77,6 @@ internal class RequestReviewService(
 }
 
 
-private const val TAG = "RequestReviewService"
 private val DURATION_SESSION = 10.seconds
 private val DURATION_INSTALLATION = 7.days
 private const val PCT_CORRECT_ANSWERS = 80

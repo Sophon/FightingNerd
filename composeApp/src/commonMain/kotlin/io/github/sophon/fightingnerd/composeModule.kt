@@ -1,6 +1,6 @@
 package io.github.sophon.fightingnerd
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.coreModule
 import io.github.sophon.fightingnerd.adapter.inbound.coreUi.OverlayService
 import io.github.sophon.fightingnerd.adapter.inbound.home.HomeVM
@@ -167,7 +167,7 @@ internal fun composeModule() = module {
             SupervisorJob() +
                     Dispatchers.Default +
                     CoroutineExceptionHandler { _, throwable ->
-                        Napier.e(tag = "WikiClient") { "Unhandled exception: $throwable" }
+                        exceptionLogger.error { "Unhandled exception: $throwable" }
                     }
         )
     }
@@ -240,3 +240,7 @@ internal fun composeModule() = module {
 }
 
 internal expect val platformModule: Module
+
+
+// not `logger` - Koin's `Scope.logger` shadows it inside definitions
+private val exceptionLogger = KotlinLogging.logger {}

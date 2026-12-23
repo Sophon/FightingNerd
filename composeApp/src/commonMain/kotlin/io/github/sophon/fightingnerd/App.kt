@@ -44,7 +44,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.scene.Scene
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.onError
 import io.github.sophon.core.architecture.onSuccess
 import kotlinx.coroutines.flow.collect
@@ -153,7 +153,7 @@ private fun Content(
                             onDismiss = {
                                 scope.launch {
                                     saveReleaseAsSeen(release.version)
-                                        .onError { error -> Napier.e(tag = TAG_CHANGELOG) { error.errorMessage } }
+                                        .onError { error -> logger.error { error.errorMessage } }
                                 }
                                 onDismiss()
                             },
@@ -348,5 +348,5 @@ private fun BoxScope.AppBottomBar(
 }
 
 
-private const val TAG_CHANGELOG = "Changelog"
 private const val KEY_ROOT_INDEX = "rootIndex"
+private val logger = KotlinLogging.logger {}

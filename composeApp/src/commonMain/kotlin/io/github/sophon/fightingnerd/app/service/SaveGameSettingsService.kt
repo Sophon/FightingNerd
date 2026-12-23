@@ -1,6 +1,6 @@
 package io.github.sophon.fightingnerd.app.service
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.EmptyResult
 import io.github.sophon.core.architecture.Result
 import io.github.sophon.core.architecture.flatMap
@@ -30,6 +30,8 @@ internal class SaveGameSettingsService(
     private val refreshWikiPort: RefreshWikiPort,
     private val appScope: CoroutineScope,
 ): SaveGameSettingsUseCase {
+    private val logger = KotlinLogging.logger {}
+
     override suspend fun invoke(enabledGameIdSet: Set<String>): EmptyResult<AppError> {
         val composeConfig = when (val loadResult = loadConfigPort.load()) {
             is Result.Success -> loadResult.data
@@ -54,7 +56,7 @@ internal class SaveGameSettingsService(
     private suspend fun wipeMedia(gameIdSet: Set<String>) {
         gameIdSet.forEach { gameId ->
             mediaPort.wipe(gameId).onError { error ->
-                Napier.w(tag = TAG) { "Media wipe failed for $gameId, the game stays disabled: $error" }
+                logger.warn { "Media wipe failed for $gameId, the game stays disabled: $error" }
             }
         }
     }
@@ -62,10 +64,5 @@ internal class SaveGameSettingsService(
     private fun download(gameIdSet: Set<String>) {
         if (gameIdSet.isEmpty()) return
         refreshWikiPort.refresh(gameIdSet).launchIn(appScope)
-    }
-
-
-    private companion object {
-        const val TAG = "SaveGameSettingsService"
     }
 }
