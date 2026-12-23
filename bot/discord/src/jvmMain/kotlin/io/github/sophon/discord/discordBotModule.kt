@@ -5,6 +5,7 @@ import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.db.SqlSchema
 import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
 import dev.kord.core.Kord
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.adminModule
 import io.github.sophon.core.coreModule
 import io.github.sophon.core.featureConfig.model.WikiClientFeature
@@ -27,8 +28,6 @@ import io.github.sophon.discord.adapter.outbound.ewgf.EwgfAdapter
 import io.github.sophon.discord.adapter.outbound.featureInfo.FeatureInfoAdapter
 import io.github.sophon.discord.adapter.outbound.glossary.GlossaryAdapter
 import io.github.sophon.discord.adapter.outbound.kord.KordPostAdapter
-import io.github.sophon.discord.adapter.outbound.obs.KordMessageSnapshotDropRule
-import io.github.sophon.discord.adapter.outbound.obs.ObsAdapter
 import io.github.sophon.discord.adapter.outbound.stats.StatsAdapter
 import io.github.sophon.discord.adapter.outbound.wiki.WikiAdapter
 import io.github.sophon.discord.app.outPort.AdminPort
@@ -45,7 +44,6 @@ import io.github.sophon.discord.app.outPort.GetMovesInRangePort
 import io.github.sophon.discord.app.outPort.GetMovesOfTypePort
 import io.github.sophon.discord.app.outPort.GlossaryPort
 import io.github.sophon.discord.app.outPort.LoadConfigPort
-import io.github.sophon.discord.app.outPort.LogPort
 import io.github.sophon.discord.app.outPort.NormalizeMoveInputPort
 import io.github.sophon.discord.app.outPort.PostReportPort
 import io.github.sophon.discord.app.outPort.RefreshGlossaryPort
@@ -64,7 +62,6 @@ import io.github.sophon.discord.app.service.EwgfService
 import io.github.sophon.discord.app.service.EwgfServiceImpl
 import io.github.sophon.discord.app.service.GlossaryService
 import io.github.sophon.discord.app.service.GlossaryServiceImpl
-import io.github.sophon.discord.app.service.LogServiceImpl
 import io.github.sophon.discord.app.service.MediaService
 import io.github.sophon.discord.app.service.MediaServiceImpl
 import io.github.sophon.discord.app.service.MoveService
@@ -76,7 +73,6 @@ import io.github.sophon.discord.app.service.ProduceAutoCompleteService
 import io.github.sophon.discord.app.service.RefreshGlossaryService
 import io.github.sophon.discord.app.service.RefreshWikiService
 import io.github.sophon.discord.app.service.StartFeaturesService
-import io.github.sophon.discord.inPort.LogUseCase
 import io.github.sophon.discord.inPort.PostDailyReportUseCase
 import io.github.sophon.discord.inPort.ProcessButtonEventUseCase
 import io.github.sophon.discord.inPort.ProcessUserInputUseCase
@@ -86,8 +82,6 @@ import io.github.sophon.discord.inPort.RefreshWikiUseCase
 import io.github.sophon.discord.inPort.StartFeaturesUseCase
 import io.github.sophon.ewgfModule
 import io.github.sophon.glossaryinfil.infilModule
-import io.github.sophon.obs.obsDropRulesModule
-import io.github.sophon.obs.obsModule
 import io.github.sophon.statsModule
 import io.github.sophon.wiki.wikiModule
 import kotlinx.coroutines.CoroutineExceptionHandler
@@ -111,7 +105,6 @@ internal fun initKoin(
 
     modules(
         coreModule,
-        obsDropRulesModule(listOf(KordMessageSnapshotDropRule)),
         dcBotModule(kord),
         adminModule(),
         statsModule(
@@ -131,15 +124,12 @@ internal fun initKoin(
 }
 
 internal fun dcBotModule(kord: Kord) = module {
-    includes(obsModule)
-
     single {
-        val logUseCase = get<LogUseCase>()
         CoroutineScope(
             SupervisorJob() +
                     Dispatchers.Default +
                     CoroutineExceptionHandler { _, throwable ->
-                        logUseCase.e(tag = "Kord") { "Unhandled exception: $throwable" }
+                        exceptionLogger.error { "Unhandled exception: $throwable" }
                     }
         )
     }
@@ -187,7 +177,6 @@ internal fun dcBotModule(kord: Kord) = module {
     singleOf(::GlossaryServiceImpl).bind<GlossaryService>()
     singleOf(::RefreshGlossaryService).bind<RefreshGlossaryUseCase>()
     singleOf(::MediaServiceImpl).bind<MediaService>()
-    singleOf(::LogServiceImpl).bind<LogUseCase>()
     //endregion
 
     //region Admin
@@ -199,7 +188,7 @@ internal fun dcBotModule(kord: Kord) = module {
     //endregion
 
     //region Config
-    single { ConfigAdapter(httpClient = get(), json = get(), logUseCase = get()) }.bind<LoadConfigPort>()
+    single { ConfigAdapter(httpClient = get(), json = get()) }.bind<LoadConfigPort>()
     singleOf(::FeatureInfoAdapter).bind<FeatureInfoPort>()
     //endregion
 
@@ -228,10 +217,6 @@ internal fun dcBotModule(kord: Kord) = module {
 
     //region EWGF
     singleOf(::EwgfAdapter).bind<EwgfPort>()
-    //endregion
-
-    //region Obs
-    singleOf(::ObsAdapter).bind<LogPort>()
     //endregion
 
     //region Glossary
@@ -271,3 +256,7 @@ private fun openFingerprintedDriver(
     fresh.storeFingerprint(expected)
     return fresh
 }
+
+
+// not `logger` - Koin's `Scope.logger` shadows it inside definitions
+private val exceptionLogger = KotlinLogging.logger {}

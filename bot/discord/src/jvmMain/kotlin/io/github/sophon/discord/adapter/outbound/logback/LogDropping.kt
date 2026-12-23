@@ -1,7 +1,6 @@
-package io.github.sophon.obs.adapter.outbound.logback
+package io.github.sophon.discord.adapter.outbound.logback
 
 import ch.qos.logback.classic.LoggerContext
-import io.github.sophon.obs.model.LogDropRule
 import org.slf4j.LoggerFactory
 
 internal class LogDropping(

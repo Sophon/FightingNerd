@@ -1,7 +1,4 @@
-package io.github.sophon.discord.adapter.outbound.obs
-
-import io.github.sophon.obs.model.LogDropRule
-import io.github.sophon.obs.model.LogRecord
+package io.github.sophon.discord.adapter.outbound.logback
 
 /**
  * TODO: temporary - Kord message_snapshots workaround

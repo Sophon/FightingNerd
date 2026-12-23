@@ -1,11 +1,9 @@
-package io.github.sophon.obs.adapter.outbound.logback
+package io.github.sophon.discord.adapter.outbound.logback
 
 import ch.qos.logback.classic.Level
 import ch.qos.logback.classic.Logger
 import ch.qos.logback.classic.turbo.TurboFilter
 import ch.qos.logback.core.spi.FilterReply
-import io.github.sophon.obs.model.LogDropRule
-import io.github.sophon.obs.model.LogRecord
 import org.slf4j.Marker
 import org.slf4j.helpers.MessageFormatter
 

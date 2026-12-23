@@ -1,12 +1,13 @@
-package io.github.sophon.obs.adapter.outbound.logback
+package io.github.sophon.botdiscord.adapter.outbound.logback
 
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import ch.qos.logback.classic.Level
 import ch.qos.logback.classic.LoggerContext
 import ch.qos.logback.core.spi.FilterReply
-import io.github.sophon.obs.model.LogDropRule
-import io.github.sophon.obs.model.LogRecord
+import io.github.sophon.discord.adapter.outbound.logback.LogDropRule
+import io.github.sophon.discord.adapter.outbound.logback.LogDropTurboFilter
+import io.github.sophon.discord.adapter.outbound.logback.LogRecord
 import kotlin.test.Test
 
 internal class LogDropTurboFilterTest {

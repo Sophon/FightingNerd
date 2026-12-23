@@ -123,7 +123,6 @@ class PostDailyReportServiceTest {
             loadConfigPort = loadConfigPort,
             statsPort = statsPort,
             postReportPort = postReportPort,
-            logUseCase = FakeLogUseCase(),
         )
         return service
     }

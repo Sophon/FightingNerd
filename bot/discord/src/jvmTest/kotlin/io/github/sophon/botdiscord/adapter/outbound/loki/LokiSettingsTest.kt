@@ -1,8 +1,13 @@
-package io.github.sophon.obs.adapter.outbound.loki
+package io.github.sophon.botdiscord.adapter.outbound.loki
 
 import assertk.assertThat
 import assertk.assertions.doesNotContain
 import assertk.assertions.isEqualTo
+import io.github.sophon.discord.adapter.outbound.loki.LOKI_ENABLED
+import io.github.sophon.discord.adapter.outbound.loki.LOKI_HOST
+import io.github.sophon.discord.adapter.outbound.loki.LOKI_PASSWORD
+import io.github.sophon.discord.adapter.outbound.loki.LOKI_USER
+import io.github.sophon.discord.adapter.outbound.loki.LokiSettings
 import kotlin.test.Test
 
 internal class LokiSettingsTest {

@@ -1,12 +1,16 @@
 package io.github.sophon.discord
 
 import dev.kord.core.Kord
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.util.maskSecret
 import io.github.sophon.discord.adapter.inbound.kord.DiscordBot
 import io.github.sophon.discord.adapter.inbound.scheduler.GlossaryScheduler
 import io.github.sophon.discord.adapter.inbound.scheduler.ReportScheduler
 import io.github.sophon.discord.adapter.inbound.scheduler.WikiScheduler
-import io.github.sophon.discord.inPort.LogUseCase
+import io.github.sophon.discord.adapter.outbound.logback.KordMessageSnapshotDropRule
+import io.github.sophon.discord.adapter.outbound.logback.LogDropping
+import io.github.sophon.discord.adapter.outbound.loki.LokiSettings
+import io.github.sophon.discord.adapter.outbound.loki.LokiShipping
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.java.Java
 import io.ktor.client.plugins.HttpTimeout
@@ -21,10 +25,12 @@ import org.koin.java.KoinJavaComponent.getKoin
 import java.io.File
 
 internal suspend fun main() = coroutineScope {
+    startLogging()
+
     val apiKey = getApiKey()
     val kord = createKord(apiKey.value)
     initKoin(kord)
-    logApiKey(apiKey = apiKey, logUseCase = getKoin().get<LogUseCase>())
+    logApiKey(apiKey)
 
     val discordBot = getKoin().get<DiscordBot>()
     getKoin().get<ReportScheduler>().start()
@@ -60,6 +66,12 @@ private suspend fun createKord(apiKey: String): Kord {
     }
 }
 
+// first thing in main, so library logs are dropped and shipped from startup
+private fun startLogging() {
+    LokiShipping(settings = LokiSettings.fromEnvironment(System.getenv())).start()
+    LogDropping(ruleList = listOf(KordMessageSnapshotDropRule)).start()
+}
+
 private fun getApiKey(): ApiKey {
     // env var first (for production/Docker)
     System.getenv(ENV_API_DISCORD)?.let { apiKey ->
@@ -80,11 +92,10 @@ private fun getApiKey(): ApiKey {
     return ApiKey.ConfigFile(localConfig.discordBotApiKey)
 }
 
-// logged after Koin starts, the logger isn't available before then
-private fun logApiKey(apiKey: ApiKey, logUseCase: LogUseCase) {
+private fun logApiKey(apiKey: ApiKey) {
     when (apiKey) {
-        is ApiKey.Env -> logUseCase.i(tag = TAG) { "API from env: ${apiKey.value.maskSecret()}" }
-        is ApiKey.ConfigFile -> logUseCase.d(tag = TAG) { "API from file: ${apiKey.value}" }
+        is ApiKey.Env -> logger.info { "API from env: ${apiKey.value.maskSecret()}" }
+        is ApiKey.ConfigFile -> logger.debug { "API from file: ${apiKey.value}" }
     }
 }
 
@@ -107,4 +118,4 @@ private data class LocalDiscordConfig(
 )
 
 
-private const val TAG = "DiscordBot"
+private val logger = KotlinLogging.logger {}

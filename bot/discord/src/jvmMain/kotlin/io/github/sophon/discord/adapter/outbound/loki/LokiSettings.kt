@@ -1,4 +1,4 @@
-package io.github.sophon.obs.adapter.outbound.loki
+package io.github.sophon.discord.adapter.outbound.loki
 
 internal sealed interface LokiSettings {
     data object Disabled : LokiSettings

@@ -1,4 +1,4 @@
-package io.github.sophon.obs.adapter.outbound.loki
+package io.github.sophon.discord.adapter.outbound.loki
 
 import ch.qos.logback.classic.LoggerContext
 import com.github.loki4j.logback.Loki4jAppender

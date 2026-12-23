@@ -1,9 +1,9 @@
-package io.github.sophon.obs.model
+package io.github.sophon.discord.adapter.outbound.logback
 
 /**
  * A log line as the logging backend sees it, including logs from libraries, not only our own
  */
-data class LogRecord(
+internal data class LogRecord(
     val loggerName: String,
     val message: String,
     val throwable: Throwable?,

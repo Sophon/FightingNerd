@@ -16,6 +16,7 @@ import dev.kord.core.event.message.MessageCreateEvent
 import dev.kord.core.on
 import dev.kord.gateway.PrivilegedIntent
 import dev.kord.rest.builder.interaction.string
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.onError
 import io.github.sophon.core.architecture.onSuccess
 import io.github.sophon.discord.COMMAND_MAX_SUGGESTIONS
@@ -46,7 +47,6 @@ import io.github.sophon.discord.app.model.response.SteamLobbyResponse
 import io.github.sophon.discord.app.model.response.UnbanResponse
 import io.github.sophon.discord.app.service.AdminService
 import io.github.sophon.discord.app.util.kordRestCall
-import io.github.sophon.discord.inPort.LogUseCase
 import io.github.sophon.discord.inPort.ProcessUserInputUseCase
 import io.github.sophon.discord.inPort.ProduceAutoCompleteUseCase
 import io.github.sophon.discord.inPort.StartFeaturesUseCase
@@ -72,27 +72,28 @@ internal class DiscordBotImpl(
     private val processUserInputUseCase: ProcessUserInputUseCase,
     private val discordButtonHandler: DiscordButtonHandler,
     private val produceAutoCompleteUseCase: ProduceAutoCompleteUseCase,
-    private val logUseCase: LogUseCase,
 ) : DiscordBot {
+    private val logger = KotlinLogging.logger {}
+
     override suspend fun startSession() {
-        logUseCase.i(tag = TAG) { "🚀 Bot starting..." }
+        logger.info { "🚀 Bot starting..." }
 
         startFeatures()
         startMemoryLogging()
         startKord()
 
-        logUseCase.e(tag = TAG) { "❌ Bot session ended (this shouldn't happen)" }
+        logger.error { "❌ Bot session ended (this shouldn't happen)" }
     }
 
 
     private suspend fun startFeatures() {
         startFeaturesUseCase()
-            .onError { error -> logUseCase.e(tag = TAG) { "Feature start failed: $error" } }
+            .onError { error -> logger.error { "Feature start failed: $error" } }
     }
 
     private suspend fun startKord() {
         val adminConfigResult = adminService.getAdminConfig()
-            .onError { error -> logUseCase.e(tag = TAG) { "Admin config load failed: $error" } }
+            .onError { error -> logger.error { "Admin config load failed: $error" } }
 
         adminConfigResult.onSuccess { adminConfig -> cleanOldGuildCommands(kord, adminConfig.adminServerId) }
         createGlobalCommands()
@@ -129,16 +130,16 @@ internal class DiscordBotImpl(
                 }
             }
         } catch (e: Exception) {
-            logUseCase.e(tag = TAG) { "💥 Login failed: ${e.message}" }
+            logger.error { "💥 Login failed: ${e.message}" }
             throw e
         }
 
-        logUseCase.e(tag = TAG) { "⚠️ Login ended (bot disconnected)" }
+        logger.error { "⚠️ Login ended (bot disconnected)" }
     }
 
     //TODO: need to extract this somewhere
     private suspend fun processMessage(message: dev.kord.core.entity.Message) {
-        kordRestCall(tag = TAG, logUseCase = logUseCase) {
+        kordRestCall {
             val userMessage = Message(
                 serverName = message.getGuildOrNull()?.name.orEmpty(),
                 channelId = message.channelId.toString(),
@@ -232,21 +233,21 @@ internal class DiscordBotImpl(
                             kordResponder.respond(
                                 message = message,
                                 reply = response,
-                            ).onError { error -> logUseCase.e(tag = TAG) { "Post failed: $error" } }
+                            ).onError { error -> logger.error { "Post failed: $error" } }
                         }
 
                         is BanResponse -> {
                             kordResponder.respond(
                                 message = message,
                                 ban = response,
-                            ).onError { error -> logUseCase.e(tag = TAG) { "Post failed: $error" } }
+                            ).onError { error -> logger.error { "Post failed: $error" } }
                         }
 
                         is UnbanResponse -> {
                             kordResponder.respond(
                                 message = message,
                                 unban = response,
-                            ).onError { error -> logUseCase.e(tag = TAG) { "Post failed: $error" } }
+                            ).onError { error -> logger.error { "Post failed: $error" } }
                         }
 
                         is EwgfResponse -> {
@@ -286,8 +287,6 @@ internal class DiscordBotImpl(
     //TODO: need to split this somewhere
     private suspend fun processInteraction(interaction: GuildChatInputCommandInteraction) {
         kordRestCall(
-            tag = TAG,
-            logUseCase = logUseCase,
             onForbidden = { errorMessage ->
                 kordResponder.whisper(interaction = interaction, errorMessage = errorMessage)
             },
@@ -379,21 +378,21 @@ internal class DiscordBotImpl(
                             kordResponder.respond(
                                 interaction = interaction,
                                 reply = response,
-                            ).onError { error -> logUseCase.e(tag = TAG) { "Post failed: $error" } }
+                            ).onError { error -> logger.error { "Post failed: $error" } }
                         }
 
                         is BanResponse -> {
                             kordResponder.respond(
                                 interaction = interaction,
                                 ban = response,
-                            ).onError { error -> logUseCase.e(tag = TAG) { "Post failed: $error" } }
+                            ).onError { error -> logger.error { "Post failed: $error" } }
                         }
 
                         is UnbanResponse -> {
                             kordResponder.respond(
                                 interaction = interaction,
                                 unban = response,
-                            ).onError { error -> logUseCase.e(tag = TAG) { "Post failed: $error" } }
+                            ).onError { error -> logger.error { "Post failed: $error" } }
                         }
 
                         is EwgfResponse -> {
@@ -436,7 +435,7 @@ internal class DiscordBotImpl(
         botError: BotError,
     ) {
         val server = serverName?.takeIf { it.isNotBlank() } ?: UNKNOWN_SERVER
-        logUseCase.e(tag = TAG) { "$server: $botError" }
+        logger.error { "$server: $botError" }
 
         kordResponder.respond(
             message = message,
@@ -450,7 +449,7 @@ internal class DiscordBotImpl(
         botError: BotError,
     ) {
         val server = serverName?.takeIf { it.isNotBlank() } ?: UNKNOWN_SERVER
-        logUseCase.e(tag = TAG) { "$server: $botError" }
+        logger.error { "$server: $botError" }
 
         kordResponder.respond(
             interaction = interaction,
@@ -459,7 +458,7 @@ internal class DiscordBotImpl(
     }
 
     private suspend fun processAutoComplete(interaction: AutoCompleteInteraction) {
-        kordRestCall(tag = TAG, logUseCase = logUseCase) {
+        kordRestCall {
             val focusedArgumentName = interaction.command.options.entries
                 .firstOrNull { it.value.focused }
                 ?.key
@@ -485,11 +484,11 @@ internal class DiscordBotImpl(
             try {
                 command.delete()
             } catch (e: Exception) {
-                logUseCase.e(tag = TAG) { "Failed to delete command ${command.name}: ${e.message}" }
+                logger.error { "Failed to delete command ${command.name}: ${e.message}" }
             }
         }
     } catch (e: Exception) {
-        logUseCase.e(tag = TAG, throwable = e) { "Failed to delete old commands" }
+        logger.error(e) { "Failed to delete old commands" }
     }
 
     @Suppress("UnusedPrivateMember")
@@ -543,7 +542,7 @@ internal class DiscordBotImpl(
                 commandRegistry.put(registered.name, registered.id)
             }
         } catch (e: Exception) {
-            logUseCase.e(tag = TAG) { "Failed to create global commands: ${e.message}" }
+            logger.error { "Failed to create global commands: ${e.message}" }
         }
     }
 
@@ -568,29 +567,29 @@ internal class DiscordBotImpl(
                 }
             }.collect()
         } catch (e: Exception) {
-            logUseCase.e(tag = TAG) { "Failed to create admin commands: ${e.message}" }
+            logger.error { "Failed to create admin commands: ${e.message}" }
         }
     }
 
     private fun monitorGatewayHealth() {
         kord.on<DisconnectEvent.RetryLimitReachedEvent> {
-            logUseCase.e(tag = TAG) { "Gateway failed to recover on shard $shard - retry limit reached" }
+            logger.error { "Gateway failed to recover on shard $shard - retry limit reached" }
         }
 
         kord.on<DisconnectEvent.DiscordCloseEvent> {
             if (recoverable.not()) {
-                logUseCase.e(tag = TAG) {
+                logger.error {
                     "Non-recoverable disconnect on shard $shard: code=${closeCode.code} ($closeCode)"
                 }
             } else {
-                logUseCase.d(tag = TAG) {
+                logger.debug {
                     "Gateway disconnect on shard $shard: code=${closeCode.code}, will reconnect"
                 }
             }
         }
 
         kord.on<ResumedEvent> {
-            logUseCase.i(tag = TAG) { "Gateway resumed successfully" }
+            logger.info { "Gateway resumed successfully" }
         }
     }
 
@@ -606,7 +605,7 @@ internal class DiscordBotImpl(
                 val nonHeap = ManagementFactory.getMemoryMXBean().nonHeapMemoryUsage
                 val nonHeapUsed = nonHeap.used
                 val nonHeapCommitted = nonHeap.committed
-                logUseCase.i(tag = TAG) {
+                logger.info {
                     "Heap: used=${heapUsed / 1024 / 1024}MB committed=${heapCommitted / 1024 / 1024}MB max=${heapMax / 1024 / 1024}MB " +
                             "NonHeap: used=${nonHeapUsed / 1024 / 1024}MB committed=${nonHeapCommitted / 1024 / 1024}MB"
                 }
@@ -616,7 +615,6 @@ internal class DiscordBotImpl(
 
 
     private companion object {
-        const val TAG = "DiscordBot"
         const val UNKNOWN_SERVER = "(Unknown server)"
     }
 }

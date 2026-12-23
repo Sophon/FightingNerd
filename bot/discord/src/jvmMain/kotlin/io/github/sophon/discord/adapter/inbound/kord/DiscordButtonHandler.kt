@@ -2,6 +2,7 @@ package io.github.sophon.discord.adapter.inbound.kord
 
 import dev.kord.core.behavior.interaction.response.PublicMessageInteractionResponseBehavior
 import dev.kord.core.entity.interaction.ButtonInteraction
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.onError
 import io.github.sophon.core.architecture.onSuccess
 import io.github.sophon.discord.adapter.inbound.kord.ui.characterEmbed
@@ -17,14 +18,14 @@ import io.github.sophon.discord.app.model.response.ModulesResponse
 import io.github.sophon.discord.app.model.response.MoveResponse
 import io.github.sophon.discord.app.model.response.PlainTextResponse
 import io.github.sophon.discord.app.util.kordRestCall
-import io.github.sophon.discord.inPort.LogUseCase
 import io.github.sophon.discord.inPort.ProcessButtonEventUseCase
 
 internal class DiscordButtonHandler(
     private val kordResponder: KordResponder,
     private val processButtonEventUseCase: ProcessButtonEventUseCase,
-    private val logUseCase: LogUseCase,
 ) {
+    private val logger = KotlinLogging.logger {}
+
     suspend fun process(interaction: ButtonInteraction) {
         val buttonEvent = decodeToButtonEvent(
             buttonId = interaction.componentId,
@@ -32,11 +33,11 @@ internal class DiscordButtonHandler(
             sourceMessageId = interaction.message.id.toString(),
         )
         if (buttonEvent == null) {
-            logUseCase.w(tag = TAG) { "Unknown button: ${interaction.componentId}" }
+            logger.warn { "Unknown button: ${interaction.componentId}" }
             return
         }
 
-        kordRestCall(tag = TAG, logUseCase = logUseCase) {
+        kordRestCall {
             val deferredResponse = interaction.deferPublicMessageUpdate()
             respondToButtonEvent(
                 interaction = interaction,
@@ -53,8 +54,6 @@ internal class DiscordButtonHandler(
         deferredResponse: PublicMessageInteractionResponseBehavior,
     ) {
         kordRestCall(
-            tag = TAG,
-            logUseCase = logUseCase,
             onForbidden = { errorMessage ->
                 kordResponder.whisper(response = deferredResponse, errorMessage = errorMessage)
             },
@@ -172,12 +171,7 @@ internal class DiscordButtonHandler(
                         is ButtonEvent.Forward -> {}
                     }
                 }
-                .onError { error -> logUseCase.e(tag = TAG) { "Button event failed: $error" } }
+                .onError { error -> logger.error { "Button event failed: $error" } }
         }
-    }
-
-
-    private companion object {
-        const val TAG = "DiscordButtonHandler"
     }
 }

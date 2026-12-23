@@ -1,10 +1,10 @@
-package io.github.sophon.botdiscord.adapter.outbound.obs
+package io.github.sophon.botdiscord.adapter.outbound.logback
 
 import assertk.assertThat
 import assertk.assertions.isFalse
 import assertk.assertions.isTrue
-import io.github.sophon.discord.adapter.outbound.obs.KordMessageSnapshotDropRule
-import io.github.sophon.obs.model.LogRecord
+import io.github.sophon.discord.adapter.outbound.logback.KordMessageSnapshotDropRule
+import io.github.sophon.discord.adapter.outbound.logback.LogRecord
 import kotlin.test.Test
 
 class KordMessageSnapshotDropRuleTest {
