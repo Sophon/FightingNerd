@@ -1,8 +1,10 @@
 package io.github.sophon.discord.app.service
 
+import io.github.sophon.core.architecture.ExcludeFromCoverage
 import io.github.sophon.discord.app.outPort.LogPort
 import io.github.sophon.discord.inPort.LogUseCase
 
+@ExcludeFromCoverage("Logging")
 internal class LogServiceImpl(
     private val logPort: LogPort,
 ) : LogUseCase {
