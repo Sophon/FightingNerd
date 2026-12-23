@@ -27,6 +27,7 @@ kotlin {
             implementation(project(":feat:ewgf"))
             implementation(project(":feat:stats"))
             implementation(project(":feat:wiki"))
+            implementation(project(":feat:obs"))
 
             implementation(libs.napier)
             implementation(libs.kord)
