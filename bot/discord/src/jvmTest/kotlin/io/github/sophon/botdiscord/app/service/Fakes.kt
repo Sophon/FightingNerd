@@ -45,6 +45,7 @@ import io.github.sophon.discord.app.service.EwgfService
 import io.github.sophon.discord.app.service.GlossaryService
 import io.github.sophon.discord.app.service.MediaService
 import io.github.sophon.discord.app.service.MoveService
+import io.github.sophon.discord.inPort.LogUseCase
 import io.github.sophon.wiki.model.wiki.Game
 
 //region ports
@@ -476,3 +477,10 @@ internal fun discordConfigOf(
     return discordConfig
 }
 //endregion
+
+internal class FakeLogUseCase : LogUseCase {
+    override fun d(tag: String, throwable: Throwable?, message: () -> String): Unit = Unit
+    override fun i(tag: String, throwable: Throwable?, message: () -> String): Unit = Unit
+    override fun w(tag: String, throwable: Throwable?, message: () -> String): Unit = Unit
+    override fun e(tag: String, throwable: Throwable?, message: () -> String): Unit = Unit
+}

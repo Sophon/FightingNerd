@@ -1,6 +1,5 @@
 package io.github.sophon.discord.adapter.outbound.config
 
-import io.github.aakira.napier.Napier
 import io.github.sophon.core.architecture.Result
 import io.github.sophon.core.architecture.flatMap
 import io.github.sophon.core.architecture.map
@@ -11,6 +10,7 @@ import io.github.sophon.core.network.safeCall
 import io.github.sophon.discord.app.model.BotError
 import io.github.sophon.discord.app.model.discord.DiscordConfig
 import io.github.sophon.discord.app.outPort.LoadConfigPort
+import io.github.sophon.discord.inPort.LogUseCase
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import kotlinx.serialization.json.Json
@@ -19,6 +19,7 @@ import java.io.File
 internal class ConfigAdapter(
     private val httpClient: HttpClient,
     private val json: Json,
+    private val logUseCase: LogUseCase,
     private val configPath: String = CONFIG_PATH,
 ): LoadConfigPort {
     private var discordConfig: DiscordConfig? = null
@@ -36,7 +37,7 @@ internal class ConfigAdapter(
     override suspend fun download(): Result<DiscordConfig, BotError> {
         val cachedConfig = discordConfig
         val remoteConfigResult = fetchRemoteConfig()
-            .onError { error -> Napier.w(tag = TAG) { "Config download failed: $error" } }
+            .onError { error -> logUseCase.w(tag = TAG) { "Config download failed: $error" } }
 
         val result = when {
             remoteConfigResult is Result.Success -> remoteConfigResult

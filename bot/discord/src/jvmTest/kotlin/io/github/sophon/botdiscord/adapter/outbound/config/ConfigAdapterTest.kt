@@ -2,6 +2,7 @@ package io.github.sophon.botdiscord.adapter.outbound.config
 
 import assertk.assertThat
 import assertk.assertions.isEqualTo
+import io.github.sophon.botdiscord.app.service.FakeLogUseCase
 import io.github.sophon.core.architecture.Result
 import io.github.sophon.core.network.HttpClientFactory
 import io.github.sophon.discord.adapter.outbound.config.ConfigAdapter
@@ -89,6 +90,7 @@ class ConfigAdapterTest {
         val adapter = ConfigAdapter(
             httpClient = HttpClientFactory.create(remote.engine, json),
             json = json,
+            logUseCase = FakeLogUseCase(),
             configPath = configFile.path,
         )
         return adapter

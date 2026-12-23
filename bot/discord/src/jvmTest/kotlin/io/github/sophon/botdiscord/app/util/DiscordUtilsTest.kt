@@ -12,6 +12,7 @@ import dev.kord.rest.json.response.DiscordErrorResponse
 import dev.kord.rest.request.KtorRequestException
 import dev.kord.rest.request.RequestBuilder
 import dev.kord.rest.route.Route
+import io.github.sophon.botdiscord.app.service.FakeLogUseCase
 import io.github.sophon.discord.app.util.kordRestCall
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
@@ -28,7 +29,7 @@ class DiscordUtilsTest {
         var callCount = 0
 
         // when
-        kordRestCall(tag = TAG) { callCount++ }
+        kordRestCall(tag = TAG, logUseCase = FakeLogUseCase()) { callCount++ }
 
         // then
         assertThat(callCount).isEqualTo(1)
@@ -42,7 +43,7 @@ class DiscordUtilsTest {
         }
 
         // when
-        val result = kordRestCall(tag = TAG, block = block)
+        val result = kordRestCall(tag = TAG, logUseCase = FakeLogUseCase(), block = block)
 
         // then
         assertThat(result).isEqualTo(Unit)
@@ -54,7 +55,7 @@ class DiscordUtilsTest {
         val block: suspend () -> Unit = { error("Embed is longer than 6000 characters") }
 
         // when
-        val result = assertFailure { kordRestCall(tag = TAG, block = block) }
+        val result = assertFailure { kordRestCall(tag = TAG, logUseCase = FakeLogUseCase(), block = block) }
 
         // then
         result.isInstanceOf(IllegalStateException::class)
@@ -69,6 +70,7 @@ class DiscordUtilsTest {
         // when
         kordRestCall(
             tag = TAG,
+            logUseCase = FakeLogUseCase(),
             onForbidden = { errorMessage -> whispered = errorMessage },
         ) { throw exception }
 
@@ -85,6 +87,7 @@ class DiscordUtilsTest {
         // when
         kordRestCall(
             tag = TAG,
+            logUseCase = FakeLogUseCase(),
             onForbidden = { errorMessage -> whispered = errorMessage },
         ) { throw exception }
 
@@ -100,6 +103,7 @@ class DiscordUtilsTest {
         // when
         val result = kordRestCall(
             tag = TAG,
+            logUseCase = FakeLogUseCase(),
             onForbidden = { throw kordException(status = HttpStatusCode.Forbidden) },
         ) { throw exception }
 

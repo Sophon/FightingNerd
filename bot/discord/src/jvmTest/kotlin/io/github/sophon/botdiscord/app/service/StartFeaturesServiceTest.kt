@@ -168,6 +168,7 @@ class StartFeaturesServiceTest {
             configureAdminPort = configureAdminPort,
             configureWikiPort = configureWikiPort,
             statsPort = statsPort,
+            logUseCase = FakeLogUseCase(),
         )
         return service
     }
