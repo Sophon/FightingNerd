@@ -8,14 +8,14 @@ import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind
 import org.koin.dsl.module
 
-/**
- * @param dropRuleList logs matching any rule are dropped before reaching any output; JVM only for now
- */
-fun obsModule(dropRuleList: List<LogDropRule> = emptyList()): Module = module {
+val obsModule: Module = module {
     includes(platformModule)
 
-    single { LogDropRuleList(dropRuleList) }
     singleOf(::LogService).bind<LogUseCase>()
+}
+
+fun obsDropRulesModule(dropRuleList: List<LogDropRule>): Module = module {
+    single { LogDropRuleList(dropRuleList) }
 }
 
 internal expect val platformModule: Module

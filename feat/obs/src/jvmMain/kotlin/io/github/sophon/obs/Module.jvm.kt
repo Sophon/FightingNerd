@@ -22,7 +22,7 @@ internal actual val platformModule = module {
 
     // eager, so library logs are dropped from startup
     single(createdAtStart = true) {
-        val dropping = LogDropping(ruleList = get<LogDropRuleList>().ruleList)
+        val dropping = LogDropping(ruleList = getOrNull<LogDropRuleList>()?.ruleList.orEmpty())
         dropping.start()
         dropping
     }

@@ -86,6 +86,7 @@ import io.github.sophon.discord.inPort.RefreshWikiUseCase
 import io.github.sophon.discord.inPort.StartFeaturesUseCase
 import io.github.sophon.ewgfModule
 import io.github.sophon.glossaryinfil.infilModule
+import io.github.sophon.obs.obsDropRulesModule
 import io.github.sophon.obs.obsModule
 import io.github.sophon.statsModule
 import io.github.sophon.wiki.wikiModule
@@ -110,7 +111,7 @@ internal fun initKoin(
 
     modules(
         coreModule,
-        obsModule(dropRuleList = listOf(KordMessageSnapshotDropRule)),
+        obsDropRulesModule(listOf(KordMessageSnapshotDropRule)),
         dcBotModule(kord),
         adminModule(),
         statsModule(
@@ -130,6 +131,8 @@ internal fun initKoin(
 }
 
 internal fun dcBotModule(kord: Kord) = module {
+    includes(obsModule)
+
     single {
         val logUseCase = get<LogUseCase>()
         CoroutineScope(
