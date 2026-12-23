@@ -3,6 +3,7 @@ package io.github.sophon.app.service
 import assertk.assertThat
 import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
+import io.github.sophon.FakeAdminLogPort
 import io.github.sophon.app.outPort.AdminListPort
 import io.github.sophon.app.outPort.BanPort
 import io.github.sophon.core.architecture.DataError
@@ -105,6 +106,7 @@ class UnbanUserServiceTest {
         val service = UnbanUserService(
             adminListPort = FakeAdminListPort(adminIdList = listOf(ADMIN_ID)),
             banPort = banPort,
+            logPort = FakeAdminLogPort(),
         )
         return service
     }

@@ -2,6 +2,7 @@ package io.github.sophon.app.service
 
 import assertk.assertThat
 import assertk.assertions.isEqualTo
+import io.github.sophon.FakeAdminLogPort
 import io.github.sophon.app.outPort.AdminListPort
 import io.github.sophon.core.architecture.DataError
 import io.github.sophon.core.architecture.EmptyResult
@@ -15,7 +16,7 @@ class ConfigureAdminToolServiceTest {
         // given
         val expected = listOf(ADMIN_ID, OTHER_ADMIN_ID)
         val adminListPort = FakeAdminListPort()
-        val service = ConfigureAdminToolService(adminListPort = adminListPort)
+        val service = ConfigureAdminToolService(adminListPort = adminListPort, logPort = FakeAdminLogPort())
 
         // when
         val result = service.invoke(expected)
@@ -30,7 +31,7 @@ class ConfigureAdminToolServiceTest {
         // given
         val expected = listOf(OTHER_ADMIN_ID)
         val adminListPort = FakeAdminListPort(adminIdList = listOf(ADMIN_ID))
-        val service = ConfigureAdminToolService(adminListPort = adminListPort)
+        val service = ConfigureAdminToolService(adminListPort = adminListPort, logPort = FakeAdminLogPort())
 
         // when
         service.invoke(expected)
@@ -45,6 +46,7 @@ class ConfigureAdminToolServiceTest {
         val expected = Result.Error(AdminError.Database(DataError.Local.UNKNOWN))
         val service = ConfigureAdminToolService(
             adminListPort = FakeAdminListPort(error = AdminError.Database(DataError.Local.UNKNOWN)),
+            logPort = FakeAdminLogPort(),
         )
 
         // when

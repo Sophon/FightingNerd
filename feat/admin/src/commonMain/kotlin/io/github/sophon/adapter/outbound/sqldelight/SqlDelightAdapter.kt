@@ -1,7 +1,7 @@
 package io.github.sophon.adapter.outbound.sqldelight
 
-import io.github.aakira.napier.Napier
 import io.github.sophon.admin.data.AdminDatabase
+import io.github.sophon.app.outPort.AdminLogPort
 import io.github.sophon.app.outPort.BanPort
 import io.github.sophon.app.outPort.ClearExpiredBansPort
 import io.github.sophon.app.util.toBoolean
@@ -18,6 +18,7 @@ import kotlin.time.Instant
 internal class SqlDelightAdapter(
     driverFactory: DatabaseDriverFactory,
     private val clock: Clock,
+    private val logPort: AdminLogPort,
 ): BanPort, ClearExpiredBansPort {
     private val queries = AdminDatabase(driverFactory.createDriver()).banQueries
 
@@ -33,7 +34,7 @@ internal class SqlDelightAdapter(
                 )
                 Result.Success(Unit)
             } catch (e: Exception) {
-                Napier.e(throwable = e, tag = TAG) { "save(${ban.offenderId}) failed" }
+                logPort.e(throwable = e, tag = TAG) { "save(${ban.offenderId}) failed" }
                 Result.Error(DataError.Local.UNKNOWN)
             }
         }
@@ -46,7 +47,7 @@ internal class SqlDelightAdapter(
                 queries.unban(offenderId)
                 Result.Success(Unit)
             } catch (e: Exception) {
-                Napier.e(throwable = e, tag = TAG) { "delete($offenderId) failed" }
+                logPort.e(throwable = e, tag = TAG) { "delete($offenderId) failed" }
                 Result.Error(DataError.Local.UNKNOWN)
             }
         }
@@ -59,7 +60,7 @@ internal class SqlDelightAdapter(
                 val ban = queries.getBan(offenderId, ::toBan).executeAsOneOrNull()
                 Result.Success(ban)
             } catch (e: Exception) {
-                Napier.e(throwable = e, tag = TAG) { "getBan($offenderId) failed" }
+                logPort.e(throwable = e, tag = TAG) { "getBan($offenderId) failed" }
                 Result.Error(DataError.Local.UNKNOWN)
             }
         }
@@ -72,7 +73,7 @@ internal class SqlDelightAdapter(
                 queries.cleanExpiredBans(clock.now().toEpochMilliseconds())
                 Result.Success(Unit)
             } catch (e: Exception) {
-                Napier.e(throwable = e, tag = TAG) { "clear() failed" }
+                logPort.e(throwable = e, tag = TAG) { "clear() failed" }
                 Result.Error(DataError.Local.UNKNOWN)
             }
         }

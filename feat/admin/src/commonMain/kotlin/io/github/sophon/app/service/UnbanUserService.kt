@@ -1,8 +1,8 @@
 package io.github.sophon.app.service
 
-import io.github.aakira.napier.Napier
 import io.github.sophon.UnbanUserUseCase
 import io.github.sophon.app.outPort.AdminListPort
+import io.github.sophon.app.outPort.AdminLogPort
 import io.github.sophon.app.outPort.BanPort
 import io.github.sophon.core.architecture.EmptyResult
 import io.github.sophon.core.architecture.Result
@@ -15,6 +15,7 @@ import io.github.sophon.model.UnbanRequest
 internal class UnbanUserService(
     private val adminListPort: AdminListPort,
     private val banPort: BanPort,
+    private val logPort: AdminLogPort,
 ): UnbanUserUseCase {
     override suspend fun invoke(unbanRequest: UnbanRequest): EmptyResult<AdminError> {
         if (adminListPort.isAdmin(unbanRequest.issuerId).not()) {
@@ -23,8 +24,8 @@ internal class UnbanUserService(
 
         val result = banPort.unban(unbanRequest.offenderId)
             .mapError { error -> AdminError.Database(error) }
-            .onSuccess { Napier.i(tag = TAG) { "Unbanned ${unbanRequest.offenderId}" } }
-            .onError { error -> Napier.e(tag = TAG) { "${unbanRequest.offenderId}: $error" } }
+            .onSuccess { logPort.i(tag = TAG) { "Unbanned ${unbanRequest.offenderId}" } }
+            .onError { error -> logPort.e(tag = TAG) { "${unbanRequest.offenderId}: $error" } }
         return result
     }
 

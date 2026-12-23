@@ -3,6 +3,7 @@ package io.github.sophon.app.service
 import assertk.assertThat
 import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
+import io.github.sophon.FakeAdminLogPort
 import io.github.sophon.app.outPort.AdminListPort
 import io.github.sophon.app.outPort.BanPort
 import io.github.sophon.core.architecture.DataError
@@ -139,6 +140,7 @@ class BanUserServiceTest {
             adminListPort = FakeAdminListPort(adminIdList = listOf(ADMIN_ID)),
             banPort = banPort,
             clock = FixedClock(now),
+            logPort = FakeAdminLogPort(),
         )
         return service
     }

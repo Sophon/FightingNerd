@@ -18,8 +18,8 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(project(":core"))
+            implementation(project(":feat:obs"))
 
-            implementation(libs.napier)
             implementation(libs.kotlin.date.time)
 
             implementation(libs.sqldelight.coroutines)
