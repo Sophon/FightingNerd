@@ -19,7 +19,6 @@ kotlin {
             implementation(project(":core"))
 
             implementation(libs.kotlinx.coroutines.core)
-            implementation(libs.napier)
             implementation(libs.kotlin.date.time)
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.okio)
