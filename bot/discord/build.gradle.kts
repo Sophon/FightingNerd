@@ -76,6 +76,8 @@ val fatJar = tasks.register<Jar>("fatJar") {
 
 tasks.matching { it.name == "jvmRun" }.configureEach {
     (this as JavaExec).workingDir = rootProject.projectDir
+    // local runs only; the fatJar (production) falls back to INFO in logback.xml
+    systemProperty("LOG_LEVEL", "DEBUG")
 }
 
 buildkonfig {
