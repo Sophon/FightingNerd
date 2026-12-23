@@ -27,8 +27,8 @@ internal class PublishDailyReportService(
     }
 
     private fun DailyUsage.toTextLine(): String {
-        val usageText = usageList.joinToString(separator = SEPARATOR) { it.toText() }
-        val line = "$TEXT_TAG date=$date$SEPARATOR$usageText${SEPARATOR}errors: $errorCount"
+        val partList = (listOf("$TEXT_TAG date=$date") + usageList.map { it.toText() } + "errors: $errorCount")
+        val line = partList.joinToString(separator = SEPARATOR)
         return line
     }
 

@@ -1,12 +1,14 @@
 package io.github.sophon.obs.app.service
 
 import io.github.sophon.core.architecture.EmptyResult
+import io.github.sophon.core.architecture.ExcludeFromCoverage
 import io.github.sophon.core.architecture.Result
 import io.github.sophon.obs.PublishServerCountUseCase
 import io.github.sophon.obs.app.outPort.LogEventPort
 import io.github.sophon.obs.model.ObservabilityError
 import io.github.sophon.obs.model.ServerCount
 
+@ExcludeFromCoverage("plain port call")
 internal class PublishServerCountService(
     private val logEventPort: LogEventPort,
 ) : PublishServerCountUseCase {
