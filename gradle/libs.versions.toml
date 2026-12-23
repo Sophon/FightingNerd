@@ -25,7 +25,8 @@ kotlinx-coroutines = "1.11.0"
 kotlinx-coroutines-test = "1.11.0"
 kotlinx-serialization = "1.13.0"
 ktor = "3.6.1"
-logback = "1.6.8" # TODO: temporary - Kord message_snapshots workaround
+logback = "1.6.8"
+loki4j = "2.1.1"
 multiplatform-nav3-ui = "1.2.0"
 napier = "2.7.1"
 okio = "3.18.2"
@@ -110,7 +111,8 @@ datastore = { module = "androidx.datastore:datastore-preferences-core", version.
 
 # Misc
 kord = { module = "dev.kord:kord-core", version.ref = "kord"}
-logback = { module = "ch.qos.logback:logback-classic", version.ref = "logback" } # TODO: temporary - Kord message_snapshots workaround
+logback = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+loki4j = { module = "com.github.loki4j:loki-logback-appender", version.ref = "loki4j" }
 napier = { module = "io.github.aakira:napier", version.ref = "napier" }
 okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
 
