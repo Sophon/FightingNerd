@@ -1,5 +1,8 @@
 # BOT CHANGELOG
 
+## [v17.17.0] - 2026-12-23
+- `obs` - observability module reporting to Grafana Loki
+
 ## [v17.16.0] - 2026-12-23
 - completely rework logging
   - Kotlin Logging + Loki + Loki4j

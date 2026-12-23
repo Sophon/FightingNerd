@@ -8,7 +8,8 @@ import io.github.sophon.core.architecture.EmptyResult
 import io.github.sophon.core.architecture.Result
 import io.github.sophon.discord.app.model.BotError
 import io.github.sophon.discord.app.model.UsageReport
-import io.github.sophon.discord.app.outPort.PostReportPort
+import io.github.sophon.discord.app.outPort.PostDiscordReportPort
+import io.github.sophon.discord.app.outPort.PostObsReportPort
 import io.github.sophon.discord.app.service.PostDailyReportService
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
@@ -18,7 +19,7 @@ class PostDailyReportServiceTest {
     @Test
     fun `no archived report posts nothing`() = runTest {
         // given
-        val postReportPort = FakePostReportPort()
+        val postReportPort = FakePostDiscordReportPort()
         val service = postDailyReportService(
             statsPort = FakeStatsPort(latestReportResult = Result.Success(null)),
             postReportPort = postReportPort,
@@ -48,7 +49,7 @@ class PostDailyReportServiceTest {
     fun `latest report goes to the stats channels`() = runTest {
         // given
         val expected = (statsChannelIdList to usageReport)
-        val postReportPort = FakePostReportPort()
+        val postReportPort = FakePostDiscordReportPort()
         val service = postDailyReportService(postReportPort = postReportPort)
 
         // when
@@ -62,7 +63,7 @@ class PostDailyReportServiceTest {
     fun `failed post is returned`() = runTest {
         // given
         val expected = Result.Error(BotError.Kord("Missing access"))
-        val service = postDailyReportService(postReportPort = FakePostReportPort(result = expected))
+        val service = postDailyReportService(postReportPort = FakePostDiscordReportPort(result = expected))
 
         // when
         val result = service()
@@ -87,7 +88,7 @@ class PostDailyReportServiceTest {
     @Test
     fun `failed config load posts nothing`() = runTest {
         // given
-        val postReportPort = FakePostReportPort()
+        val postReportPort = FakePostDiscordReportPort()
         val service = postDailyReportService(
             loadConfigPort = FakeLoadConfigPort(Result.Error(BotError.FileError("discordConfig.json"))),
             postReportPort = postReportPort,
@@ -101,9 +102,9 @@ class PostDailyReportServiceTest {
     }
 
 
-    private class FakePostReportPort(
+    private class FakePostDiscordReportPort(
         private val result: EmptyResult<BotError> = Result.Success(Unit),
-    ): PostReportPort {
+    ): PostDiscordReportPort {
         val postList = mutableListOf<Pair<List<String>, UsageReport>>()
 
         override suspend fun post(channelIdList: List<String>, usageReport: UsageReport): EmptyResult<BotError> {
@@ -112,17 +113,24 @@ class PostDailyReportServiceTest {
         }
     }
 
+    private class FakePostObsReportPort(
+        private val result: EmptyResult<BotError> = Result.Success(Unit),
+    ): PostObsReportPort {
+        override suspend fun post(usageReport: UsageReport): EmptyResult<BotError> = result
+    }
+
     private fun postDailyReportService(
         loadConfigPort: FakeLoadConfigPort = FakeLoadConfigPort(
             Result.Success(discordConfigOf(statsChannelIdList = statsChannelIdList)),
         ),
         statsPort: FakeStatsPort = FakeStatsPort(latestReportResult = Result.Success(usageReport)),
-        postReportPort: FakePostReportPort = FakePostReportPort(),
+        postReportPort: FakePostDiscordReportPort = FakePostDiscordReportPort(),
     ): PostDailyReportService {
         val service = PostDailyReportService(
             loadConfigPort = loadConfigPort,
             statsPort = statsPort,
-            postReportPort = postReportPort,
+            postDiscordReportPort = postReportPort,
+            postObsReportPort = FakePostObsReportPort(),
         )
         return service
     }
