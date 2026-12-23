@@ -21,7 +21,6 @@ kotlin {
 
             implementation(libs.bundles.ktor)
 
-            implementation(libs.napier)
             implementation(libs.kotlin.date.time)
 
             implementation(libs.sqldelight.coroutines)
