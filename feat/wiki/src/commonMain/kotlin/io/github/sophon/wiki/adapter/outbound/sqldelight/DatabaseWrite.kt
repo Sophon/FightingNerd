@@ -8,9 +8,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
 
-/**
- * Runs [write] on [databaseWriteDispatcher] - the port only sees [DataError.Local], so the exception is logged here.
- */
 internal suspend fun runDatabaseWrite(
     logger: KLogger,
     description: String,

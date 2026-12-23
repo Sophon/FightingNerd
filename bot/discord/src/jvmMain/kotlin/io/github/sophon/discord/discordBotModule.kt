@@ -258,5 +258,5 @@ private fun openFingerprintedDriver(
 }
 
 
-// not `logger` - Koin's `Scope.logger` shadows it inside definitions
+// not called logger because Koin's `Scope.logger` shadows it inside definitions
 private val exceptionLogger = KotlinLogging.logger {}

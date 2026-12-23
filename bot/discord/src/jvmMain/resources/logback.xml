@@ -6,8 +6,8 @@
         </encoder>
     </appender>
 
-    <!-- INFO unless LOG_LEVEL (system property or env var) says otherwise; production never sets it, jvmRun sets DEBUG -->
-    <!-- only our code; libraries (Kord, Ktor) stay at root's INFO, they flood at DEBUG -->
+    <!-- INFO by default - production never changes it, jvmRun sets DEBUG -->
+    <!-- only applies our code - libraries (Kord, Ktor) stay at root's INFO, they flood at DEBUG -->
     <logger name="io.github.sophon" level="${LOG_LEVEL:-INFO}" />
 
     <root level="INFO">
