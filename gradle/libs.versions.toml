@@ -24,11 +24,11 @@ kotlinx-collections-immutable = "0.5.2"
 kotlinx-coroutines = "1.11.0"
 kotlinx-coroutines-test = "1.11.0"
 kotlinx-serialization = "1.13.0"
+kotlin-logging = "8.0.7"
 ktor = "3.6.1"
 logback = "1.6.8"
 loki4j = "2.1.1"
 multiplatform-nav3-ui = "1.2.0"
-napier = "2.7.1"
 okio = "3.18.2"
 play-review = "2.0.2"
 revenuecat = "4.1.0"
@@ -73,7 +73,6 @@ ktor-ios = { module = "io.ktor:ktor-client-ios", version.ref = "ktor" }
 ktor-java = { module = "io.ktor:ktor-client-java", version.ref = "ktor"}
 ktor-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktor"}
 ktor-logging = { module = "io.ktor:ktor-client-logging", version.ref = "ktor"}
-ktor-slf = { module = "org.slf4j:slf4j-simple", version.ref = "slf"}
 ktor-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
 ktor-mock = { module = "io.ktor:ktor-client-mock", version.ref = "ktor" }
 
@@ -113,7 +112,8 @@ datastore = { module = "androidx.datastore:datastore-preferences-core", version.
 kord = { module = "dev.kord:kord-core", version.ref = "kord"}
 logback = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
 loki4j = { module = "com.github.loki4j:loki-logback-appender", version.ref = "loki4j" }
-napier = { module = "io.github.aakira:napier", version.ref = "napier" }
+kotlin-logging = { module = "io.github.oshai:kotlin-logging", version.ref = "kotlin-logging" }
+slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf" }
 okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
 
 
