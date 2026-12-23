@@ -8,7 +8,7 @@ import com.github.loki4j.logback.PipelineConfigAppenderBase.HttpCfg
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 
-// in code, not logback.xml, so the host keeps its own Logback config
+// in code, not logback.xml, so it's only attached when the Loki env vars are set
 internal class LokiShipping(
     private val settings: LokiSettings,
 ) {
