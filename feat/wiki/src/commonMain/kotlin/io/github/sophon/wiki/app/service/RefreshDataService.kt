@@ -1,6 +1,6 @@
 package io.github.sophon.wiki.app.service
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.DataError
 import io.github.sophon.core.architecture.EmptyResult
 import io.github.sophon.core.architecture.Result
@@ -48,6 +48,8 @@ internal class RefreshDataService(
     private val strikeCharacterListPort: StrikeCharacterListPort,
     private val publishWikiEventPort: PublishWikiEventPort,
 ) : RefreshDataUseCase {
+    private val logger = KotlinLogging.logger {}
+
     private val downloadSemaphore = Semaphore(MAX_PARALLEL_GAME_DOWNLOADS)
     private val refreshingGameMutex = Mutex()
     private val gamesMarkedForRefresh = mutableSetOf<Game>()
@@ -106,7 +108,7 @@ internal class RefreshDataService(
         } catch (exception: CancellationException) {
             throw exception
         } catch (exception: Exception) {
-            Napier.e(throwable = exception, tag = TAG) { "${game.id}: refresh crashed" }
+            logger.error(exception) { "${game.id}: refresh crashed" }
             publish(WikiEvent.Refresh.Failure(game, WikiError.DownloadError("$exception")))
         } finally {
             withContext(NonCancellable) {
@@ -170,13 +172,13 @@ internal class RefreshDataService(
     private suspend fun downloadCharacterList(game: Game): Result<List<Character>, WikiError> {
         val downloadResult = fetchGameDataPort.fetchCharacterList(game)
             .onError { error ->
-                Napier.w(tag = TAG) { "${game.id}: character list download failed - $error" }
+                logger.warn { "${game.id}: character list download failed - $error" }
             }
             .mapError { error -> error.toWikiError() }
             .map { characterList -> characterList.map { character -> character.normalize() } }
             .flatMap { characterList -> saveCharacterList(game, characterList).map { characterList } }
             .onSuccess { characterList ->
-                Napier.i(tag = TAG) { "${game.id}: ${characterList.size} characters downloaded" }
+                logger.info { "${game.id}: ${characterList.size} characters downloaded" }
             }
 
         return downloadResult
@@ -185,10 +187,10 @@ internal class RefreshDataService(
     private suspend fun downloadMoveList(character: Character): EmptyResult<WikiError> {
         val downloadResult = fetchGameDataPort.fetchMoveList(character)
             .onSuccess { moveList ->
-                Napier.d(tag = TAG) { "${character.id.naturalId} (${character.id.game.id}): ${moveList.size} moves downloaded" }
+                logger.debug { "${character.id.naturalId} (${character.id.game.id}): ${moveList.size} moves downloaded" }
             }
             .onError { error ->
-                Napier.w(tag = TAG) { "${character.id.naturalId} (${character.id.game.id}): move list download failed - $error" }
+                logger.warn { "${character.id.naturalId} (${character.id.game.id}): move list download failed - $error" }
             }
             .mapError { error -> error.toWikiError() }
             .flatMap { moveList ->
@@ -200,7 +202,7 @@ internal class RefreshDataService(
     }
 
     private fun timeoutError(label: String): Result<Nothing, WikiError> {
-        Napier.w(tag = TAG) { "$label: download timed out" }
+        logger.warn { "$label: download timed out" }
         val timeoutResult = Result.Error(DataError.Remote.REQUEST_TIMEOUT.toWikiError())
         return timeoutResult
     }
@@ -228,7 +230,7 @@ internal class RefreshDataService(
         val saveResult = saveCharacterListPort.saveCharacterList(characterList)
             .mapError { error -> error.toWikiError() }
             .onError { error ->
-                Napier.w(tag = TAG) { "${game.id}: character list save failed - $error" }
+                logger.warn { "${game.id}: character list save failed - $error" }
             }
 
         return saveResult
@@ -241,7 +243,7 @@ internal class RefreshDataService(
         val saveResult = saveMoveListPort.saveMoveList(characterId, moveList)
             .mapError { error -> error.toWikiError() }
             .onError { error ->
-                Napier.w(tag = TAG) { "${characterId.naturalId} (${characterId.game.id}): move list save failed - $error" }
+                logger.warn { "${characterId.naturalId} (${characterId.game.id}): move list save failed - $error" }
             }
 
         return saveResult
@@ -254,7 +256,7 @@ internal class RefreshDataService(
         val strikeResult = strikeCharacterListPort.strike(game, downloadedIdSet)
             .mapError { error -> error.toWikiError() }
             .onError { error ->
-                Napier.w(tag = TAG) { "${game.id}: character strikes failed - $error" }
+                logger.warn { "${game.id}: character strikes failed - $error" }
             }
 
         return strikeResult
@@ -270,14 +272,13 @@ internal class RefreshDataService(
 
         if (droppedMoveList.isNotEmpty()) {
             val droppedIdList = droppedMoveList.map { move -> move.remoteId ?: move.input }
-            Napier.w(tag = TAG) { "${characterId.naturalId} (${characterId.game.id}): duplicate inputs dropped - $droppedIdList" }
+            logger.warn { "${characterId.naturalId} (${characterId.game.id}): duplicate inputs dropped - $droppedIdList" }
         }
         return uniqueMoveList
     }
 
 
     private companion object {
-        const val TAG = "RefreshDataService"
         const val MAX_PARALLEL_GAME_DOWNLOADS = 3
         val DOWNLOAD_TIMEOUT = 1.minutes
     }
