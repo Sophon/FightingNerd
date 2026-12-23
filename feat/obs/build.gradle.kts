@@ -18,6 +18,8 @@ kotlin {
         commonMain.dependencies {
             implementation(project(":core"))
 
+            implementation(libs.kotlin.date.time)
+
             api(libs.koin.core)
         }
 
