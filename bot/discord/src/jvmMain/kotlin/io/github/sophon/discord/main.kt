@@ -6,6 +6,7 @@ import io.github.sophon.core.util.maskSecret
 import io.github.sophon.discord.adapter.inbound.kord.DiscordBot
 import io.github.sophon.discord.adapter.inbound.scheduler.GlossaryScheduler
 import io.github.sophon.discord.adapter.inbound.scheduler.ReportScheduler
+import io.github.sophon.discord.adapter.inbound.scheduler.ServerCountScheduler
 import io.github.sophon.discord.adapter.inbound.scheduler.WikiScheduler
 import io.github.sophon.discord.adapter.outbound.logback.KordMessageSnapshotDropRule
 import io.github.sophon.discord.adapter.outbound.logback.LogDropping
@@ -34,6 +35,7 @@ internal suspend fun main() = coroutineScope {
 
     val discordBot = getKoin().get<DiscordBot>()
     getKoin().get<ReportScheduler>().start()
+    getKoin().get<ServerCountScheduler>().start()
     getKoin().get<WikiScheduler>().start()
     getKoin().get<GlossaryScheduler>().start()
 

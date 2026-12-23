@@ -9,6 +9,7 @@ import io.github.sophon.core.architecture.Result
 import io.github.sophon.discord.app.model.BotError
 import io.github.sophon.discord.app.model.UsageReport
 import io.github.sophon.discord.app.outPort.PostDiscordReportPort
+import io.github.sophon.discord.app.outPort.PostObsReportPort
 import io.github.sophon.discord.app.service.PostDailyReportService
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.LocalDate
@@ -112,6 +113,12 @@ class PostDailyReportServiceTest {
         }
     }
 
+    private class FakePostObsReportPort(
+        private val result: EmptyResult<BotError> = Result.Success(Unit),
+    ): PostObsReportPort {
+        override suspend fun post(usageReport: UsageReport): EmptyResult<BotError> = result
+    }
+
     private fun postDailyReportService(
         loadConfigPort: FakeLoadConfigPort = FakeLoadConfigPort(
             Result.Success(discordConfigOf(statsChannelIdList = statsChannelIdList)),
@@ -123,6 +130,7 @@ class PostDailyReportServiceTest {
             loadConfigPort = loadConfigPort,
             statsPort = statsPort,
             postDiscordReportPort = postReportPort,
+            postObsReportPort = FakePostObsReportPort(),
         )
         return service
     }

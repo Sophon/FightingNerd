@@ -37,11 +37,11 @@ internal class PostDailyReportService(
     private suspend fun post(usageReport: UsageReport): EmptyResult<BotError> {
         val result = loadConfigPort.load()
             .flatMap { discordConfig ->
+                postObsReportPort.post(usageReport = usageReport)
                 postDiscordReportPort.post(
                     channelIdList = discordConfig.statsConfig.statsChannelIdList,
                     usageReport = usageReport,
                 )
-                postObsReportPort.post(usageReport = usageReport)
             }
         return result
     }

@@ -2,9 +2,11 @@ package io.github.sophon.discord.adapter.outbound.obs
 
 import io.github.sophon.discord.adapter.outbound.stats.FAILED_COMMAND_NAME
 import io.github.sophon.discord.app.model.BotError
+import io.github.sophon.discord.app.model.ServerCount
 import io.github.sophon.discord.app.model.UsageReport
 import io.github.sophon.obs.model.DailyUsage
 import io.github.sophon.obs.model.ObservabilityError
+import io.github.sophon.obs.model.ServerCount as ObsServerCount
 
 /**
  * Failures are recorded by stats as a usage of [FAILED_COMMAND_NAME] - they're split out into [DailyUsage.errorCount].
@@ -17,6 +19,15 @@ internal fun UsageReport.toDailyUsage(): DailyUsage {
         errorCount = failedList.sumOf { usage -> usage.count },
     )
     return dailyUsage
+}
+
+internal fun ServerCount.toObs(): ObsServerCount {
+    val serverCount = ObsServerCount(
+        date = date,
+        serverCount = serverCount,
+        userCount = userCount,
+    )
+    return serverCount
 }
 
 internal fun ObservabilityError.toDomainError(): BotError {
