@@ -1,6 +1,6 @@
 package io.github.sophon.adapter.outbound.sqldelight
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.app.outPort.DeletePlayerPort
 import io.github.sophon.app.outPort.LoadPlayerPort
 import io.github.sophon.app.outPort.SavePlayerPort
@@ -16,6 +16,8 @@ import kotlinx.coroutines.withContext
 internal class SqlDelightPlayerAdapter(
     driverFactory: EwgfDatabaseDriverFactory,
 ): LoadPlayerPort, SavePlayerPort, UpdatePolarisIdPort, DeletePlayerPort {
+    private val logger = KotlinLogging.logger {}
+
     private val queries = EwgfDatabase(driverFactory.createDriver()).playerQueries
 
     override suspend fun get(discordId: String): Result<Player?, DataError> {
@@ -24,7 +26,7 @@ internal class SqlDelightPlayerAdapter(
                 val player = queries.getPlayerByDiscordId(discordId, ::toPlayer).executeAsOneOrNull()
                 Result.Success(player)
             } catch (e: Exception) {
-                Napier.e(throwable = e, tag = TAG) { "get($discordId) failed" }
+                logger.error(e) { "get($discordId) failed" }
                 Result.Error(DataError.Local.UNKNOWN)
             }
         }
@@ -41,7 +43,7 @@ internal class SqlDelightPlayerAdapter(
                 )
                 Result.Success(Unit)
             } catch (e: Exception) {
-                Napier.e(throwable = e, tag = TAG) { "save(${player.discordId}) failed" }
+                logger.error(e) { "save(${player.discordId}) failed" }
                 Result.Error(DataError.Local.UNKNOWN)
             }
         }
@@ -54,7 +56,7 @@ internal class SqlDelightPlayerAdapter(
                 queries.updatePolarisId(discordId = discordId, polarisId = polarisId)
                 Result.Success(Unit)
             } catch (e: Exception) {
-                Napier.e(throwable = e, tag = TAG) { "update($discordId) failed" }
+                logger.error(e) { "update($discordId) failed" }
                 Result.Error(DataError.Local.UNKNOWN)
             }
         }
@@ -67,7 +69,7 @@ internal class SqlDelightPlayerAdapter(
                 queries.delete(discordId)
                 Result.Success(Unit)
             } catch (e: Exception) {
-                Napier.e(throwable = e, tag = TAG) { "delete($discordId) failed" }
+                logger.error(e) { "delete($discordId) failed" }
                 Result.Error(DataError.Local.UNKNOWN)
             }
         }
@@ -86,10 +88,5 @@ internal class SqlDelightPlayerAdapter(
             name = name,
         )
         return player
-    }
-
-
-    private companion object {
-        const val TAG = "SqlDelightPlayerAdapter"
     }
 }

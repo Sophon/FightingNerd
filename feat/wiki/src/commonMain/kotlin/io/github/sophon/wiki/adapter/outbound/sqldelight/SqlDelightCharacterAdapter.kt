@@ -1,6 +1,7 @@
 package io.github.sophon.wiki.adapter.outbound.sqldelight
 
 import app.cash.sqldelight.coroutines.asFlow
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.DataError
 import io.github.sophon.core.architecture.EmptyResult
 import io.github.sophon.wiki.adapter.outbound.sqldelight.SqlDelightCharacterAdapter.Companion.STRIKE_LIMIT
@@ -35,6 +36,8 @@ internal class SqlDelightCharacterAdapter(
     SaveMoveListPort,
     StrikeCharacterListPort,
     DeleteCharacterListPort {
+    private val logger = KotlinLogging.logger {}
+
     private val database by wikiDatabase
 
     override fun subscribe(game: Game): Flow<List<Character>> {
@@ -53,7 +56,7 @@ internal class SqlDelightCharacterAdapter(
     override suspend fun saveCharacterList(
         characterList: List<Character>,
     ): EmptyResult<DataError.Local> {
-        val result = runDatabaseWrite(TAG, "saveCharacterList(${characterList.size} characters)") {
+        val result = runDatabaseWrite(logger, "saveCharacterList(${characterList.size} characters)") {
             database.transaction {
                 characterList.forEach { character ->
                     val game = character.id.game
@@ -70,7 +73,7 @@ internal class SqlDelightCharacterAdapter(
         moveList: List<Move>,
     ): EmptyResult<DataError.Local> {
         val game = characterId.game
-        val result = runDatabaseWrite(TAG, "saveMoveList(${game.id}, ${characterId.naturalId})") {
+        val result = runDatabaseWrite(logger, "saveMoveList(${game.id}, ${characterId.naturalId})") {
             database.transaction {
                 val characterRowId = database.characterQueries
                     .selectId(game = game.id, natural_id = characterId.naturalId)
@@ -86,7 +89,7 @@ internal class SqlDelightCharacterAdapter(
         game: Game,
         downloadedIdSet: Set<CharacterId>,
     ): EmptyResult<DataError.Local> {
-        val result = runDatabaseWrite(TAG, "strike(${game.id})") {
+        val result = runDatabaseWrite(logger, "strike(${game.id})") {
             database.transaction {
                 database.characterQueries.strikeAbsent(
                     game = game.id,
@@ -99,7 +102,7 @@ internal class SqlDelightCharacterAdapter(
     }
 
     override suspend fun delete(game: Game): EmptyResult<DataError.Local> {
-        val result = runDatabaseWrite(TAG, "delete(${game.id})") {
+        val result = runDatabaseWrite(logger, "delete(${game.id})") {
             database.characterQueries.deleteByGame(game = game.id)
         }
         return result
@@ -276,7 +279,6 @@ internal class SqlDelightCharacterAdapter(
 
 
     private companion object {
-        const val TAG = "SqlDelightCharacterAdapter"
         const val STRIKE_LIMIT = 5L
     }
 }

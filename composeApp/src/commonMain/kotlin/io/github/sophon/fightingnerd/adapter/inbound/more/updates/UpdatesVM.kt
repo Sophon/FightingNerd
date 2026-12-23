@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import fightingnerd.composeapp.generated.resources.Res
 import fightingnerd.composeapp.generated.resources.home_refresh_success
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.onError
 import io.github.sophon.core.architecture.onSuccess
 import io.github.sophon.fightingnerd.adapter.inbound.more.toUiUpdatesFeatureList
@@ -35,6 +35,8 @@ internal class UpdatesVM(
     private val startRefreshUseCase: StartRefreshUseCase,
     private val subscribeToRefreshEventsUseCase: SubscribeToRefreshEventsUseCase,
 ): ViewModel() {
+    private val logger = KotlinLogging.logger {}
+
     private val _state = MutableStateFlow(UpdatesState())
     val state = flow {
         coroutineScope {
@@ -113,7 +115,7 @@ internal class UpdatesVM(
                     )
                 }
                 .onError { error ->
-                    Napier.e(tag = TAG) { "setUpdatePeriod: $error" }
+                    logger.error { "setUpdatePeriod: $error" }
                     overlayService.show(error)
                 }
         }
@@ -135,7 +137,7 @@ internal class UpdatesVM(
                     }
                 }
                 .onError { error ->
-                    Napier.e(tag = TAG) { "subscribeToFeatureList: $error" }
+                    logger.error { "subscribeToFeatureList: $error" }
                 }
         }
     }
@@ -178,15 +180,10 @@ internal class UpdatesVM(
                     )
                 }
                 is RefreshEvent.Failure -> {
-                    Napier.e(tag = TAG) { "refresh ${event.game.id}: ${event.error}" }
+                    logger.error { "refresh ${event.game.id}: ${event.error}" }
                     overlayService.show(event.error)
                 }
             }
         }
-    }
-
-
-    companion object {
-        private const val TAG = "UpdatesVM"
     }
 }

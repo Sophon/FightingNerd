@@ -1,6 +1,7 @@
 package io.github.sophon.wiki.adapter.outbound.sqldelight
 
 import app.cash.sqldelight.coroutines.asFlow
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.DataError
 import io.github.sophon.core.architecture.EmptyResult
 import io.github.sophon.wiki.adapter.outbound.sqldelight.mapper.toDomain
@@ -28,6 +29,8 @@ internal class SqlDelightMoveAdapter(
     LoadMovePort,
     LoadLastUpdatePort,
     DeleteMoveListPort {
+    private val logger = KotlinLogging.logger {}
+
     private val database by wikiDatabase
 
     override fun subscribe(characterId: CharacterId): Flow<List<Move>> {
@@ -57,7 +60,7 @@ internal class SqlDelightMoveAdapter(
     }
 
     override suspend fun delete(game: Game): EmptyResult<DataError.Local> {
-        val result = runDatabaseWrite(TAG, "delete(${game.id})") {
+        val result = runDatabaseWrite(logger, "delete(${game.id})") {
             database.moveQueries.deleteByGame(game = game.id)
         }
         return result
@@ -115,10 +118,5 @@ internal class SqlDelightMoveAdapter(
             loadedMove
         }
         return move
-    }
-
-
-    private companion object {
-        const val TAG = "SqlDelightMoveAdapter"
     }
 }

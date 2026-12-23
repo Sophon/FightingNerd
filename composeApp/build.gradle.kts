@@ -68,8 +68,6 @@ kotlin {
             implementation(libs.koin.android)
             implementation(libs.koin.androidx.compose)
 
-            implementation(libs.napier)
-
             implementation(libs.sqldelight.driver.android)
 
             implementation(libs.androidx.work.runtime)
@@ -104,8 +102,6 @@ kotlin {
             implementation(libs.coil.core)
             implementation(libs.coil.svg)
             implementation(libs.coil.network.ktor)
-
-            implementation(libs.napier)
 
             implementation(libs.kotlinx.serialization.json)
 

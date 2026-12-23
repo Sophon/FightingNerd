@@ -1,6 +1,6 @@
 package io.github.sophon.app.service
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.GetReportUseCase
 import io.github.sophon.app.outPort.MonthReportPort
 import io.github.sophon.core.architecture.Result
@@ -12,15 +12,12 @@ internal class GetReportService(
     private val dayRolloverService: DayRolloverService,
     private val monthReportPort: MonthReportPort,
 ) : GetReportUseCase {
+    private val logger = KotlinLogging.logger {}
+
     override suspend fun invoke(): Result<List<DailyReport>, StatsError> {
         val result = dayRolloverService
             .withCurrentReport { monthReportPort.loadMonth() }
-            .onError { error -> Napier.e(tag = TAG) { error.errors.joinToString() } }
+            .onError { error -> logger.error { error.errors.joinToString() } }
         return result
-    }
-
-
-    private companion object {
-        const val TAG = "GetReportService"
     }
 }

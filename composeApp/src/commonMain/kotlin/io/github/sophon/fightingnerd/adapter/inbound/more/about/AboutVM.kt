@@ -2,7 +2,7 @@ package io.github.sophon.fightingnerd.adapter.inbound.more.about
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.onError
 import io.github.sophon.fightingnerd.adapter.inbound.coreUi.OverlayService
 import io.github.sophon.fightingnerd.inPort.OpenUrlUseCase
@@ -24,6 +24,8 @@ internal class AboutVM(
     private val subscribeToWikisUseCase: SubscribeToWikisUseCase,
     private val overlayService: OverlayService,
 ) : ViewModel() {
+    private val logger = KotlinLogging.logger {}
+
     private val screenStopWatch = ScreenStopWatch()
     private val _state = MutableStateFlow(AboutState())
     val state: StateFlow<AboutState> = _state.asStateFlow()
@@ -36,7 +38,7 @@ internal class AboutVM(
     fun openUrl(url: String) {
         openUrlUseCase(url)
             .onError { error ->
-                Napier.e(tag = TAG) { "openUrl ($url): $error" }
+                logger.error { "openUrl ($url): $error" }
                 overlayService.show(error)
             }
     }
@@ -63,6 +65,3 @@ internal class AboutVM(
         }
     }
 }
-
-
-private const val TAG = "AboutVM"

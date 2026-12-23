@@ -1,6 +1,6 @@
 package io.github.sophon.wiki.app.service
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.EmptyResult
 import io.github.sophon.core.architecture.Result
 import io.github.sophon.core.architecture.flatMap
@@ -21,6 +21,8 @@ internal class ConfigureWikiService(
     private val deleteMoveListPort: DeleteMoveListPort,
     private val deleteCharacterListPort: DeleteCharacterListPort,
 ) : ConfigureWikiUseCase {
+    private val logger = KotlinLogging.logger {}
+
     override suspend fun invoke(wikiConfig: WikiConfig): EmptyResult<WikiError> {
         val disabledGameSet = (Game.entries.toSet() - wikiConfig.enabledGameSet)
 
@@ -28,10 +30,10 @@ internal class ConfigureWikiService(
             .flatMap { deleteDataFor(disabledGameSet) }
             .onSuccess {
                 val enabledGames = wikiConfig.enabledGameSet.map { it.id }
-                Napier.i(tag = TAG) { "${enabledGames.size}: $enabledGames" }
+                logger.info { "${enabledGames.size}: $enabledGames" }
             }
             .onError { error ->
-                Napier.e(tag = TAG) { error.toString() }
+                logger.error { error.toString() }
             }
 
         return result
@@ -48,17 +50,12 @@ internal class ConfigureWikiService(
             .flatMap { deleteCharacterListPort.delete(game) }
             .mapError { error -> error.toWikiError() }
             .onSuccess {
-                Napier.i(tag = TAG) { "Deleted data for ${game.id}" }
+                logger.info { "Deleted data for ${game.id}" }
             }
             .onError { error ->
-                Napier.w(tag = TAG) { "Failed to delete data for ${game.id}: $error" }
+                logger.warn { "Failed to delete data for ${game.id}: $error" }
             }
 
         return result
-    }
-
-
-    private companion object {
-        const val TAG = "ConfigureWikiService"
     }
 }

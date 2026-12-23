@@ -20,7 +20,6 @@ kotlin {
             implementation(project(":core"))
 
             implementation(libs.bundles.ktor)
-            implementation(libs.napier)
 
             implementation(libs.sqldelight.coroutines)
             implementation(libs.sqldelight.primitive.adapters)

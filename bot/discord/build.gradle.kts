@@ -28,12 +28,12 @@ kotlin {
             implementation(project(":feat:stats"))
             implementation(project(":feat:wiki"))
 
-            implementation(libs.napier)
             implementation(libs.kord)
             implementation(libs.kotlin.date.time)
             implementation(libs.kotlin.reflect)
             implementation(libs.ktor.java)
-            implementation(libs.logback) // TODO: temporary - Kord message_snapshots workaround
+            implementation(libs.logback)
+            implementation(libs.loki4j)
             implementation(libs.sqldelight.driver.sqlite)
 
             api(libs.koin.core)
@@ -48,12 +48,6 @@ kotlin {
             implementation(libs.ktor.mock)
         }
     }
-}
-
-// TODO: temporary - Kord message_snapshots workaround
-// slf4j-simple (from core) would compete with Logback, and fatJar keeps whichever comes first
-configurations.configureEach {
-    exclude(group = "org.slf4j", module = "slf4j-simple")
 }
 
 val fatJar = tasks.register<Jar>("fatJar") {
@@ -82,6 +76,8 @@ val fatJar = tasks.register<Jar>("fatJar") {
 
 tasks.matching { it.name == "jvmRun" }.configureEach {
     (this as JavaExec).workingDir = rootProject.projectDir
+    // overrides the log level setting for debugging purposes
+    systemProperty("LOG_LEVEL", "DEBUG")
 }
 
 buildkonfig {

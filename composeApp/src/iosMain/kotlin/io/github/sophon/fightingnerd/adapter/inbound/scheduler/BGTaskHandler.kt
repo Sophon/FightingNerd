@@ -1,6 +1,6 @@
 package io.github.sophon.fightingnerd.adapter.inbound.scheduler
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.onError
 import io.github.sophon.fightingnerd.adapter.TASK_IDENTIFIER
 import io.github.sophon.fightingnerd.app.model.RefreshEvent
@@ -23,7 +23,7 @@ internal fun registerBGTask() {
         launchHandler = { task -> task?.let(::handleBGTask) },
     )
     if (registered.not()) {
-        Napier.e(tag = TAG) { "BGTask registration failed for $TASK_IDENTIFIER" }
+        logger.error { "BGTask registration failed for $TASK_IDENTIFIER" }
     }
 }
 
@@ -40,22 +40,22 @@ private fun handleBGTask(task: BGTask) {
             refreshDataUseCase().collect { event ->
                 when (event) {
                     is RefreshEvent.Failure -> {
-                        Napier.e(tag = TAG) { "bgTask: ${event.error}" }
+                        logger.error { "bgTask: ${event.error}" }
                         success = false
                     }
-                    is RefreshEvent.Finished -> Napier.i(tag = TAG) { "bgTask: $event" }
+                    is RefreshEvent.Finished -> logger.info { "bgTask: $event" }
                     is RefreshEvent.Started, is RefreshEvent.Progress -> {}
                 }
             }
         } catch (e: Exception) {
-            Napier.e(tag = TAG, throwable = e) { "bgTask crashed" }
+            logger.error(e) { "bgTask crashed" }
             success = false
         } finally {
             // iOS tasks are one-shot - queue the next run with the saved period
             val period = subscribeToUpdatePeriodUseCase().first()
             if (period != null) {
                 setUpdatePeriodUseCase(period)
-                    .onError { error -> Napier.e(tag = TAG) { "bgTask: rescheduling failed - $error" } }
+                    .onError { error -> logger.error { "bgTask: rescheduling failed - $error" } }
             }
             task.setTaskCompletedWithSuccess(success)
         }
@@ -68,4 +68,4 @@ private fun handleBGTask(task: BGTask) {
 }
 
 
-private const val TAG = "Scheduler"
+private val logger = KotlinLogging.logger {}

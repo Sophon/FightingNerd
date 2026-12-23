@@ -1,15 +1,16 @@
 package io.github.sophon.discord
 
 import dev.kord.core.Kord
-import io.github.aakira.napier.Antilog
-import io.github.aakira.napier.DebugAntilog
-import io.github.aakira.napier.LogLevel
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.util.maskSecret
 import io.github.sophon.discord.adapter.inbound.kord.DiscordBot
 import io.github.sophon.discord.adapter.inbound.scheduler.GlossaryScheduler
 import io.github.sophon.discord.adapter.inbound.scheduler.ReportScheduler
 import io.github.sophon.discord.adapter.inbound.scheduler.WikiScheduler
+import io.github.sophon.discord.adapter.outbound.logback.KordMessageSnapshotDropRule
+import io.github.sophon.discord.adapter.outbound.logback.LogDropping
+import io.github.sophon.discord.adapter.outbound.loki.LokiSettings
+import io.github.sophon.discord.adapter.outbound.loki.LokiShipping
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.java.Java
 import io.ktor.client.plugins.HttpTimeout
@@ -21,13 +22,15 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import org.koin.java.KoinJavaComponent.getKoin
-import java.io.EOFException
 import java.io.File
 
 internal suspend fun main() = coroutineScope {
-    initLogging()
-    val kord = createKord()
+    startLogging()
+
+    val apiKey = getApiKey()
+    val kord = createKord(apiKey.value)
     initKoin(kord)
+    logApiKey(apiKey)
 
     val discordBot = getKoin().get<DiscordBot>()
     getKoin().get<ReportScheduler>().start()
@@ -39,33 +42,8 @@ internal suspend fun main() = coroutineScope {
     }.join()
 }
 
-private fun initLogging() {
-    if (isDebugBuild()) {
-        Napier.base(DebugAntilog())
-    } else {
-        Napier.base(
-            object : Antilog() {
-                override fun performLog(
-                    priority: LogLevel,
-                    tag: String?,
-                    throwable: Throwable?,
-                    message: String?,
-                ) {
-                    if (priority == LogLevel.INFO || priority == LogLevel.ERROR) {
-                        println("${priority.name.uppercase()}: ${tag ?: "null"} - $message")
-
-                        if (throwable !is EOFException) {
-                            throwable?.printStackTrace()
-                        }
-                    }
-                }
-            }
-        )
-    }
-}
-
-private suspend fun createKord(): Kord {
-    return Kord(token = getApiKey()) {
+private suspend fun createKord(apiKey: String): Kord {
+    return Kord(token = apiKey) {
         httpClient = HttpClient(Java) {
             install(ContentNegotiation) {
                 json(
@@ -88,11 +66,16 @@ private suspend fun createKord(): Kord {
     }
 }
 
-private fun getApiKey(): String {
+// first thing in main, so library logs are dropped and shipped from startup
+private fun startLogging() {
+    LokiShipping(settings = LokiSettings.fromEnvironment(System.getenv())).start()
+    LogDropping(ruleList = listOf(KordMessageSnapshotDropRule)).start()
+}
+
+private fun getApiKey(): ApiKey {
     // env var first (for production/Docker)
     System.getenv(ENV_API_DISCORD)?.let { apiKey ->
-        Napier.i(tag = TAG) { "API from env: ${apiKey.maskSecret()}" }
-        return apiKey
+        return ApiKey.Env(apiKey)
     }
 
     // fall back to config file (for local development)
@@ -106,13 +89,24 @@ private fun getApiKey(): String {
     }
     val localConfig = json.decodeFromString<LocalDiscordConfig>(configFile.readText())
 
-    return localConfig.discordBotApiKey.also { apiKey ->
-        Napier.d(tag = TAG) { "API from file: $apiKey" }
+    return ApiKey.ConfigFile(localConfig.discordBotApiKey)
+}
+
+private fun logApiKey(apiKey: ApiKey) {
+    when (apiKey) {
+        is ApiKey.Env -> logger.info { "API from env: ${apiKey.value.maskSecret()}" }
+        is ApiKey.ConfigFile -> logger.debug { "API from file: ${apiKey.value}" }
     }
 }
 
-private fun isDebugBuild(): Boolean {
-    return System.getenv(BUILD_KEY_ENV) != BUILD_VAL_PROD
+private sealed interface ApiKey {
+    val value: String
+
+    @JvmInline
+    value class Env(override val value: String) : ApiKey
+
+    @JvmInline
+    value class ConfigFile(override val value: String) : ApiKey
 }
 
 /**
@@ -124,4 +118,4 @@ private data class LocalDiscordConfig(
 )
 
 
-private const val TAG = "DiscordBot"
+private val logger = KotlinLogging.logger {}

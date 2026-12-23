@@ -1,6 +1,10 @@
 # BOT CHANGELOG
 
-## [v17.15.0] - 2026-12-19
+## [v17.16.0] - 2026-12-23
+- completely rework logging
+  - Kotlin Logging + Loki + Loki4j
+
+## [v17.15.1] - 2026-12-19
 - fixed bug where autocomplete would use its label instead of value
 
 ## [v17.15.0] - 2026-12-15

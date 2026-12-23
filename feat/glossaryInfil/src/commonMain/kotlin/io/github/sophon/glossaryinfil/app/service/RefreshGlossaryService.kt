@@ -1,6 +1,6 @@
 package io.github.sophon.glossaryinfil.app.service
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.EmptyResult
 import io.github.sophon.core.architecture.Result
 import io.github.sophon.core.architecture.flatMap
@@ -19,6 +19,8 @@ internal class RefreshGlossaryService(
     private val fetchGlossaryPort: FetchGlossaryPort,
     private val replaceGlossaryPort: ReplaceGlossaryPort,
 ): RefreshGlossaryUseCase {
+    private val logger = KotlinLogging.logger {}
+
     private val refreshMutex = Mutex()
 
     override suspend fun invoke(): EmptyResult<GlossaryError> {
@@ -26,7 +28,7 @@ internal class RefreshGlossaryService(
             fetchGlossaryPort.fetch()
                 .mapError { error -> GlossaryError.Download(error) }
                 .flatMap { itemList -> replaceGlossary(itemList) }
-                .onError { error -> Napier.e(tag = TAG) { "refresh failed: $error" } }
+                .onError { error -> logger.error { "refresh failed: $error" } }
         }
         return result
     }
@@ -37,12 +39,7 @@ internal class RefreshGlossaryService(
 
         val result = replaceGlossaryPort.replace(itemList)
             .mapError { error -> GlossaryError.Database(error) }
-            .onSuccess { Napier.i(tag = TAG) { "${itemList.size} glossary items saved" } }
+            .onSuccess { logger.info { "${itemList.size} glossary items saved" } }
         return result
-    }
-
-
-    private companion object {
-        const val TAG = "RefreshGlossaryService"
     }
 }

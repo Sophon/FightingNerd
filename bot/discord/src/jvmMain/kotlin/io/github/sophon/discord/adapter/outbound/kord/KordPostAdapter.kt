@@ -8,7 +8,7 @@ import dev.kord.core.entity.channel.MessageChannel
 import dev.kord.core.entity.channel.TextChannel
 import dev.kord.rest.builder.message.embed
 import dev.kord.rest.request.RestRequestException
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.EmptyResult
 import io.github.sophon.core.architecture.ExcludeFromCoverage
 import io.github.sophon.core.architecture.Result
@@ -22,6 +22,8 @@ import io.github.sophon.discord.app.outPort.PostReportPort
 internal class KordPostAdapter(
     private val kord: Kord,
 ): PostReportPort, ForwardPort {
+    private val logger = KotlinLogging.logger {}
+
     /**
      * Tries every channel, a broken one doesn't stop the rest - the last error is returned.
      */
@@ -39,7 +41,7 @@ internal class KordPostAdapter(
         sourceMessageId: String,
         targetChannelId: String,
     ): EmptyResult<BotError> {
-        Napier.i(tag = TAG) { "Forward to channel: $targetChannelId" }
+        logger.info { "Forward to channel: $targetChannelId" }
 
         val result = try {
             val sourceEmbed = kord.getChannelOf<MessageChannel>(Snowflake(sourceChannelId))
@@ -65,7 +67,7 @@ internal class KordPostAdapter(
 
 
     private suspend fun post(channelId: String, usageReport: UsageReport): EmptyResult<BotError> {
-        Napier.i(tag = TAG) { "Daily report to channel: $channelId" }
+        logger.info { "Daily report to channel: $channelId" }
 
         val result = try {
             val channel = kord.getChannelOf<TextChannel>(Snowflake(channelId))
@@ -79,10 +81,5 @@ internal class KordPostAdapter(
             Result.Error(BotError.Kord(e.toString()))
         }
         return result
-    }
-
-
-    private companion object {
-        const val TAG = "KordPostAdapter"
     }
 }

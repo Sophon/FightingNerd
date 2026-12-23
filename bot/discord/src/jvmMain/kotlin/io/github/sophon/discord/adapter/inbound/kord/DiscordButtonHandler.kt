@@ -2,7 +2,7 @@ package io.github.sophon.discord.adapter.inbound.kord
 
 import dev.kord.core.behavior.interaction.response.PublicMessageInteractionResponseBehavior
 import dev.kord.core.entity.interaction.ButtonInteraction
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.onError
 import io.github.sophon.core.architecture.onSuccess
 import io.github.sophon.discord.adapter.inbound.kord.ui.characterEmbed
@@ -24,6 +24,8 @@ internal class DiscordButtonHandler(
     private val kordResponder: KordResponder,
     private val processButtonEventUseCase: ProcessButtonEventUseCase,
 ) {
+    private val logger = KotlinLogging.logger {}
+
     suspend fun process(interaction: ButtonInteraction) {
         val buttonEvent = decodeToButtonEvent(
             buttonId = interaction.componentId,
@@ -31,11 +33,11 @@ internal class DiscordButtonHandler(
             sourceMessageId = interaction.message.id.toString(),
         )
         if (buttonEvent == null) {
-            Napier.w(tag = TAG) { "Unknown button: ${interaction.componentId}" }
+            logger.warn { "Unknown button: ${interaction.componentId}" }
             return
         }
 
-        kordRestCall(TAG) {
+        kordRestCall {
             val deferredResponse = interaction.deferPublicMessageUpdate()
             respondToButtonEvent(
                 interaction = interaction,
@@ -52,7 +54,6 @@ internal class DiscordButtonHandler(
         deferredResponse: PublicMessageInteractionResponseBehavior,
     ) {
         kordRestCall(
-            tag = TAG,
             onForbidden = { errorMessage ->
                 kordResponder.whisper(response = deferredResponse, errorMessage = errorMessage)
             },
@@ -170,12 +171,7 @@ internal class DiscordButtonHandler(
                         is ButtonEvent.Forward -> {}
                     }
                 }
-                .onError { error -> Napier.e(tag = TAG) { "Button event failed: $error" } }
+                .onError { error -> logger.error { "Button event failed: $error" } }
         }
-    }
-
-
-    private companion object {
-        const val TAG = "DiscordButtonHandler"
     }
 }

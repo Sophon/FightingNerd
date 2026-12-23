@@ -1,6 +1,6 @@
 package io.github.sophon.glossaryinfil.app.service
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.Result
 import io.github.sophon.core.architecture.flatMap
 import io.github.sophon.core.architecture.map
@@ -17,15 +17,17 @@ internal class SearchGlossaryService(
     private val loadGlossaryItemListPort: LoadGlossaryItemListPort,
     private val countGlossaryItemsPort: CountGlossaryItemsPort,
 ): SearchGlossaryUseCase {
+    private val logger = KotlinLogging.logger {}
+
     override suspend fun invoke(query: String): Result<List<GlossaryItem>, GlossaryError> {
-        Napier.d(tag = TAG) { "query: $query" }
+        logger.debug { "query: $query" }
         val compactQuery = query.removeWhiteSpace()
 
         val result = loadGlossaryItemListPort.load(query = query, compactQuery = compactQuery)
             .mapError { error -> GlossaryError.Database(error) }
             .flatMap { itemList -> requireStoredGlossary(itemList) }
             .map { itemList -> itemList.sortedByRelevance(query, compactQuery) }
-            .onError { error -> Napier.e(tag = TAG) { "$query: $error" } }
+            .onError { error -> logger.error { "$query: $error" } }
         return result
     }
 
@@ -64,10 +66,5 @@ internal class SearchGlossaryService(
             }
         )
         return sorted
-    }
-
-
-    private companion object {
-        const val TAG = "SearchGlossaryService"
     }
 }

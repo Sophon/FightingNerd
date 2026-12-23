@@ -28,7 +28,7 @@ class DiscordUtilsTest {
         var callCount = 0
 
         // when
-        kordRestCall(tag = TAG) { callCount++ }
+        kordRestCall { callCount++ }
 
         // then
         assertThat(callCount).isEqualTo(1)
@@ -42,7 +42,7 @@ class DiscordUtilsTest {
         }
 
         // when
-        val result = kordRestCall(tag = TAG, block = block)
+        val result = kordRestCall(block = block)
 
         // then
         assertThat(result).isEqualTo(Unit)
@@ -54,7 +54,7 @@ class DiscordUtilsTest {
         val block: suspend () -> Unit = { error("Embed is longer than 6000 characters") }
 
         // when
-        val result = assertFailure { kordRestCall(tag = TAG, block = block) }
+        val result = assertFailure { kordRestCall(block = block) }
 
         // then
         result.isInstanceOf(IllegalStateException::class)
@@ -68,7 +68,6 @@ class DiscordUtilsTest {
 
         // when
         kordRestCall(
-            tag = TAG,
             onForbidden = { errorMessage -> whispered = errorMessage },
         ) { throw exception }
 
@@ -84,7 +83,6 @@ class DiscordUtilsTest {
 
         // when
         kordRestCall(
-            tag = TAG,
             onForbidden = { errorMessage -> whispered = errorMessage },
         ) { throw exception }
 
@@ -99,7 +97,6 @@ class DiscordUtilsTest {
 
         // when
         val result = kordRestCall(
-            tag = TAG,
             onForbidden = { throw kordException(status = HttpStatusCode.Forbidden) },
         ) { throw exception }
 
@@ -120,5 +117,4 @@ private suspend fun kordException(status: HttpStatusCode): KtorRequestException 
     return exception
 }
 
-private const val TAG = "DiscordUtilsTest"
 private const val MISSING_READ_HISTORY = "Cannot reply without permission to read message history"

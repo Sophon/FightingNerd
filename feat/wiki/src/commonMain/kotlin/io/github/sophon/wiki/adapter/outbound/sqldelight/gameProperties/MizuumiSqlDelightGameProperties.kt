@@ -1,6 +1,6 @@
 package io.github.sophon.wiki.adapter.outbound.sqldelight.gameProperties
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.wiki.adapter.outbound.sqldelight.LazyWikiDB
 import io.github.sophon.wiki.data.mizuumi.Mbtl_move
 import io.github.sophon.wiki.data.mizuumi.Uni2_character
@@ -18,6 +18,8 @@ import io.github.sophon.wiki.model.wiki.Game
 internal class MizuumiSqlDelightGameProperties(
     wikiDatabase: LazyWikiDB,
 ) : SqlDelightGameProperties {
+    private val logger = KotlinLogging.logger {}
+
     private val database by wikiDatabase
 
     override fun saveCharacterProperties(
@@ -56,7 +58,7 @@ internal class MizuumiSqlDelightGameProperties(
                 vorpal_trait = properties.vorpalTrait,
             )
 
-            else -> Napier.w(tag = TAG) { "no table for ${properties::class.simpleName}" }
+            else -> logger.warn { "no table for ${properties::class.simpleName}" }
         }
     }
 
@@ -112,7 +114,7 @@ internal class MizuumiSqlDelightGameProperties(
                 curse_time = properties.curseTime,
             )
 
-            else -> Napier.w(tag = TAG) { "no table for ${properties::class.simpleName}" }
+            else -> logger.warn { "no table for ${properties::class.simpleName}" }
         }
     }
 
@@ -148,11 +150,6 @@ internal class MizuumiSqlDelightGameProperties(
             else -> emptyMap()
         }
         return propertiesByMoveRowId
-    }
-
-
-    private companion object {
-        const val TAG = "MizuumiSqlDelightGameProperties"
     }
 }
 

@@ -1,6 +1,6 @@
 package io.github.sophon.wiki.adapter.outbound.sqldelight.gameProperties
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.wiki.adapter.outbound.sqldelight.LazyWikiDB
 import io.github.sophon.wiki.data.dreamCancel.Cotw_move
 import io.github.sophon.wiki.data.dreamCancel.Kofxv_move
@@ -14,6 +14,8 @@ import io.github.sophon.wiki.model.wiki.Game
 internal class DreamCancelSqlDelightGameProperties(
     wikiDatabase: LazyWikiDB,
 ) : SqlDelightGameProperties {
+    private val logger = KotlinLogging.logger {}
+
     private val database by wikiDatabase
 
     // KoF XV and COTW characters have no game properties
@@ -37,7 +39,7 @@ internal class DreamCancelSqlDelightGameProperties(
                 rev_damage = properties.revDamage,
             )
 
-            else -> Napier.w(tag = TAG) { "no table for ${properties::class.simpleName}" }
+            else -> logger.warn { "no table for ${properties::class.simpleName}" }
         }
     }
 
@@ -58,11 +60,6 @@ internal class DreamCancelSqlDelightGameProperties(
             else -> emptyMap()
         }
         return propertiesByMoveRowId
-    }
-
-
-    private companion object {
-        const val TAG = "DreamCancelSqlDelightGameProperties"
     }
 }
 

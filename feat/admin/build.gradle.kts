@@ -19,7 +19,6 @@ kotlin {
         commonMain.dependencies {
             implementation(project(":core"))
 
-            implementation(libs.napier)
             implementation(libs.kotlin.date.time)
 
             implementation(libs.sqldelight.coroutines)
