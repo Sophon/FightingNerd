@@ -29,12 +29,10 @@ kotlin {
             implementation(project(":feat:wiki"))
             implementation(project(":feat:obs"))
 
-            implementation(libs.napier)
             implementation(libs.kord)
             implementation(libs.kotlin.date.time)
             implementation(libs.kotlin.reflect)
             implementation(libs.ktor.java)
-            implementation(libs.logback) // TODO: temporary - Kord message_snapshots workaround
             implementation(libs.sqldelight.driver.sqlite)
 
             api(libs.koin.core)
@@ -51,8 +49,7 @@ kotlin {
     }
 }
 
-// TODO: temporary - Kord message_snapshots workaround
-// slf4j-simple (from core) would compete with Logback, and fatJar keeps whichever comes first
+// slf4j-simple (from core) would compete with Logback (from obs), and fatJar keeps whichever comes first
 configurations.configureEach {
     exclude(group = "org.slf4j", module = "slf4j-simple")
 }
