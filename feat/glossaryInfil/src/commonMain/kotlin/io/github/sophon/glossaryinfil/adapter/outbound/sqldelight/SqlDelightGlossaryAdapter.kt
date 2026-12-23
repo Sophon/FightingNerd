@@ -1,6 +1,6 @@
 package io.github.sophon.glossaryinfil.adapter.outbound.sqldelight
 
-import io.github.aakira.napier.Napier
+import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.DataError
 import io.github.sophon.core.architecture.EmptyResult
 import io.github.sophon.core.architecture.Result
@@ -14,6 +14,8 @@ import kotlinx.coroutines.withContext
 internal class SqlDelightGlossaryAdapter(
     glossaryDatabase: LazyGlossaryDB,
 ): ReplaceGlossaryPort, LoadGlossaryItemListPort, CountGlossaryItemsPort {
+    private val logger = KotlinLogging.logger {}
+
     private val database by glossaryDatabase
 
     override suspend fun replace(itemList: List<GlossaryItem>): EmptyResult<DataError.Local> {
@@ -77,7 +79,7 @@ internal class SqlDelightGlossaryAdapter(
             try {
                 Result.Success(query())
             } catch (e: Exception) {
-                Napier.e(throwable = e, tag = TAG) { "$description failed" }
+                logger.error(e) { "$description failed" }
                 Result.Error(DataError.Local.UNKNOWN)
             }
         }
@@ -120,8 +122,6 @@ internal class SqlDelightGlossaryAdapter(
 
 
     private companion object {
-        const val TAG = "SqlDelightGlossaryAdapter"
-
         // must match the ESCAPE character in GlossaryItem.sq
         const val LIKE_ESCAPE = '!'
     }
