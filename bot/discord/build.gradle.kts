@@ -25,6 +25,7 @@ kotlin {
             implementation(project(":feat:admin"))
             implementation(project(":feat:glossaryInfil"))
             implementation(project(":feat:ewgf"))
+            implementation(project(":feat:obs"))
             implementation(project(":feat:stats"))
             implementation(project(":feat:wiki"))
 

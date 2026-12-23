@@ -4,6 +4,6 @@ import io.github.sophon.core.architecture.EmptyResult
 import io.github.sophon.discord.app.model.BotError
 import io.github.sophon.discord.app.model.UsageReport
 
-internal interface PostReportPort {
-    suspend fun post(channelIdList: List<String>, usageReport: UsageReport): EmptyResult<BotError>
+internal interface PostObsReportPort {
+    suspend fun post(usageReport: UsageReport): EmptyResult<BotError>
 }

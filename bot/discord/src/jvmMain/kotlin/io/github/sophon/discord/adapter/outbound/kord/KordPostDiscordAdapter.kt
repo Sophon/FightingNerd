@@ -16,12 +16,12 @@ import io.github.sophon.discord.adapter.inbound.kord.ui.dailyReportEmbed
 import io.github.sophon.discord.app.model.BotError
 import io.github.sophon.discord.app.model.UsageReport
 import io.github.sophon.discord.app.outPort.ForwardPort
-import io.github.sophon.discord.app.outPort.PostReportPort
+import io.github.sophon.discord.app.outPort.PostDiscordReportPort
 
 @ExcludeFromCoverage("UI")
-internal class KordPostAdapter(
+internal class KordPostDiscordAdapter(
     private val kord: Kord,
-): PostReportPort, ForwardPort {
+): PostDiscordReportPort, ForwardPort {
     private val logger = KotlinLogging.logger {}
 
     /**

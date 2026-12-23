@@ -46,5 +46,6 @@ include(":feat:admin")
 include(":feat:ewgf")
 include(":feat:stats")
 include(":feat:wiki")
+include(":feat:obs")
 
 include(":testSuite")
