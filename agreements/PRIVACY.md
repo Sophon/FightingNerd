@@ -1,5 +1,5 @@
 # Privacy Policy for FightingNerd
-**Last Updated:** 2026-06-26
+**Last Updated:** 2026-12-24
 
 ## Overview
 FightingNerd is a set of fighting game frame data tool.
@@ -39,14 +39,16 @@ When the bot encounters an error processing a command, minimal debugging informa
 - the command query that caused the error
 - the server name
 
+Logs, including the daily aggregate usage report, are sent to Grafana Cloud (Grafana Labs), which acts as the log storage provider.
+
 **Purpose:** Debugging and improving bot reliability  
-**Retention:** Platform logs are retained for approximately 7 days, then automatically deleted  
+**Retention:** Logs are retained for approximately 14 days, then automatically deleted  
 **Access:** Only authorized developers can view logs  
 **Not permanently stored:** This data is not saved to any database
 
 ### What bot data is never used for
 Data collected by the bot is never:
-- shared with third parties
+- shared with third parties, other than the log storage provider listed below
 - used for advertising
 - sold
 - used for tracking
@@ -55,6 +57,7 @@ Data collected by the bot is never:
 
 FightingNerd interacts with:
 - **Discord API** — used by the bot to send and receive messages
+- **Grafana Cloud** — stores the bot's logs and daily usage reports
 - **Game Wikis** — publicly available frame data and related fighting game data is fetched from:
     - Wavu Wiki (Tekken)
     - SuperCombo (Capcom fighters, Mortal Kombat)
@@ -69,7 +72,7 @@ Each of these services has its own privacy policy governing their public data.
 
 For bot users, the following rights apply:
 - **Access** — error log data that may have been temporarily captured can be requested
-- **Data minimization** — only minimal error information is captured, and it is automatically deleted after 7 days
+- **Data minimization** — only minimal error information is captured, and it is automatically deleted after approximately 14 days
 
 For app users: no data is collected, so there is nothing to access, delete, or modify.
 

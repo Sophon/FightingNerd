@@ -21,15 +21,24 @@ internal class PublishDailyReportService(
 
 
     private fun DailyUsage.toMetricLine(): String {
-        val usage = usageList.sumOf { it.count }
-        val line = "$METRIC_TAG date=$date usage=$usage errors=$errorCount"
+        val line = "$METRIC_TAG date=$date usage=${totalUsage()} errors=$errorCount"
         return line
     }
 
     private fun DailyUsage.toTextLine(): String {
-        val partList = (listOf("$TEXT_TAG date=$date") + usageList.map { it.toText() } + "errors: $errorCount")
+        val partList = (
+            listOf("$TEXT_TAG date=$date") +
+                usageList.map { it.toText() } +
+                "errors: $errorCount" +
+                "total: ${totalUsage()}"
+        )
         val line = partList.joinToString(separator = SEPARATOR)
         return line
+    }
+
+    private fun DailyUsage.totalUsage(): Long {
+        val total = usageList.sumOf { it.count }
+        return total
     }
 
     private fun DailyUsage.Usage.toText(): String {
