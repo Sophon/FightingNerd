@@ -1,5 +1,8 @@
 # BOT CHANGELOG
 
+## [v17.18.0] - 2026-12-24
+- `obs` - daily report includes the sum of usage
+
 ## [v17.17.0] - 2026-12-23
 - `obs` - observability module reporting to Grafana Loki
 
