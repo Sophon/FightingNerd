@@ -1,0 +1,21 @@
+services:
+  bot:
+    image: ghcr.io/sophon/fightingnerd/bot:latest
+    container_name: fightingnerd
+    restart: unless-stopped
+    # secrets, exists only on the VM
+    env_file: .env
+    environment:
+      ENV: production
+      BANLIST_DATABASE_PATH: /data/banlist.db
+      EWGF_DATABASE_PATH: /data/playerlist.db
+      STATS_DIR: /data/stats
+      WIKI_DATABASE_DIR: /data/wiki
+    volumes:
+      - ./data:/data
+    # docker never rotates logs by default
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

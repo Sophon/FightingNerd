@@ -1,4 +1,4 @@
-name: Deploy Discord Bot to Fly.io
+name: Deploy Discord Bot
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   deploy:
-    name: Deploy to Fly.io
+    name: Deploy bot
     runs-on: ubuntu-latest
 
     steps:
@@ -20,10 +20,17 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Get version from commit message
+      # scripts/botRelease.sh creates the commit: title = version, body = "Deploy-Target: oracle|fly|both"
+      - name: Get version and deploy target from commit message
         id: version
         run: |
-          VERSION=$(git log -1 --pretty=%B)
+          VERSION=$(git log -1 --pretty=%s)
+          TARGET=$(git log -1 --pretty='%(trailers:key=Deploy-Target,valueonly)')
+          case "$TARGET" in
+            oracle|fly|both) ;;
+            *) echo "::error::Missing or unknown Deploy-Target: '$TARGET'"; exit 1 ;;
+          esac
+          echo "target=${TARGET}" >> $GITHUB_OUTPUT
           echo "version=${VERSION}" >> $GITHUB_OUTPUT
           echo "tag=bot-${VERSION}" >> $GITHUB_OUTPUT
 
@@ -50,6 +57,7 @@ jobs:
         with:
           context: .
           push: true
+          platforms: linux/amd64,linux/arm64
           tags: |
             ghcr.io/sophon/fightingnerd/bot:${{ steps.version.outputs.version }}
             ghcr.io/sophon/fightingnerd/bot:latest
@@ -58,12 +66,44 @@ jobs:
 
       # ========== FLY.IO DEPLOYMENT ==========
       - name: Setup Flyctl
+        if: steps.version.outputs.target != 'oracle'
         uses: superfly/flyctl-actions/setup-flyctl@master
 
       - name: Deploy to Fly.io
+        if: steps.version.outputs.target != 'oracle'
         run: flyctl deploy --remote-only --no-cache --app fightingnerd
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+
+      # ========== ORACLE DEPLOYMENT ==========
+      - name: Deploy to Oracle
+        if: steps.version.outputs.target != 'fly'
+        env:
+          ORACLE_HOST: ${{ secrets.ORACLE_HOST }}
+          ORACLE_SSH_KEY: ${{ secrets.ORACLE_SSH_KEY }}
+          ORACLE_KNOWN_HOSTS: ${{ secrets.ORACLE_KNOWN_HOSTS }}
+        run: |
+          KEY="$RUNNER_TEMP/oracle_key"
+          KNOWN_HOSTS="$RUNNER_TEMP/oracle_known_hosts"
+          (umask 077; echo "$ORACLE_SSH_KEY" > "$KEY")
+          echo "$ORACLE_KNOWN_HOSTS" > "$KNOWN_HOSTS"
+          SSH_OPTS=(-i "$KEY" -o "UserKnownHostsFile=$KNOWN_HOSTS" -o StrictHostKeyChecking=yes -o BatchMode=yes)
+
+          scp "${SSH_OPTS[@]}" docker-compose.yml "ubuntu@$ORACLE_HOST:/opt/fightingnerd/docker-compose.yml"
+          ssh "${SSH_OPTS[@]}" "ubuntu@$ORACLE_HOST" bash -s <<'EOF'
+          set -euo pipefail
+          cd /opt/fightingnerd
+          sudo docker compose pull
+          sudo docker compose up -d --force-recreate
+
+          # docker restarts a crashing bot, so "running" alone doesn't prove it's healthy
+          sleep 30
+          STATE=$(sudo docker inspect --format '{{.State.Status}} {{.RestartCount}}' fightingnerd)
+          if [ "$STATE" != "running 0" ]; then
+            echo "Bot isn't healthy (status, restarts): $STATE"
+            exit 1
+          fi
+          EOF
 
       # ========== CHANGELOG & RELEASE ==========
       - name: Extract changelog
