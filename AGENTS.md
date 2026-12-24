@@ -129,7 +129,7 @@ Kord based. Hosted on cloud via Fly.io (`fly.toml`)
   3. the commit will be the version number
   4. apply tag with the version number
   5. push to remote
-  6. trigger a workflow for release - `deploy-bot-immediate` or `deploy-bot-scheduled`
+  6. trigger a workflow for release - `deploy-bot-immediate`
   7. in other words, each commit in the release branch is a release
   - the steps above are handled by `scripts/botRelease.sh` or `scripts/appRelease.sh`
     - both take the version name (including the starting `v`) and ask you to type `RELEASE` to confirm

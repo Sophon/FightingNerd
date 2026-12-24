@@ -31,7 +31,7 @@ echo ""
 echo -e "${YELLOW}This will:${NC}"
 echo -e "${YELLOW}  1. Snapshot dev into release_bot branch${NC}"
 echo -e "${YELLOW}  2. Push release_bot to origin${NC}"
-echo -e "${YELLOW}  3. Trigger deploy-bot-immediate.yml workflow${NC}"
+echo -e "${YELLOW}  3. Trigger deploy-bot.yml workflow${NC}"
 echo -e "${YELLOW}     - Tags bot-${VERSION}${NC}"
 echo -e "${YELLOW}     - Builds and pushes Docker image to GHCR${NC}"
 echo -e "${YELLOW}     - Deploys immediately to the target you pick below${NC}"
@@ -45,20 +45,14 @@ echo "  2. Fly.io"
 echo "  3. Both"
 read -rp "Pick 1, 2 or 3 (anything else cancels): " TARGET
 case "$TARGET" in
-    1) TARGET_NAME="Oracle" ;;
-    2) TARGET_NAME="Fly.io" ;;
-    3) TARGET_NAME="Oracle and Fly.io" ;;
+    1) DEPLOY_TARGET="oracle"; TARGET_NAME="Oracle" ;;
+    2) DEPLOY_TARGET="fly"; TARGET_NAME="Fly.io" ;;
+    3) DEPLOY_TARGET="both"; TARGET_NAME="Oracle and Fly.io" ;;
     *)
         echo -e "${RED}Cancelled.${NC}"
         exit 1
         ;;
 esac
-
-# deploy-bot-immediate.yml always deploys to Fly.io, and only there
-if [ "$TARGET" != "2" ]; then
-    echo -e "${RED}ERROR: can't deploy to ${TARGET_NAME} yet, deploy-bot-immediate.yml only supports Fly.io${NC}"
-    exit 1
-fi
 
 echo ""
 echo -e "${CYAN}Updating dev...${NC}"
@@ -71,7 +65,8 @@ git checkout release_bot
 git rm -rf . --ignore-unmatch > /dev/null
 git checkout dev -- .
 git add .
-git commit -m "${VERSION}"
+# deploy-bot.yml reads the version from the title and the target from the body
+git commit -m "${VERSION}" -m "Deploy-Target: ${DEPLOY_TARGET}"
 
 echo ""
 echo -e "${CYAN}Returning to dev...${NC}"
