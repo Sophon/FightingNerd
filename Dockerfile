@@ -1,5 +1,5 @@
-# Build stage
-FROM gradle:8.5-jdk21 AS builder
+# Build stage, runs natively because the JAR is the same for every architecture
+FROM --platform=$BUILDPLATFORM gradle:8.5-jdk21 AS builder
 
 WORKDIR /app
 
@@ -31,8 +31,7 @@ WORKDIR /app
 # Copy the fat JAR from builder
 COPY --from=builder /app/bot/discord/build/libs/discord-bot-all.jar /app/discord-bot.jar
 
-# Create /res directory for config volume
-RUN mkdir -p /app/res
+# No RUN in this stage, it would need emulation when building for ARM
 COPY res/discordConfig.json /app/res/discordConfig.json
 
 # Run the bot

@@ -31,19 +31,28 @@ echo ""
 echo -e "${YELLOW}This will:${NC}"
 echo -e "${YELLOW}  1. Snapshot dev into release_bot branch${NC}"
 echo -e "${YELLOW}  2. Push release_bot to origin${NC}"
-echo -e "${YELLOW}  3. Trigger deploy-bot-immediate.yml workflow${NC}"
+echo -e "${YELLOW}  3. Trigger deploy-bot.yml workflow${NC}"
 echo -e "${YELLOW}     - Tags bot-${VERSION}${NC}"
 echo -e "${YELLOW}     - Builds and pushes Docker image to GHCR${NC}"
-echo -e "${YELLOW}     - Deploys to Fly.io immediately${NC}"
+echo -e "${YELLOW}     - Deploys immediately to the target you pick below${NC}"
 echo -e "${YELLOW}     - Creates GitHub Release Bot ${VERSION}${NC}"
 echo ""
 echo -e "${YELLOW}Reminder: bot/discord/CHANGELOG.md should have an entry for ${VERSION}${NC}"
 echo ""
-read -rp "Type 'RELEASE' to confirm: " CONFIRM
-if [ "$CONFIRM" != "RELEASE" ]; then
-    echo -e "${RED}Cancelled.${NC}"
-    exit 1
-fi
+echo "Where do you want to deploy?"
+echo "  1. Oracle"
+echo "  2. Fly.io"
+echo "  3. Both"
+read -rp "Pick 1, 2 or 3 (anything else cancels): " TARGET
+case "$TARGET" in
+    1) DEPLOY_TARGET="oracle"; TARGET_NAME="Oracle" ;;
+    2) DEPLOY_TARGET="fly"; TARGET_NAME="Fly.io" ;;
+    3) DEPLOY_TARGET="both"; TARGET_NAME="Oracle and Fly.io" ;;
+    *)
+        echo -e "${RED}Cancelled.${NC}"
+        exit 1
+        ;;
+esac
 
 echo ""
 echo -e "${CYAN}Updating dev...${NC}"
@@ -56,7 +65,8 @@ git checkout release_bot
 git rm -rf . --ignore-unmatch > /dev/null
 git checkout dev -- .
 git add .
-git commit -m "${VERSION}"
+# deploy-bot.yml reads the version from the title and the target from the body
+git commit -m "${VERSION}" -m "Deploy-Target: ${DEPLOY_TARGET}"
 
 echo ""
 echo -e "${CYAN}Returning to dev...${NC}"
@@ -70,5 +80,5 @@ echo ""
 echo -e "${GREEN}========================================${NC}"
 echo -e "${GREEN}Released ${VERSION}${NC}"
 echo -e "${GREEN}========================================${NC}"
-echo -e "${GREEN}GitHub Actions will now build and deploy to Fly.io.${NC}"
+echo -e "${GREEN}GitHub Actions will now build and deploy to ${TARGET_NAME}.${NC}"
 echo -e "${GREEN}Watch progress: https://github.com/Sophon/FightingNerd/actions${NC}"
