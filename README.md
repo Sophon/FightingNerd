@@ -46,7 +46,9 @@ This README serves as a technical overview for the project.
   - store: `Play Review`
 - Discord bot
   - containerization: `Docker`
-  - cloud hosting: `Fly.io`
+  - cloud hosting:
+    - `Oracle Cloud` 
+    - `Fly.io` - backup; inactive
 - others
   - versioning: `BuildKonfig`
   - diagrams: `Mermaid.js`
