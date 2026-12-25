@@ -37,7 +37,7 @@ internal class PublishDailyReportService(
     }
 
     private fun DailyUsage.totalUsage(): Long {
-        val total = usageList.sumOf { it.count }
+        val total = usageList.sumOf { it.count } + errorCount
         return total
     }
 
