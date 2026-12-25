@@ -13,19 +13,19 @@ internal class PublishDailyReportService(
     // we log twice, one for the text report, one numeric for the graph
     override suspend fun invoke(dailyUsage: DailyUsage): EmptyResult<ObservabilityError> {
         logEventPort.apply {
-            log(dailyUsage.toMetricLine())
-            log(dailyUsage.toTextLine())
+            log(dailyUsage.toSummaryReport())
+            log(dailyUsage.toCommandBreakdownReport())
         }
         return Result.Success(Unit)
     }
 
 
-    private fun DailyUsage.toMetricLine(): String {
+    private fun DailyUsage.toSummaryReport(): String {
         val line = "$METRIC_TAG date=$date usage=${totalUsage()} errors=$errorCount"
         return line
     }
 
-    private fun DailyUsage.toTextLine(): String {
+    private fun DailyUsage.toCommandBreakdownReport(): String {
         val partList = (
             listOf("$TEXT_TAG date=$date") +
                 usageList.map { it.toText() } +
