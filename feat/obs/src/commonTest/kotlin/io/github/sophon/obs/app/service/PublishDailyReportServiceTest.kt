@@ -19,8 +19,8 @@ class PublishDailyReportServiceTest {
 
         // then
         assertThat(logEventPort.loggedLineList).containsExactly(
-            "daily_report date=2026-12-22 usage=15 errors=4",
-            "daily_report_text date=2026-12-22; Tekken 8 Fd: 12; Help: 3; errors: 4; total: 15",
+            "daily_report date=2026-12-22 usage=19 errors=4",
+            "daily_report_text date=2026-12-22; Tekken 8 Fd: 12; Help: 3; errors: 4; total: 19",
         )
     }
 

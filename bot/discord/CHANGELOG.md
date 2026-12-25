@@ -1,5 +1,8 @@
 # BOT CHANGELOG
 
+## [v17.18.1] - 2026-12-25
+- `obs` - fixed total usage not including errors
+
 ## [v17.18.0] - 2026-12-24
 - `obs` - daily report includes the sum of usage
 
