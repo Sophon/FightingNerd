@@ -6,17 +6,17 @@ sealed class Command(
     val argumentList: List<Argument> = listOf()
 ) {
     //region Core
-    object Tip : Command(name = "Tip", description = "Dono arigato!")
-    object Donate : Command(name = "Donate", description = "Dono arigato!")
-    object Repo : Command(name = "Repo", description = "Project repository")
-    object Invite : Command(name = "Invite", description = "Bot invite link")
-    object Help : Command(name = "Help", description = "RTFM")
-    object Modules : Command(name = "Modules", description = "Features")
-    object Commands : Command(name = "Commands", description = "Available commands")
-    object Permissions : Command(name = "Permissions", description = "Required bot permissions")
+    object Tip : Command(name = "Tip", description = "Support the developer <3")
+    object Donate : Command(name = "Donate", description = "Support the developer <3")
+    object Repo : Command(name = "Repo", description = "Links the project repository")
+    object Invite : Command(name = "Invite", description = "Links the bot Discord invite")
+    object Help : Command(name = "Help", description = "Shows command examples")
+    object Modules : Command(name = "Modules", description = "Lists bot feature modules")
+    object Commands : Command(name = "Commands", description = "Lists all commands")
+    object Permissions : Command(name = "Permissions", description = "Lists required bot permissions")
     object Join : Command(
         name = "Join",
-        description = "Make clickable Steam lobby link",
+        description = "Makes Steam lobby links clickable",
         argumentList = listOf(
             Argument(
                 name = "url",
@@ -39,7 +39,7 @@ sealed class Command(
     //region Admin commands
     object Feedback : Command(
         name = "Feedback",
-        description = "Provide feedback",
+        description = "Sends feedback to the developer",
         argumentList = listOf(
             Argument(
                 name = "feedback",
@@ -49,7 +49,7 @@ sealed class Command(
     )
     object Reply : Command(
         name = "Reply",
-        description = "Answer feedback",
+        description = "Replies to the feedback sender in the originating server",
         argumentList = listOf(
             Argument(
                 name = "recipient",
@@ -63,7 +63,7 @@ sealed class Command(
     )
     object Ban : Command(
         name = "Ban",
-        description = "Ban user from using the bot",
+        description = "Bans a user from using FEEDBACK",
         argumentList = listOf(
             Argument(
                 name = "ban",
@@ -73,7 +73,7 @@ sealed class Command(
     )
     object Unban : Command(
         name = "Unban",
-        description = "Unban user from using the bot",
+        description = "Unbans a user from using FEEDBACK",
         argumentList = listOf(
             Argument(
                 name = "unban",
@@ -81,7 +81,7 @@ sealed class Command(
             )
         )
     )
-    object Banlist : Command(name = "Banlist", description = "List of users banned from using the bot")
+    object Banlist : Command(name = "Banlist", description = "Lists banned users")
     object Refresh : Command(
         name = "Refresh",
         description = "Refreshes the wiki - one game, or all when none is given",
@@ -98,7 +98,7 @@ sealed class Command(
 
     object Fd : Command(
         name = "Fd",
-        description = "Move frame data",
+        description = "Shows a move's frame data from its input or name",
         argumentList = listOf(
             Argument(
                 name = "character",
@@ -107,7 +107,7 @@ sealed class Command(
             ),
             Argument(
                 name = "move",
-                description = "Move",
+                description = "Move (input, name, alias)",
                 autoCompleteType = Argument.AutoCompleteType.Move,
             ),
         ),
@@ -115,11 +115,11 @@ sealed class Command(
 
     object Char : Command(
         name = "Char",
-        description = "Character data",
+        description = "Shows data of a character",
         argumentList = listOf(
             Argument(
                 name = "character",
-                description = "Character name",
+                description = "Character name or alias",
                 autoCompleteType = Argument.AutoCompleteType.Character,
             ),
         ),
@@ -127,7 +127,7 @@ sealed class Command(
 
     object Alias : Command(
         name = "Alias",
-        description = "Show character aliases",
+        description = "Lists character aliases",
         argumentList = listOf(
             Argument(
                 name = "game",
@@ -152,7 +152,7 @@ sealed class Command(
 
     object Startup : Command(
         name = "Startup",
-        description = "Shows moves within range",
+        description = "Lists moves within a startup range",
         argumentList = listOf(
             Argument(
                 name = "character",
@@ -173,7 +173,7 @@ sealed class Command(
 
     object OnHit : Command(
         name = "OnHit",
-        description = "Shows moves within range",
+        description = "Lists moves within an on-hit range",
         argumentList = listOf(
             Argument(
                 name = "character",
@@ -194,7 +194,7 @@ sealed class Command(
 
     object OnBlock : Command(
         name = "OnBlock",
-        description = "Shows moves within range",
+        description = "Lists moves within an on-block range",
         argumentList = listOf(
             Argument(
                 name = "character",
@@ -215,7 +215,7 @@ sealed class Command(
 
     object OnCounter : Command(
         name = "OnCounter",
-        description = "Shows moves within range",
+        description = "Lists moves within an on-counter-hit range",
         argumentList = listOf(
             Argument(
                 name = "character",
@@ -236,7 +236,7 @@ sealed class Command(
 
     object Gl: Command(
         name = "Gl",
-        description = "Fighting-game glossary",
+        description = "Explains an FGC term",
         argumentList = listOf(
             Argument(
                 name = "term",
@@ -247,7 +247,7 @@ sealed class Command(
 
     object Media : Command(
         name = "Media",
-        description = "Move media - images or videos",
+        description = "Links move media - images or videos",
         argumentList = listOf(
             Argument(
                 name = "character",
@@ -265,7 +265,7 @@ sealed class Command(
     //region Wavu
     object Pc : Command(
         name = "Pc",
-        description = "Tekken POWER CRUSH moves",
+        description = "Lists Tekken POWER CRUSH moves",
         argumentList = listOf(
             Argument(
                 name = "character",
@@ -276,7 +276,7 @@ sealed class Command(
     )
     object Heat : Command(
         name = "Heat",
-        description = "Tekken HEAT moves",
+        description = "Lists Tekken HEAT moves",
         argumentList = listOf(
             Argument(
                 name = "character",
@@ -287,7 +287,7 @@ sealed class Command(
     )
     object Homing : Command(
         name = "Homing",
-        description = "Tekken HOMING moves",
+        description = "Lists Tekken HOMING moves",
         argumentList = listOf(
             Argument(
                 name = "character",
@@ -298,7 +298,7 @@ sealed class Command(
     )
     object Stance : Command(
         name = "Stance",
-        description = "Tekken STANCE moves",
+        description = "Lists character stances or moves of a stance",
         argumentList = listOf(
             Argument(
                 name = "character",
@@ -315,7 +315,7 @@ sealed class Command(
     )
     object Throw : Command(
         name = "Throw",
-        description = "Throws",
+        description = "Lists throws of a character",
         argumentList = listOf(
             Argument(
                 name = "character",
@@ -326,7 +326,7 @@ sealed class Command(
     )
     object Strings : Command(
         name = "Strings",
-        description = "Tekken string FOLLOWUPS",
+        description = "Lists Tekken FOLLOWUPS of a starter",
         argumentList = listOf(
             Argument(
                 name = "character",
@@ -358,7 +358,7 @@ sealed class Command(
     //region EWGF
     object Ewgf : Command(
         name = "EWGF",
-        description = "Perform an EWGF operation",
+        description = "Performs an EWGF operation",
         argumentList = listOf(
             Argument(
                 name = "operation",
