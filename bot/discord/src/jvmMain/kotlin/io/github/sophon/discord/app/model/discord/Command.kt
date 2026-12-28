@@ -313,9 +313,9 @@ sealed class Command(
             ),
         ),
     )
-    object ThrowTK : Command(
-        name = "ThrowTK",
-        description = "Tekken THROW moves",
+    object Throw : Command(
+        name = "Throw",
+        description = "Throws",
         argumentList = listOf(
             Argument(
                 name = "character",

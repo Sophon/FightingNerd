@@ -202,7 +202,6 @@ internal fun commandsEmbed(
         Command.Homing,
         Command.Pc,
         Command.Stance,
-        Command.ThrowTK,
         Command.Strings,
         Command.SpecialROA,
     )

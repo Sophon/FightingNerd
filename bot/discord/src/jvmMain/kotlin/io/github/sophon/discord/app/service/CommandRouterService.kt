@@ -63,6 +63,7 @@ internal class CommandRouterService(
             Command.OnHit,
             Command.OnBlock,
             Command.OnCounter -> moveService.findMovesInRange(query = query, command = command)
+            Command.Throw -> TODO()
 
             Command.Media -> mediaService.findMedia(query = query)
 
@@ -91,7 +92,6 @@ internal class CommandRouterService(
             Command.Gl -> glossaryService.findTerm(query)
 
             Command.Banlist,
-            Command.ThrowTK,
             Command.SpecialROA -> Result.Error(BotError.NotImplemented(command.name))
         }
 
