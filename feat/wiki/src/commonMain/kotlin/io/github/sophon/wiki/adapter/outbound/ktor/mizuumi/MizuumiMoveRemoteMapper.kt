@@ -61,6 +61,7 @@ private fun MoveDto.toDomain(
         guard = guard?.cleanHtmlOrNull(),
         invulnerability = invul?.cleanHtmlOrNull()?.formPropertiesUrl(),
         type = type?.cleanHtmlOrNull(),
+        isThrow = isThrow(game),
         urls = Move.Urls(
             wikiUrl = character.wikiUrl,
             hitboxImageList = hitboxes.toImageUrlList(hitboxUrlMap),
@@ -124,6 +125,14 @@ private fun MoveDto.toUni2Properties(): Uni2MoveProperties = Uni2MoveProperties(
     comboP1 = comboP1?.cleanHtmlOrNull(),
     comboP2 = comboP2?.cleanHtmlOrNull(),
 )
+
+private fun MoveDto.isThrow(game: Game): Boolean {
+    return when (game) {
+        Game.MBTL, Game.Uni2 -> attribute?.contains("throw", ignoreCase = true) ?: false
+        Game.VSAV -> guard?.contains("throw", ignoreCase = true) ?: false
+        else -> false
+    }
+}
 
 private fun String?.toImageUrlList(imageUrlMap: Map<String, String>): List<String> {
     val imageUrlList = this
