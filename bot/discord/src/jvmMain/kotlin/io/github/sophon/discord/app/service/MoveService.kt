@@ -210,7 +210,6 @@ internal class MoveServiceImpl(
         return result
     }
 
-
     private fun List<MoveResponse>.findMove(
         game: Game,
         moveQuery: String,
@@ -427,6 +426,7 @@ internal class MoveServiceImpl(
             MoveType.PC -> "Power Crush"
             MoveType.HEAT -> "Heat"
             MoveType.HOMING -> "Homing"
+            MoveType.THROW -> "Throw"
         }
 
         return title
@@ -437,6 +437,7 @@ internal class MoveServiceImpl(
             MoveType.PC -> Emoji.TK_PC
             MoveType.HEAT -> Emoji.TK_HEAT
             MoveType.HOMING -> Emoji.TK_HOMING
+            MoveType.THROW -> Emoji.THROW
         }
 
         return emoji

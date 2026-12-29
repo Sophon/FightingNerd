@@ -57,13 +57,13 @@ internal class CommandRouterService(
             Command.Pc -> moveService.findMovesOfType(characterQuery = query, moveType = MoveType.PC)
             Command.Heat -> moveService.findMovesOfType(characterQuery = query, moveType = MoveType.HEAT)
             Command.Homing -> moveService.findMovesOfType(characterQuery = query, moveType = MoveType.HOMING)
+            Command.Throw -> moveService.findMovesOfType(characterQuery = query, moveType = MoveType.THROW)
             Command.Stance -> moveService.findStanceOrMove(query)
             Command.Strings -> moveService.findStrings(query)
             Command.Startup,
             Command.OnHit,
             Command.OnBlock,
             Command.OnCounter -> moveService.findMovesInRange(query = query, command = command)
-            Command.Throw -> TODO()
 
             Command.Media -> mediaService.findMedia(query = query)
 
