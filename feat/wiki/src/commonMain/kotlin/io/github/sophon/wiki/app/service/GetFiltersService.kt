@@ -17,20 +17,20 @@ internal class GetFiltersService : GetFiltersUseCase {
                 WavuFilters.PowerCrush,
                 WavuFilters.Heat,
                 WavuFilters.Homing,
-                WavuFilters.Throw,
+                WavuFilters.ThrowTekken,
                 WavuFilters.Stance,
                 WavuFilters.LowCrush,
                 WavuFilters.HighCrush,
             )
             Game.Tag2 -> setOf(
                 WavuFilters.Homing,
-                WavuFilters.Throw,
+                WavuFilters.ThrowTekken,
                 WavuFilters.Stance,
                 WavuFilters.LowCrush,
                 WavuFilters.HighCrush,
             )
             Game.Tekken5 -> setOf(
-                WavuFilters.Throw,
+                WavuFilters.ThrowTekken,
                 WavuFilters.Stance,
                 WavuFilters.LowCrush,
                 WavuFilters.HighCrush,

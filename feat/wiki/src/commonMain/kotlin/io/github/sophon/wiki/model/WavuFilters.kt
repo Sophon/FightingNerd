@@ -25,8 +25,7 @@ object WavuFilters {
         }
     }
 
-    object Throw: Filter {
-        override val name: String = "Throw"
+    object ThrowTekken: Filter.Throw() {
         override val predicate: (Move) -> Boolean = { move ->
             move.isThrow && move.notes.isHitThrow().not()
         }
