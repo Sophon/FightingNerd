@@ -64,17 +64,6 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      # ========== FLY.IO DEPLOYMENT ==========
-      - name: Setup Flyctl
-        if: steps.version.outputs.target != 'oracle'
-        uses: superfly/flyctl-actions/setup-flyctl@master
-
-      - name: Deploy to Fly.io
-        if: steps.version.outputs.target != 'oracle'
-        run: flyctl deploy --remote-only --no-cache --app fightingnerd
-        env:
-          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
-
       # ========== ORACLE DEPLOYMENT ==========
       - name: Deploy to Oracle
         if: steps.version.outputs.target != 'fly'
@@ -104,6 +93,17 @@ jobs:
             exit 1
           fi
           EOF
+
+      # ========== FLY.IO DEPLOYMENT ==========
+      - name: Setup Flyctl
+        if: steps.version.outputs.target != 'oracle'
+        uses: superfly/flyctl-actions/setup-flyctl@master
+
+      - name: Deploy to Fly.io
+        if: steps.version.outputs.target != 'oracle'
+        run: flyctl deploy --remote-only --no-cache --app fightingnerd
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
 
       # ========== CHANGELOG & RELEASE ==========
       - name: Extract changelog
