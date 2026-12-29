@@ -27,12 +27,6 @@ object WavuFilters {
         }
     }
 
-    object ThrowTekken: Filter.Throw() {
-        override val predicate: (Move) -> Boolean = { move ->
-            move.isThrow && move.notes.isHitThrow().not()
-        }
-    }
-
     object Stance: Filter {
         override val name: String = "Stance"
         override val predicate: (Move) -> Boolean = { move ->
@@ -64,13 +58,4 @@ object WavuFilters {
             inputStartsWithQuery && nextChar != '+'
         }
     }
-}
-
-
-private fun List<String>.isHitThrow(): Boolean {
-    val isHitThrow = any { note ->
-        val lowercaseNote = note.lowercase()
-        lowercaseNote.contains("attack throw") || lowercaseNote.contains("hit throw")
-    }
-    return isHitThrow
 }
