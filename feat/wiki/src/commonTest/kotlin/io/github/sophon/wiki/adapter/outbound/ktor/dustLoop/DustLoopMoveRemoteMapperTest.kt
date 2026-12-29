@@ -3,6 +3,7 @@ package io.github.sophon.wiki.adapter.outbound.ktor.dustLoop
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import assertk.assertions.isNull
+import assertk.assertions.isTrue
 import io.github.sophon.wiki.model.Character
 import io.github.sophon.wiki.model.CharacterId
 import io.github.sophon.wiki.model.Move
@@ -98,6 +99,32 @@ class DustLoopMoveRemoteMapperTest {
         //then
         assertThat(result.urls.hitboxImageList).isEqualTo(expected)
     }
+
+    //region throw
+    @Test
+    fun `detects throw from throw guard`() {
+        //given
+        val dto = DustLoopMoveSource.wildThrow
+
+        //when
+        val result = dto.toMove(Game.GGXRD, DustLoopMoveSource.solXrd)
+
+        //then
+        assertThat(result.isThrow).isTrue()
+    }
+
+    @Test
+    fun `detects throw from T guard`() {
+        //given
+        val dto = DustLoopMoveSource.bulletForwardThrow
+
+        //when
+        val result = dto.toMove(Game.BBCF, DustLoopMoveSource.bullet)
+
+        //then
+        assertThat(result.isThrow).isTrue()
+    }
+    //endregion
 }
 
 private fun MoveDto.toMove(
@@ -226,5 +253,77 @@ private object DustLoopMoveSource {
         hitboxCaption = "Level 2 Hitbox",
         type = "drive",
         notes = "Startup is fastest possible, can be extended by holding button past Lv3;Slowest possible startup is 29;On CH Crumple Duration 58F, Crumple Fall 81F;",
+    )
+
+    val solXrd = Character(
+        id = CharacterId(Game.GGXRD, "Sol Badguy"),
+        displayName = "Sol Badguy",
+        remoteQueryId = "Sol Badguy",
+        wikiUrl = "https://www.dustloop.com/w/GGXRD-R2/Sol_Badguy",
+    )
+    val bullet = Character(
+        id = CharacterId(Game.BBCF, "Bullet"),
+        displayName = "Bullet",
+        remoteQueryId = "Bullet",
+        wikiUrl = "https://www.dustloop.com/w/BBCF/Bullet",
+    )
+    val wildThrow = MoveDto(
+        chara = "Sol Badguy",
+        name = "Wild Throw",
+        input = "623K",
+        damage = "0,40",
+        guard = "Ground Throw: 122500",
+        startup = "4",
+        active = "1",
+        recovery = "Whiff: 45",
+        onBlock = "",
+        level = "0",
+        images = "GGXRD_Sol_WildThrow1.png;GGXRD_Sol_WildThrow2.png",
+        caption = "&#32;",
+        hitboxes = "GGXRD_Sol_WildThrow1_hitbox.png",
+        hitboxCaption = "&#32;",
+        notes = "Stun damage: 20;Cannot be canceled into",
+        type = "special",
+        riscp = "NA",
+        riscm = "6,0",
+        prorate = "Forced: 60%",
+        cancel = "",
+        roman = "YRP",
+        tension = "-/0,720",
+        invuln = "",
+    )
+    val bulletForwardThrow = MoveDto(
+        chara = "Bullet",
+        name = "Forward Throw",
+        input = "B+C",
+        damage = "0×2, 1500",
+        guard = "T(70)",
+        startup = "7",
+        active = "3",
+        recovery = "23",
+        onBlock = "",
+        onODR = "-6",
+        attribute = "T",
+        invuln = "",
+        cancel = "SR",
+        p1 = "100",
+        p2 = "50",
+        starter = "Normal",
+        level = "0×2, 4",
+        blockstun = "",
+        groundHit = "Launch 30 + WBounce 50 + WStick 33",
+        airHit = "",
+        groundCH = "",
+        airCH = "",
+        blockstop = "",
+        hitstop = "0, 6",
+        CHstop = "+0",
+        cancelTiming = "",
+        images = "BBCP_Bullet_BC.png",
+        caption = "&#32;",
+        hitboxes = "",
+        hitboxCaption = "&#32;",
+        type = "other",
+        notes = "Minimum Damage 100% (1500);",
     )
 }

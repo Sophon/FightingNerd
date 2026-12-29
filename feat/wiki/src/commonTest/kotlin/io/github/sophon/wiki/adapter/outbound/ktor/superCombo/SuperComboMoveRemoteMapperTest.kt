@@ -2,6 +2,7 @@ package io.github.sophon.wiki.adapter.outbound.ktor.superCombo
 
 import assertk.assertThat
 import assertk.assertions.isEqualTo
+import assertk.assertions.isTrue
 import io.github.sophon.wiki.model.Move
 import io.github.sophon.wiki.model.Game
 import kotlin.test.Test
@@ -128,6 +129,20 @@ class SuperComboMoveRemoteMapperTest {
         assertThat(result.map { it.aliases }).isEqualTo(expected)
     }
     //endregion
+
+    //region throw
+    @Test
+    fun `detects throw from guard`() {
+        //given
+        val dto = SuperComboMoveSource.screwPiledriver
+
+        //when
+        val result = dto.toMove(Game.StreetFighter6)
+
+        //then
+        assertThat(result.isThrow).isTrue()
+    }
+    //endregion
 }
 
 private fun List<MoveDto>.toMoveList(game: Game): List<Move> {
@@ -233,5 +248,49 @@ private object SuperComboMoveSource {
         jugStart = "1",
         jugIncrease = "2 each",
         jugLimit = "99",
+    )
+    val screwPiledriver = MoveDto(
+        moveId = "zangief_360hp",
+        moveType = "special",
+        chara = "Zangief",
+        input = "360+HP",
+        name = "HP Screw Piledriver",
+        images = "SF6_Zangief_360hp.png",
+        hitboxes = "SF6_Zangief_360hp_hitbox.png",
+        damage = "3300",
+        chip = "{{{chip}}}",
+        dmgScaling = "10% Immediate",
+        startup = "5",
+        active = "3",
+        recovery = "54",
+        total = "61",
+        guard = "T",
+        cancel = "-",
+        hitconfirm = "{{{hitconfirm}}}",
+        hitAdv = "HKD +28",
+        blockAdv = "-",
+        punishAdv = "HKD +28",
+        perfParryAdv = "{{{perfParryAdv}}}",
+        DRcancelHit = "{{{DRcancelHit}}}",
+        DRcancelBlk = "{{{DRcancelBlk}}}",
+        afterDRHit = "{{{afterDRHit}}}",
+        afterDRBlk = "{{{afterDRBlk}}}",
+        hitstun = "{{{hitstun}}}",
+        blockstun = "{{{blockstun}}}",
+        hitstop = "{{{hitstop}}}",
+        driveDmgBlk = "{{{driveDmgBlk}}}",
+        driveDmgHit = "[10000]",
+        driveGain = "7000",
+        superGainHit = "4000 (2800)",
+        superGainBlk = "{{{superGainBlk}}}",
+        invuln = "{{{invuln}}}",
+        armor = "{{{armor}}}",
+        airborne = "{{{airborne}}}",
+        jugStart = "{{{jugStart}}}",
+        jugIncrease = "{{{jugIncrease}}}",
+        jugLimit = "{{{jugLimit}}}",
+        projSpeed = "{{{projSpeed}}}",
+        atkRange = "1.22",
+        notes = "Can be input up to 6th jump frame; 3795 damage on Punish Counter; highest damage for meterless SPD but shortest range",
     )
 }

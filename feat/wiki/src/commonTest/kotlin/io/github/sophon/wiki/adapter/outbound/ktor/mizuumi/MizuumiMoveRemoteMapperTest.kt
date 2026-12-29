@@ -2,6 +2,7 @@ package io.github.sophon.wiki.adapter.outbound.ktor.mizuumi
 
 import assertk.assertThat
 import assertk.assertions.isEqualTo
+import assertk.assertions.isTrue
 import io.github.sophon.wiki.model.Character
 import io.github.sophon.wiki.model.CharacterId
 import io.github.sophon.wiki.model.Move
@@ -92,6 +93,32 @@ class MizuumiMoveRemoteMapperTest {
 
         //then
         assertThat(result.aliases).isEqualTo(expected)
+    }
+    //endregion
+
+    //region throw
+    @Test
+    fun `detects throw from attribute`() {
+        //given
+        val move = MizuumiMoveSource.ak632146c
+
+        //when
+        val result = move.toMove(Game.MBTL, MizuumiMoveSource.ak)
+
+        //then
+        assertThat(result.isThrow).isTrue()
+    }
+
+    @Test
+    fun `detects throw from guard`() {
+        //given
+        val move = MizuumiMoveSource.deeSwordGrapple
+
+        //when
+        val result = move.toMove(Game.VSAV, MizuumiMoveSource.dee)
+
+        //then
+        assertThat(result.isThrow).isTrue()
     }
     //endregion
 }
@@ -239,5 +266,60 @@ private object MizuumiMoveSource {
         proration = "84",
         comboP1 = "77",
         comboP2 = "93",
+    )
+
+    val dee = Character(
+        id = CharacterId(Game.VSAV, "Dee"),
+        displayName = "Dee",
+        remoteQueryId = "Dee",
+        wikiUrl = "https://mizuumi.wiki/w/Vampire_Savior/Dee",
+    )
+    val ak632146c = MoveDto(
+        moveId = "ak_632146c",
+        chara = "Akiha Tohno",
+        input = "632146C",
+        inputInfo = "",
+        name = "",
+        subtitle = "",
+        images = "MBTL_Akiha_632146C.png",
+        hitboxes = "MBTL_Akiha_632146C_hb.png",
+        damage = "800, 520 (1320)",
+        minDamage = "",
+        guard = "U",
+        cancel = "",
+        property = "[[Melty Blood/MBTL/Glossary#Armor Break (AB)|AB]]",
+        cost = "1 <font style=\"font-weight:bold; color:DarkBlue\"       >Magic Circuit</font>",
+        attribute = "Throw",
+        startup = "4+0",
+        active = "2",
+        recovery = "34",
+        landing = "",
+        overall = "39",
+        frameAdv = "",
+        invul = "1-6 Throw",
+    )
+    val deeSwordGrapple = MoveDto(
+        moveId = "Dee_632[4]P",
+        chara = "Dee",
+        input = "632[4]P",
+        inputInfo = "",
+        name = "",
+        subtitle = "",
+        images = "VSAV Arranged Dee Sword Grapple 63214HP 01.png",
+        hitboxes = "VSAV Arranged Dee Sword Grapple 63214HP 01 Hitbox.png",
+        totaldmg = "<abbr title=\"Against Demitri\">28</abbr>",
+        whitedmg = "8",
+        guard = "throw",
+        startup = "<abbr title=\"First successful throw check at the tested spacing against Demitri.\">4</abbr>",
+        active = "",
+        recovery = "",
+        advHit = "<abbr title=\"Against Demitri. First jump after a successful throw vs neutral recovery, no roll. 38 px at setup.\">+73</abbr>",
+        advBlock = "",
+        invul = "there seems to be some?",
+        cancel = "no",
+        renda = "N/A",
+        meter = "",
+        reaction = "knockdown",
+        cursetime = "",
     )
 }

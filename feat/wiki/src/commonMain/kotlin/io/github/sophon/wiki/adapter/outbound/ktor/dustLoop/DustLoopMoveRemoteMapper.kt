@@ -170,7 +170,7 @@ private fun MoveDto.isThrow(game: Game): Boolean {
         Game.GBVSR,
             -> guard?.contains("throw", ignoreCase = true) ?: false
 
-        Game.BBCF -> guard?.contains(BBCF_THROW_REGEX) ?: false
+        Game.BBCF -> guard?.contains(BBCF_THROW_REGEX) ?: false || guard?.contains("throw", ignoreCase = true) ?: false
         Game.DBFZ -> false
         Game.GBVSR -> false
         Game.MTFS -> false

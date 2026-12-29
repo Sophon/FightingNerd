@@ -149,7 +149,7 @@ private fun MoveDto.formMoveWikiUrl(game: Game): String {
 
 private fun MoveDto.isThrow(game: Game): Boolean {
     return when (game) {
-        Game.StreetFighter6,
+        Game.StreetFighter6 -> moveType.equals("throw", ignoreCase = true) || guard.equals("t", ignoreCase = true)
         Game.MK1,
         Game.AVL,
             -> moveType.equals("throw", ignoreCase = true)
