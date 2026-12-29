@@ -40,6 +40,7 @@ private fun MoveDto.toDomain(
         onHit = hitAdv?.cleanHtml(),
         recovery = recovery?.cleanHtml(),
         active = active?.cleanHtml(),
+        isThrow = isThrow(game),
         urls = Move.Urls(
             hitboxImageList = hitboxes.toImageUrlList(hitboxUrlMap),
             moveImageList = images.toImageUrlList(hitboxUrlMap),
@@ -57,6 +58,18 @@ private fun MoveDto.toGameProperties(game: Game): MoveGameProperties? {
         else -> null
     }
     return properties
+}
+
+private fun MoveDto.isThrow(game: Game): Boolean {
+    return when (game) {
+        Game.KoFXV,
+        Game.COTW,
+            -> moveId.contains("throw", ignoreCase = true)
+                || name?.contains("throw", ignoreCase = true)
+                ?: false
+
+        else -> false
+    }
 }
 
 private fun String?.toImageUrlList(imageUrlMap: Map<String, String>): List<String> {
