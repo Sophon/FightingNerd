@@ -21,7 +21,7 @@ import io.github.sophon.wiki.model.Move
 import io.github.sophon.wiki.model.WikiEvent
 import io.github.sophon.wiki.model.WikiConfig
 import io.github.sophon.wiki.model.WikiError
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancelAndJoin

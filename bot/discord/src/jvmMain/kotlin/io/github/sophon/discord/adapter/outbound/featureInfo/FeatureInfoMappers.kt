@@ -2,7 +2,7 @@ package io.github.sophon.discord.adapter.outbound.featureInfo
 
 import io.github.sophon.core.featureConfig.model.FeatureInfo
 import io.github.sophon.discord.app.model.response.ModulesResponse
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal fun FeatureInfo.toModule(supportedGameSet: Set<Game>): ModulesResponse.Module {
     val module = ModulesResponse.Module(

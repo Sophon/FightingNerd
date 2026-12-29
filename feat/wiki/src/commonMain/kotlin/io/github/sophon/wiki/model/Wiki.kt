@@ -1,4 +1,4 @@
-package io.github.sophon.wiki.model.wiki
+package io.github.sophon.wiki.model
 
 sealed class Wiki(
     val id: String,

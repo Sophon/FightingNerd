@@ -1,7 +1,7 @@
 package io.github.sophon.wiki.adapter.outbound.ktor.dragDown
 
 import io.github.sophon.wiki.adapter.outbound.ktor.BucketTable
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal object DragDownTables {
     val characterTableByGame = mapOf(

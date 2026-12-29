@@ -15,8 +15,8 @@ import io.github.sophon.wiki.model.CharacterId
 import io.github.sophon.wiki.model.game.GGCharProperties
 import io.github.sophon.wiki.model.game.SFCharProperties
 import io.github.sophon.wiki.model.game.Uni2CharProperties
-import io.github.sophon.wiki.model.wiki.Game
-import io.github.sophon.wiki.model.wiki.Wiki
+import io.github.sophon.wiki.model.Game
+import io.github.sophon.wiki.model.Wiki
 import kotlin.test.Test
 import io.github.sophon.discord.app.model.frameData.CharacterId as DiscordCharacterId
 

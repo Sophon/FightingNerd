@@ -21,7 +21,7 @@ import io.github.sophon.discord.app.outPort.FrameDataPort
 import io.github.sophon.discord.app.outPort.GetMovesInRangePort
 import io.github.sophon.discord.app.outPort.GetMovesOfTypePort
 import io.github.sophon.discord.app.outPort.NormalizeMoveInputPort
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlin.time.Duration.Companion.seconds
 
 internal interface MoveService {

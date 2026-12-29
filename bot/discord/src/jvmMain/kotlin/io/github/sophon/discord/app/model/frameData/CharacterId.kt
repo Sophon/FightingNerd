@@ -1,6 +1,6 @@
 package io.github.sophon.discord.app.model.frameData
 
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 /**
  * Exact identity of a character - [characterId] is unique within [game].

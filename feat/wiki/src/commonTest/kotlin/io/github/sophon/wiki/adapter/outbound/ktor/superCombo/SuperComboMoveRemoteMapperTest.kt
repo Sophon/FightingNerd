@@ -3,7 +3,7 @@ package io.github.sophon.wiki.adapter.outbound.ktor.superCombo
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import io.github.sophon.wiki.model.Move
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlin.test.Test
 
 class SuperComboMoveRemoteMapperTest {

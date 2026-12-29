@@ -1,8 +1,6 @@
-package io.github.sophon.wiki.model.wiki
+package io.github.sophon.wiki.model
 
 import io.github.sophon.core.util.firstIntOrNull
-import io.github.sophon.wiki.model.Filter
-import io.github.sophon.wiki.model.Move
 
 object CoreFilters {
     data class Startup(

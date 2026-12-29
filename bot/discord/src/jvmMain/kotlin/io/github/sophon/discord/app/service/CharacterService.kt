@@ -14,7 +14,7 @@ import io.github.sophon.discord.app.model.response.BotResponse
 import io.github.sophon.discord.app.model.response.CharacterResponse
 import io.github.sophon.discord.app.outPort.CharactersPort
 import io.github.sophon.discord.app.outPort.GamePort
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlin.time.Duration.Companion.seconds
 
 internal interface CharacterService {

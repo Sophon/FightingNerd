@@ -1,25 +1,25 @@
 package io.github.sophon.wiki.app.service
 
 import io.github.sophon.wiki.GetGroupsUseCase
-import io.github.sophon.wiki.model.AVLGroups
-import io.github.sophon.wiki.model.BBCFGroups
-import io.github.sophon.wiki.model.BBTagGroups
-import io.github.sophon.wiki.model.COTWGroups
-import io.github.sophon.wiki.model.DBFZGroups
-import io.github.sophon.wiki.model.DreamCancelGroups
-import io.github.sophon.wiki.model.GBVSRGroups
-import io.github.sophon.wiki.model.GGSTGroups
-import io.github.sophon.wiki.model.GGXrdGroups
+import io.github.sophon.wiki.model.wiki.AVLGroups
+import io.github.sophon.wiki.model.wiki.BBCFGroups
+import io.github.sophon.wiki.model.wiki.BBTagGroups
+import io.github.sophon.wiki.model.wiki.COTWGroups
+import io.github.sophon.wiki.model.wiki.DBFZGroups
+import io.github.sophon.wiki.model.wiki.DreamCancelGroups
+import io.github.sophon.wiki.model.wiki.GBVSRGroups
+import io.github.sophon.wiki.model.wiki.GGSTGroups
+import io.github.sophon.wiki.model.wiki.GGXrdGroups
 import io.github.sophon.wiki.model.Group
-import io.github.sophon.wiki.model.KofGroups
-import io.github.sophon.wiki.model.MBGroups
-import io.github.sophon.wiki.model.MTFSGroups
-import io.github.sophon.wiki.model.MizuumiGroups
-import io.github.sophon.wiki.model.RoaGroups
-import io.github.sophon.wiki.model.SFGroups
-import io.github.sophon.wiki.model.UniGroups
-import io.github.sophon.wiki.model.WavuGroups
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.wiki.KofGroups
+import io.github.sophon.wiki.model.wiki.MBGroups
+import io.github.sophon.wiki.model.wiki.MTFSGroups
+import io.github.sophon.wiki.model.wiki.MizuumiGroups
+import io.github.sophon.wiki.model.wiki.RoaGroups
+import io.github.sophon.wiki.model.wiki.SFGroups
+import io.github.sophon.wiki.model.wiki.UniGroups
+import io.github.sophon.wiki.model.wiki.WavuGroups
+import io.github.sophon.wiki.model.Game
 
 /**
  * [extras] are Tekken stances - each becomes its own group after the generic ones.

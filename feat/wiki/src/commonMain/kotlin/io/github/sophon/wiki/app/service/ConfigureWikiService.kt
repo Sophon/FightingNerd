@@ -14,7 +14,7 @@ import io.github.sophon.wiki.app.outPort.DeleteMoveListPort
 import io.github.sophon.wiki.app.outPort.SaveWikiConfigPort
 import io.github.sophon.wiki.model.WikiConfig
 import io.github.sophon.wiki.model.WikiError
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal class ConfigureWikiService(
     private val saveWikiConfigPort: SaveWikiConfigPort,

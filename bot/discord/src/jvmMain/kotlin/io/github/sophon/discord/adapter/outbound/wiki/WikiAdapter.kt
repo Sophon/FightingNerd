@@ -32,7 +32,7 @@ import io.github.sophon.wiki.GetMoveUseCase
 import io.github.sophon.wiki.NormalizeMoveInputUseCase
 import io.github.sophon.wiki.RefreshDataUseCase
 import io.github.sophon.wiki.model.Filter
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
 import io.github.sophon.wiki.model.CharacterId as WikiCharacterId

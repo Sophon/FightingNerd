@@ -1,7 +1,5 @@
 package io.github.sophon.wiki.model
 
-import io.github.sophon.wiki.model.wiki.Game
-
 sealed interface WikiEvent {
     /**
      * Per game: [Started], then any number of [Progress] and [Failure], then exactly one [Finished].

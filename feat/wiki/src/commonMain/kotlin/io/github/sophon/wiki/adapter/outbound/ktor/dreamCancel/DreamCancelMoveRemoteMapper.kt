@@ -8,7 +8,7 @@ import io.github.sophon.wiki.model.Move
 import io.github.sophon.wiki.model.MoveGameProperties
 import io.github.sophon.wiki.model.game.COTWMoveProperties
 import io.github.sophon.wiki.model.game.KOF15MoveProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal fun DreamCancelMoveListResponseDto.toDomain(
     game: Game,

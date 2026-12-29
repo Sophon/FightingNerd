@@ -8,7 +8,7 @@ import io.github.sophon.wiki.model.MoveGameProperties
 import io.github.sophon.wiki.model.game.AVLMoveProperties
 import io.github.sophon.wiki.model.game.MKMoveProperties
 import io.github.sophon.wiki.model.game.SF6MoveProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 /**
  * One character's move list - the move ID prefix is that character's.

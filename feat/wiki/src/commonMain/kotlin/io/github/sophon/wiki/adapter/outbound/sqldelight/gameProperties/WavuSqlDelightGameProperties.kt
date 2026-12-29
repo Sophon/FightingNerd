@@ -11,7 +11,7 @@ import io.github.sophon.wiki.model.MoveGameProperties
 import io.github.sophon.wiki.model.game.T5Properties
 import io.github.sophon.wiki.model.game.T8Properties
 import io.github.sophon.wiki.model.game.Tag2Properties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal class WavuSqlDelightGameProperties(
     wikiDatabase: LazyWikiDB,

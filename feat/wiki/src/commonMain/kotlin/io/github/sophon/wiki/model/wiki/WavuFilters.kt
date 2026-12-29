@@ -1,5 +1,7 @@
-package io.github.sophon.wiki.model
+package io.github.sophon.wiki.model.wiki
 
+import io.github.sophon.wiki.model.Filter
+import io.github.sophon.wiki.model.Move
 import io.github.sophon.wiki.model.game.T8Properties
 import io.github.sophon.wiki.model.game.WavuMoveProperties
 

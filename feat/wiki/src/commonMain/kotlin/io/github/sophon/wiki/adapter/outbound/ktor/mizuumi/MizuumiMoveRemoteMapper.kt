@@ -10,7 +10,7 @@ import io.github.sophon.wiki.model.MoveGameProperties
 import io.github.sophon.wiki.model.game.MBTLMoveProperties
 import io.github.sophon.wiki.model.game.Uni2MoveProperties
 import io.github.sophon.wiki.model.game.VSAVMoveProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal fun MizuumiMoveListResponseDto.toDomain(
     game: Game,

@@ -1,6 +1,8 @@
-package io.github.sophon.wiki.model
+package io.github.sophon.wiki.model.wiki
 
 import io.github.sophon.core.util.equalsIgnoreCase
+import io.github.sophon.wiki.model.Group
+import io.github.sophon.wiki.model.Move
 import io.github.sophon.wiki.model.game.WavuMoveProperties
 
 object WavuGroups {

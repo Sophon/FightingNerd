@@ -6,7 +6,7 @@ import io.github.sophon.wiki.model.Character
 import io.github.sophon.wiki.model.CharacterGameProperties
 import io.github.sophon.wiki.model.CharacterId
 import io.github.sophon.wiki.model.game.Uni2CharProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 /**
  * `displayName` is the move table's `chara` verbatim, so it doubles as [Character.remoteQueryId].

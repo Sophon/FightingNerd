@@ -7,7 +7,7 @@ import io.github.sophon.wiki.model.game.MBTLMoveProperties
 import io.github.sophon.wiki.model.game.Uni2CharProperties
 import io.github.sophon.wiki.model.game.Uni2MoveProperties
 import io.github.sophon.wiki.model.game.VSAVMoveProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 // normalized, like the service hands them to the adapter
 // every property has a distinct value - a swapped column fails the round trip

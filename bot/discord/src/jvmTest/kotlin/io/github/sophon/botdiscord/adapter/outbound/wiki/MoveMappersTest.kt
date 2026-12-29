@@ -13,13 +13,13 @@ import io.github.sophon.discord.app.model.response.MoveResponse
 import io.github.sophon.wiki.model.Character
 import io.github.sophon.wiki.model.CharacterId
 import io.github.sophon.wiki.model.Move
-import io.github.sophon.wiki.model.WavuFilters
+import io.github.sophon.wiki.model.wiki.WavuFilters
 import io.github.sophon.wiki.model.game.DBFZMoveProperties
 import io.github.sophon.wiki.model.game.GGMoveProperties
 import io.github.sophon.wiki.model.game.SF6MoveProperties
 import io.github.sophon.wiki.model.game.T8Properties
-import io.github.sophon.wiki.model.wiki.Game
-import io.github.sophon.wiki.model.wiki.Wiki
+import io.github.sophon.wiki.model.Game
+import io.github.sophon.wiki.model.Wiki
 import kotlin.test.Test
 
 class MoveMappersTest {

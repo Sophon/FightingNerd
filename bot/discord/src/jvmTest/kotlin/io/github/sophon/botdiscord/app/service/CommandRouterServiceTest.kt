@@ -11,7 +11,7 @@ import io.github.sophon.discord.app.model.UserRequest
 import io.github.sophon.discord.app.model.discord.Command
 import io.github.sophon.discord.app.model.frameData.MoveType
 import io.github.sophon.discord.app.model.response.ListResponse
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 

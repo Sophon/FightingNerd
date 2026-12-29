@@ -1,6 +1,6 @@
 package io.github.sophon.wiki.app.outPort
 
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 /**
  * The same input normalization the game's wiki adapter applies to the moves it maps.

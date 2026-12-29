@@ -45,7 +45,7 @@ import io.github.sophon.discord.app.service.EwgfService
 import io.github.sophon.discord.app.service.GlossaryService
 import io.github.sophon.discord.app.service.MediaService
 import io.github.sophon.discord.app.service.MoveService
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 //region ports
 internal class FakeCharactersPort(

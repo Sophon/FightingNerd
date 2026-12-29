@@ -5,7 +5,7 @@ import io.github.sophon.core.architecture.Result
 import io.github.sophon.discord.app.model.BotError
 import io.github.sophon.discord.app.model.UsageReport
 import io.github.sophon.discord.app.model.discord.Command
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal interface StatsPort {
     suspend fun configure(): EmptyResult<BotError>

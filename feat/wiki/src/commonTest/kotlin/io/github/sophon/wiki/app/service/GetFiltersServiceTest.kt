@@ -3,13 +3,13 @@ package io.github.sophon.wiki.app.service
 import assertk.assertThat
 import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
-import io.github.sophon.wiki.model.BBFilters
-import io.github.sophon.wiki.model.GGFilters
-import io.github.sophon.wiki.model.MBFilters
-import io.github.sophon.wiki.model.UniFilters
-import io.github.sophon.wiki.model.VSAVFilters
-import io.github.sophon.wiki.model.WavuFilters
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.wiki.BBFilters
+import io.github.sophon.wiki.model.wiki.GGFilters
+import io.github.sophon.wiki.model.wiki.MBFilters
+import io.github.sophon.wiki.model.wiki.UniFilters
+import io.github.sophon.wiki.model.wiki.VSAVFilters
+import io.github.sophon.wiki.model.wiki.WavuFilters
+import io.github.sophon.wiki.model.Game
 import kotlin.test.Test
 
 internal class GetFiltersServiceTest {

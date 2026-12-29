@@ -4,7 +4,7 @@ import io.github.sophon.discord.app.model.discord.ButtonEvent
 import io.github.sophon.discord.app.model.discord.Command
 import io.github.sophon.discord.app.model.discord.DiscordButton
 import io.github.sophon.discord.app.model.frameData.MoveId
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 /**
  * Null for a button the new API doesn't handle - the legacy Edit buttons,
