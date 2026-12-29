@@ -62,12 +62,12 @@ internal fun Move.toDomain(character: Character): MoveResponse {
     return moveResponse
 }
 
-internal fun MoveType.toFilter(filterSet: Set<Filter>): Filter {
+internal fun MoveType.toFilter(): Filter {
     val filter = when (this) {
         MoveType.PC -> WavuFilters.PowerCrush
         MoveType.HEAT -> WavuFilters.Heat
         MoveType.HOMING -> WavuFilters.Homing
-        MoveType.THROW -> filterSet.firstOrNull { it is Filter.Throw } ?: Filter.Throw()
+        MoveType.THROW -> Filter.Throw
     }
 
     return filter

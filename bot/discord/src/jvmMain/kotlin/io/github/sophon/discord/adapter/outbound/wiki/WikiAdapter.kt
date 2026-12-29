@@ -26,7 +26,6 @@ import io.github.sophon.wiki.ConfigureWikiUseCase
 import io.github.sophon.wiki.GetAvailableGamesUseCase
 import io.github.sophon.wiki.GetCharacterListUseCase
 import io.github.sophon.wiki.GetCharacterUseCase
-import io.github.sophon.wiki.GetFiltersUseCase
 import io.github.sophon.wiki.GetMoveListUseCase
 import io.github.sophon.wiki.GetMoveUseCase
 import io.github.sophon.wiki.NormalizeMoveInputUseCase
@@ -46,7 +45,6 @@ internal class WikiAdapter(
     private val getMoveUseCase: GetMoveUseCase,
     private val getAvailableGamesUseCase: GetAvailableGamesUseCase,
     private val normalizeMoveInputUseCase: NormalizeMoveInputUseCase,
-    private val getFiltersUseCase: GetFiltersUseCase,
 ): ConfigureWikiPort, RefreshWikiPort, FrameDataPort, GetMovesOfTypePort, GetMovesInRangePort, CharactersPort, GamePort,
     NormalizeMoveInputPort {
     override suspend fun configure(discordConfig: DiscordConfig): EmptyResult<BotError> {
@@ -83,8 +81,7 @@ internal class WikiAdapter(
         characterId: CharacterId,
         moveType: MoveType,
     ): Result<List<MoveResponse>, BotError> {
-        val filterSet = getFiltersUseCase(characterId.game)
-        val result = getMoveResponses(characterId = characterId, filter = moveType.toFilter(filterSet))
+        val result = getMoveResponses(characterId = characterId, filter = moveType.toFilter())
         return result
     }
 

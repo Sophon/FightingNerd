@@ -12,6 +12,7 @@ import io.github.sophon.discord.app.model.response.BotResponse
 import io.github.sophon.discord.app.model.response.MoveResponse
 import io.github.sophon.wiki.model.Character
 import io.github.sophon.wiki.model.CharacterId
+import io.github.sophon.wiki.model.Filter
 import io.github.sophon.wiki.model.Move
 import io.github.sophon.wiki.model.wiki.WavuFilters
 import io.github.sophon.wiki.model.game.DBFZMoveProperties
@@ -392,12 +393,12 @@ class MoveMappersTest {
 
     //region toFilter
     @Test
-    fun `each move type becomes its wavu filter`() {
+    fun `each move type becomes its filter`() {
         // given
-        val expected = listOf(WavuFilters.PowerCrush, WavuFilters.Heat, WavuFilters.Homing)
+        val expected = listOf(WavuFilters.PowerCrush, WavuFilters.Heat, WavuFilters.Homing, Filter.Throw)
 
         // when
-        val result = listOf(MoveType.PC, MoveType.HEAT, MoveType.HOMING).map { it.toFilter() }
+        val result = listOf(MoveType.PC, MoveType.HEAT, MoveType.HOMING, MoveType.THROW).map { it.toFilter() }
 
         // then
         assertThat(result).isEqualTo(expected)
