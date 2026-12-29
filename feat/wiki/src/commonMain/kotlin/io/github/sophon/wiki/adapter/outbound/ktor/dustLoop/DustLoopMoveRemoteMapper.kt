@@ -164,11 +164,15 @@ private fun MoveDto.formMoveWikiUrl(character: Character): String {
 
 private fun MoveDto.isThrow(game: Game): Boolean {
     return when (game) {
-        Game.GGST, Game.GGXRD -> guard?.contains("throw", ignoreCase = true) ?: false
+        Game.GGST,
+        Game.GGXRD,
+        Game.BBTag,
+        Game.GBVSR,
+            -> guard?.contains("throw", ignoreCase = true) ?: false
+
+        Game.BBCF -> guard?.contains(BBCF_THROW_REGEX) ?: false
         Game.DBFZ -> false
         Game.GBVSR -> false
-        Game.BBCF -> guard?.contains(BBCF_THROW_REGEX) ?: false
-        Game.BBTag -> guard?.contains("throw", ignoreCase = true) ?: false
         Game.MTFS -> false
         else -> false
     }
