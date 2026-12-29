@@ -13,7 +13,7 @@ import io.github.sophon.wiki.model.game.GBVSRCharProperties
 import io.github.sophon.wiki.model.game.GGCharProperties
 import io.github.sophon.wiki.model.game.GGXrdCharProperties
 import io.github.sophon.wiki.model.game.MTFSCharProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal fun DustLoopCharacterListResponseDto.toDomain(
     game: Game,

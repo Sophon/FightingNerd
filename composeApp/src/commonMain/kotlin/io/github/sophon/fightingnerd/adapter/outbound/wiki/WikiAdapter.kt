@@ -42,7 +42,7 @@ import kotlinx.coroutines.flow.map
 import kotlin.time.Instant
 import io.github.sophon.wiki.model.Move as WikiMove
 import io.github.sophon.wiki.model.game.T8Properties as WikiT8Properties
-import io.github.sophon.wiki.model.wiki.Game as WikiGame
+import io.github.sophon.wiki.model.Game as WikiGame
 
 internal class WikiAdapter(
     private val configureWikiUseCase: ConfigureWikiUseCase,

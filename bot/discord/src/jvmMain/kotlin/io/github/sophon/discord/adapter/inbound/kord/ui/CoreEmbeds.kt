@@ -53,7 +53,7 @@ internal fun errorEmbed(
 
     mandatoryField(
         name = "↑↑↑ **CLICK THESE** ↑↑↑",
-        value = "*If not clickable, the config is wrong. Use* `@bot permissions`",
+        value = "If not clickable, the config is wrong. Use `@bot permissions`",
         inline = false,
     )
 
@@ -183,16 +183,13 @@ internal fun commandsEmbed(
     commandRegistry: CommandRegistry,
     dataSource: BotResponse.DataSource,
 ): EmbedBuilder.() -> Unit {
-    val fdCommands = commandList.filter {
-        it.name.startsWith("Fd")
-                && it.name != "Fd"
-    }
-    val charCommands = commandList.filter {
-        it.name.startsWith("Char")
-    }
-    val aliasCommands = commandList.filter {
-        it.name.startsWith("Alias")
-    }
+    val coreCommands = listOf(
+        Command.Fd,
+        Command.Throw,
+        Command.Media,
+        Command.Char,
+        Command.Alias,
+    )
     val invCommands = commandList.filter {
         it.name.startsWith("Inv")
                 && it.name != "Invite"
@@ -202,7 +199,6 @@ internal fun commandsEmbed(
         Command.Homing,
         Command.Pc,
         Command.Stance,
-        Command.ThrowTK,
         Command.Strings,
         Command.SpecialROA,
     )
@@ -213,14 +209,10 @@ internal fun commandsEmbed(
         Command.OnCounter,
     )
     val excludedFromOthers = buildSet {
-        addAll(fdCommands)
-        addAll(charCommands)
-        addAll(aliasCommands)
+        addAll(coreCommands)
         addAll(invCommands)
         addAll(gameSpecificCommands)
         addAll(rangeCommands)
-        add(Command.Fd)
-        add(Command.Media)
         addAll(adminCommands)
     }
     val otherCommands = commandList.filterNot { it in excludedFromOthers }
@@ -230,25 +222,14 @@ internal fun commandsEmbed(
         description = "Try clicking on the commands."
         color = Color(PURPLE)
 
+        val coreCommandsString = buildString {
+            coreCommands.forEach { command ->
+                append("- ${commandRegistry.mention(command)}: ${command.description}\n")
+            }
+        }
         mandatoryField(
-            name = "Frame Data",
-            value = commandRegistry.mention(Command.Fd),
-        )
-
-        mandatoryField(
-            name = "Character Data",
-            value = commandRegistry.mention(Command.Char),
-        )
-
-        mandatoryField(
-            name = "Media",
-            value = "${commandRegistry.mention(Command.Media)}: *displays video or images of a move*",
-            inline = false,
-        )
-
-        mandatoryField(
-            name = "Character Names",
-            value = "${commandRegistry.mention(Command.Alias)}: *${Command.Alias.description}*",
+            name = "Core",
+            value = coreCommandsString,
             inline = false,
         )
 
@@ -258,13 +239,13 @@ internal fun commandsEmbed(
                 gameSpecificCommands
                     .sortedBy { it.name }
                     .forEach { command ->
-                        append("- ${commandRegistry.mention(command)}: *${command.description}*\n")
+                        append("- ${commandRegistry.mention(command)}: ${command.description}\n")
                     }
             }
         )
 
         mandatoryField(
-            name = "Range: moves within range",
+            name = "Moves within range",
             value = buildString {
                 rangeCommands
                     .sortedBy { it.name }
@@ -278,7 +259,7 @@ internal fun commandsEmbed(
             name = "Other",
             value = buildString {
                 otherCommands.forEach { command ->
-                    append("- ${commandRegistry.mention(command)}: *${command.description}*\n")
+                    append("- ${commandRegistry.mention(command)}: ${command.description}\n")
                 }
             }.trimEnd(),
         )
@@ -299,7 +280,7 @@ internal fun helpEmbed(
 
     mandatoryField(
         name = "1. **SLASH**: `/command [optional queries]`",
-        value = "- ${commandRegistry.mention(Command.Fd)} - *frame data*:\n" +
+        value = "- ${commandRegistry.mention(Command.Fd)} - frame data:\n" +
                 "   - `/fd character:Law move:df1`\n" +
                 "- ${commandRegistry.mention(Command.Heat)} | ${commandRegistry.mention(Command.Pc)} | ${commandRegistry.mention(Command.Homing)}:\n" +
                 "   - `/heat character:nina`\n" +

@@ -15,7 +15,7 @@ import io.github.sophon.wiki.model.game.MKCharProperties
 import io.github.sophon.wiki.model.game.MKMoveProperties
 import io.github.sophon.wiki.model.game.SF6MoveProperties
 import io.github.sophon.wiki.model.game.SFCharProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal class SuperComboSqlDelightGameProperties(
     wikiDatabase: LazyWikiDB,

@@ -11,7 +11,7 @@ import io.github.sophon.discord.app.model.UserRequest
 import io.github.sophon.discord.app.model.discord.Command
 import io.github.sophon.discord.app.model.frameData.MoveType
 import io.github.sophon.discord.app.model.response.ListResponse
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 
@@ -183,7 +183,7 @@ class CommandRouterServiceTest {
         val fixture = RouterFixture()
 
         // when
-        val resultList = listOf(Command.Banlist, Command.ThrowTK, Command.SpecialROA).map { command ->
+        val resultList = listOf(Command.Banlist, Command.SpecialROA).map { command ->
             fixture.router(command = command, query = "jin", source = user)
         }
 
@@ -200,7 +200,7 @@ class CommandRouterServiceTest {
         val fixture = RouterFixture()
 
         // when
-        listOf(Command.Banlist, Command.ThrowTK, Command.SpecialROA).forEach { command ->
+        listOf(Command.Banlist, Command.SpecialROA).forEach { command ->
             fixture.router(command = command, query = "jin", source = user)
         }
 

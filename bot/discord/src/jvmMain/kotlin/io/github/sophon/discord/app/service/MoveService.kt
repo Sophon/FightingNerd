@@ -21,7 +21,7 @@ import io.github.sophon.discord.app.outPort.FrameDataPort
 import io.github.sophon.discord.app.outPort.GetMovesInRangePort
 import io.github.sophon.discord.app.outPort.GetMovesOfTypePort
 import io.github.sophon.discord.app.outPort.NormalizeMoveInputPort
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlin.time.Duration.Companion.seconds
 
 internal interface MoveService {
@@ -209,7 +209,6 @@ internal class MoveServiceImpl(
             }
         return result
     }
-
 
     private fun List<MoveResponse>.findMove(
         game: Game,
@@ -427,6 +426,7 @@ internal class MoveServiceImpl(
             MoveType.PC -> "Power Crush"
             MoveType.HEAT -> "Heat"
             MoveType.HOMING -> "Homing"
+            MoveType.THROW -> "Throw"
         }
 
         return title
@@ -437,6 +437,7 @@ internal class MoveServiceImpl(
             MoveType.PC -> Emoji.TK_PC
             MoveType.HEAT -> Emoji.TK_HEAT
             MoveType.HOMING -> Emoji.TK_HOMING
+            MoveType.THROW -> Emoji.THROW
         }
 
         return emoji

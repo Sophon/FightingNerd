@@ -30,9 +30,20 @@ internal class Scheduler {
      * during the wait can wake it before midnight. See `docs/BUG-time_drift.md`.
      */
     fun <T>startDaily(task: suspend () -> T): Flow<T> {
+        return startAnchored(untilNext = { untilNextUtcMidnight() }, task = task)
+    }
+
+    /**
+     * Runs [task] shortly after every UTC midnight and noon, anchored to the wall clock like [startDaily].
+     */
+    fun <T>startTwiceDaily(task: suspend () -> T): Flow<T> {
+        return startAnchored(untilNext = { untilNextUtcMidnightOrNoon() }, task = task)
+    }
+
+    private fun <T>startAnchored(untilNext: () -> Duration, task: suspend () -> T): Flow<T> {
         return flow {
             while (true) {
-                delay(untilNextUtcMidnight() + MIDNIGHT_GRACE)
+                delay(untilNext() + ANCHOR_GRACE)
                 emit(task.invoke())
             }
         }
@@ -40,4 +51,4 @@ internal class Scheduler {
 }
 
 
-private val MIDNIGHT_GRACE = 1.minutes
+private val ANCHOR_GRACE = 1.minutes

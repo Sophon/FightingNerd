@@ -11,7 +11,7 @@ import io.github.sophon.discord.app.model.response.BotResponse
 import io.github.sophon.discord.app.service.CharacterServiceImpl
 import io.github.sophon.discord.app.service.MoveServiceImpl
 import io.github.sophon.discord.app.service.ProduceAutoCompleteService
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 

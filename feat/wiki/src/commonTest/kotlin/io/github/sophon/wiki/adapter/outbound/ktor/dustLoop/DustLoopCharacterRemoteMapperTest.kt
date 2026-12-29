@@ -6,7 +6,7 @@ import io.github.sophon.wiki.model.Character
 import io.github.sophon.wiki.model.CharacterId
 import io.github.sophon.wiki.model.game.BBCharProperties
 import io.github.sophon.wiki.model.game.GGXrdCharProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlin.test.Test
 
 class DustLoopCharacterRemoteMapperTest {

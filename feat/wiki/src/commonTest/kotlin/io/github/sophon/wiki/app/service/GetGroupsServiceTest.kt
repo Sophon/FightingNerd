@@ -4,15 +4,15 @@ import assertk.assertThat
 import assertk.assertions.doesNotContain
 import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
-import io.github.sophon.wiki.model.COTWGroups
+import io.github.sophon.wiki.model.wiki.COTWGroups
 import io.github.sophon.wiki.model.Default
-import io.github.sophon.wiki.model.DreamCancelGroups
-import io.github.sophon.wiki.model.KofGroups
-import io.github.sophon.wiki.model.MBGroups
-import io.github.sophon.wiki.model.MizuumiGroups
-import io.github.sophon.wiki.model.SFGroups
-import io.github.sophon.wiki.model.WavuGroups
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.wiki.DreamCancelGroups
+import io.github.sophon.wiki.model.wiki.KofGroups
+import io.github.sophon.wiki.model.wiki.MBGroups
+import io.github.sophon.wiki.model.wiki.MizuumiGroups
+import io.github.sophon.wiki.model.wiki.SFGroups
+import io.github.sophon.wiki.model.wiki.WavuGroups
+import io.github.sophon.wiki.model.Game
 import kotlin.test.Test
 
 internal class GetGroupsServiceTest {

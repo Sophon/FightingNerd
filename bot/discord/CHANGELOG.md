@@ -1,5 +1,11 @@
 # BOT CHANGELOG
 
+## [v18.0.0] - TODO
+- `throw` - lists all throws of a character
+- `ewgf` - updated the help embed
+- reworded most command descriptions
+- changed the server-count log to twice a day, at midnight and noon UTC
+
 ## [v17.18.1] - 2026-12-25
 - `obs` - fixed total usage not including errors
 

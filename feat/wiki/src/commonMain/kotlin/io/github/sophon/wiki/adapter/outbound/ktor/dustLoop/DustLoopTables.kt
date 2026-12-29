@@ -1,7 +1,7 @@
 package io.github.sophon.wiki.adapter.outbound.ktor.dustLoop
 
 import io.github.sophon.wiki.adapter.outbound.ktor.CargoTable
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal object DustLoopTables {
     val characterTableByGame = mapOf(

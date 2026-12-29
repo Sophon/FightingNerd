@@ -3,7 +3,7 @@ package io.github.sophon.wiki.adapter.outbound.sqldelight.mapper
 import io.github.sophon.wiki.model.Character
 import io.github.sophon.wiki.model.CharacterGameProperties
 import io.github.sophon.wiki.model.CharacterId
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import io.github.sophon.wiki.data.Character as CharacterEntity
 
 /**

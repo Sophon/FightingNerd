@@ -8,7 +8,7 @@ import io.github.sophon.wiki.model.game.MKCharProperties
 import io.github.sophon.wiki.model.game.MKMoveProperties
 import io.github.sophon.wiki.model.game.SF6MoveProperties
 import io.github.sophon.wiki.model.game.SFCharProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 // normalized, like the service hands them to the adapter
 // every property has a distinct value - a swapped column fails the round trip

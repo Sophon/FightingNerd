@@ -21,7 +21,7 @@ import io.github.sophon.discord.app.outPort.BanPort
 import io.github.sophon.discord.app.outPort.LoadConfigPort
 import io.github.sophon.discord.app.service.AdminServiceImpl
 import io.github.sophon.discord.inPort.RefreshWikiUseCase
-import io.github.sophon.wiki.model.wiki.Wiki
+import io.github.sophon.wiki.model.Wiki
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest

@@ -2,7 +2,7 @@ package io.github.sophon.wiki.app.service
 
 import io.github.sophon.wiki.GetAvailableGamesUseCase
 import io.github.sophon.wiki.app.outPort.LoadWikiConfigPort
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull

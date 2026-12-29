@@ -17,7 +17,7 @@ import io.github.sophon.discord.app.model.response.PlainTextResponse
 import io.github.sophon.discord.app.model.response.RedirectResponse
 import io.github.sophon.discord.app.outPort.ForwardPort
 import io.github.sophon.discord.app.service.ProcessButtonEventService
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 

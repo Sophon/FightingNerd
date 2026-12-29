@@ -8,7 +8,7 @@ import io.github.sophon.core.architecture.Result
 import io.github.sophon.wiki.model.Character
 import io.github.sophon.wiki.model.CharacterId
 import io.github.sophon.wiki.model.WikiError
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import io.github.sophon.wiki.app.outPort.LoadCharacterPort
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test

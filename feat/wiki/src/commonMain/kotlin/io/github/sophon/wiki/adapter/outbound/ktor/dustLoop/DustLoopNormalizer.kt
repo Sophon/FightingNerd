@@ -4,7 +4,7 @@ import io.github.sophon.wiki.adapter.outbound.ktor.create2dAliases
 import io.github.sophon.wiki.adapter.outbound.ktor.normalize2dInputs
 import io.github.sophon.wiki.model.CharacterId
 import io.github.sophon.wiki.model.Move
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 /**
  * [characterId] is the normalized one - Nagoriyuki's moves get their own aliases.

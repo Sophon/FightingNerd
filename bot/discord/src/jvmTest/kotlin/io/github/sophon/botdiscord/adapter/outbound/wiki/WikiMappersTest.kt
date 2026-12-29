@@ -9,8 +9,8 @@ import io.github.sophon.discord.adapter.outbound.wiki.toWikiConfig
 import io.github.sophon.discord.app.model.FrameRange
 import io.github.sophon.discord.app.model.discord.DiscordConfig
 import io.github.sophon.wiki.model.WikiError
-import io.github.sophon.wiki.model.wiki.CoreFilters
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.CoreFilters
+import io.github.sophon.wiki.model.Game
 import kotlin.test.Test
 
 class WikiMappersTest {

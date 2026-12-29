@@ -4,7 +4,7 @@ import io.github.sophon.core.util.cleanHtml
 import io.github.sophon.core.util.removeAccents
 import io.github.sophon.wiki.model.Character
 import io.github.sophon.wiki.model.CharacterId
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal fun DreamCancelCharacterJsonResponseDto.toDomain(game: Game): List<Character> {
     val characterList = characters.map { dto ->

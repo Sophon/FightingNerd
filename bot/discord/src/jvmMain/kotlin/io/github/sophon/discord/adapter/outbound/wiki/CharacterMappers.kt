@@ -15,7 +15,7 @@ import io.github.sophon.wiki.model.game.MTFSCharProperties
 import io.github.sophon.wiki.model.game.Roa2CharProperties
 import io.github.sophon.wiki.model.game.SFCharProperties
 import io.github.sophon.wiki.model.game.Uni2CharProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import io.github.sophon.wiki.model.CharacterId as WikiCharacterId
 
 internal fun Character.toDomain(): CharacterResponse {

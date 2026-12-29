@@ -1,6 +1,6 @@
 package io.github.sophon.discord.app.model.response
 
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 data class MoveResponse(
     override val game: Game,

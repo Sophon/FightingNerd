@@ -11,7 +11,7 @@ import io.github.sophon.discord.app.model.BotError
 import io.github.sophon.discord.app.model.UsageReport
 import io.github.sophon.discord.app.model.discord.Command
 import io.github.sophon.discord.app.outPort.StatsPort
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal class StatsAdapter(
     private val configureStatsUseCase: ConfigureStatsUseCase,

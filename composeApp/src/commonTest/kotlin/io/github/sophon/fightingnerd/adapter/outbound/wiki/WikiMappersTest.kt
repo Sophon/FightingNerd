@@ -20,7 +20,7 @@ import io.github.sophon.wiki.model.Character as WikiCharacter
 import io.github.sophon.wiki.model.Move as WikiMove
 import io.github.sophon.wiki.model.game.MKCharProperties as WikiMKCharProperties
 import io.github.sophon.wiki.model.game.T8Properties as WikiT8Properties
-import io.github.sophon.wiki.model.wiki.Game as WikiGame
+import io.github.sophon.wiki.model.Game as WikiGame
 
 internal class WikiMappersTest {
     @Test

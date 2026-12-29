@@ -20,7 +20,7 @@ import io.github.sophon.discord.app.model.response.ListResponse
 import io.github.sophon.discord.app.model.response.MoveResponse
 import io.github.sophon.discord.app.service.CharacterServiceImpl
 import io.github.sophon.discord.app.service.MoveServiceImpl
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
