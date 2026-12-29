@@ -1,7 +1,6 @@
 # BOT TODO
 
 ## High prio
-- autocomplete for `heat` has previous games
 
 ## Low prio
 
