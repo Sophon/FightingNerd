@@ -45,6 +45,7 @@ private fun MoveDto.toDomain(
         active = active.takeIfNotTemplate()?.cleanHtml(),
         guard = guard.takeIfNotTemplate(),
         cancel = cancel.takeIfNotTemplate(),
+        isThrow = isThrow(game),
         invulnerability = invuln
             .takeIfNotTemplate()
             ?.cleanHtml()
@@ -144,6 +145,17 @@ private fun MoveDto.formMoveWikiUrl(game: Game): String {
         else -> WIKI_BASE_URL
     }
     return url
+}
+
+private fun MoveDto.isThrow(game: Game): Boolean {
+    return when (game) {
+        Game.StreetFighter6,
+        Game.MK1,
+        Game.AVL,
+            -> moveType.equals("throw", ignoreCase = true)
+
+        else -> false
+    }
 }
 
 /**
