@@ -55,12 +55,14 @@ internal fun ewgfHelpEmbed(
 
     mandatoryField(
         name = "",
-        value = "1. register: `@bot ewgf + {your Tekken ID}` or `/ewgf + {your Tekken ID}`\n" +
+        value = "1. register: `+` or `register`\n" +
+                "   - `@bot ewgf + {Tekken ID}` or `@bot ewgf register {Tekken ID} or `/ewgf operation: register {Tekken ID}`\n" +
                 "   - Tekken ID is the 12-character code; found on [**ewgf.gg**](https://ewgf.gg/) or in the game\n" +
                 "   - can also be used to update with new Tekken ID\n" +
-                "2. show sets: `@bot ewgf` or `/ewgf`\n\n" +
-                "- to unregister: `@bot ewgf -` or `/ewgf -`\n" +
-                "- to search: `@bot ewgf @user` or `/ewgf @user`"
+                "2. show your sets: `@bot ewgf` or `/ewgf`\n" +
+                "3. to search: `@bot ewgf @user` or `/ewgf @user`\n" +
+                "4. unregister: `-` or `unregister`\n" +
+                "   - `@bot ewgf -` or `/ewgf operation: unregister`"
     )
 
     featureFooter(help.dataSource)
