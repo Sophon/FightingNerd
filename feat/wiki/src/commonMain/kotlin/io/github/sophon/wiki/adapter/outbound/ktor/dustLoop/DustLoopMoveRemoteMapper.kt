@@ -167,9 +167,12 @@ private fun MoveDto.isThrow(game: Game): Boolean {
         Game.GGST, Game.GGXRD -> guard?.contains("throw", ignoreCase = true) ?: false
         Game.DBFZ -> false
         Game.GBVSR -> false
-        Game.BBCF -> false
-        Game.BBTag -> false
+        Game.BBCF -> guard?.contains(BBCF_THROW_REGEX) ?: false
+        Game.BBTag -> guard?.contains("throw", ignoreCase = true) ?: false
         Game.MTFS -> false
         else -> false
     }
 }
+
+
+private val BBCF_THROW_REGEX = Regex("""T\(\d+\)""")
