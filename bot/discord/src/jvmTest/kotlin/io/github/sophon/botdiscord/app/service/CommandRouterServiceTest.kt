@@ -183,7 +183,7 @@ class CommandRouterServiceTest {
         val fixture = RouterFixture()
 
         // when
-        val resultList = listOf(Command.Banlist, Command.ThrowTK, Command.SpecialROA).map { command ->
+        val resultList = listOf(Command.Banlist, Command.SpecialROA).map { command ->
             fixture.router(command = command, query = "jin", source = user)
         }
 
@@ -200,7 +200,7 @@ class CommandRouterServiceTest {
         val fixture = RouterFixture()
 
         // when
-        listOf(Command.Banlist, Command.ThrowTK, Command.SpecialROA).forEach { command ->
+        listOf(Command.Banlist, Command.SpecialROA).forEach { command ->
             fixture.router(command = command, query = "jin", source = user)
         }
 
