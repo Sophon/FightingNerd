@@ -1,5 +1,9 @@
 # BOT CHANGELOG
 
+## [v18.0.0] - TODO
+- `throw` - lists all throws of a character
+- reword most command descriptions
+
 ## [v17.18.1] - 2026-12-25
 - `obs` - fixed total usage not including errors
 

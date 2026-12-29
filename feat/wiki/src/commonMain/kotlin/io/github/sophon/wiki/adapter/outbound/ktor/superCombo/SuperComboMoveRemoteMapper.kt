@@ -8,7 +8,7 @@ import io.github.sophon.wiki.model.MoveGameProperties
 import io.github.sophon.wiki.model.game.AVLMoveProperties
 import io.github.sophon.wiki.model.game.MKMoveProperties
 import io.github.sophon.wiki.model.game.SF6MoveProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 /**
  * One character's move list - the move ID prefix is that character's.
@@ -45,6 +45,7 @@ private fun MoveDto.toDomain(
         active = active.takeIfNotTemplate()?.cleanHtml(),
         guard = guard.takeIfNotTemplate(),
         cancel = cancel.takeIfNotTemplate(),
+        isThrow = isThrow(game),
         invulnerability = invuln
             .takeIfNotTemplate()
             ?.cleanHtml()
@@ -144,6 +145,17 @@ private fun MoveDto.formMoveWikiUrl(game: Game): String {
         else -> WIKI_BASE_URL
     }
     return url
+}
+
+private fun MoveDto.isThrow(game: Game): Boolean {
+    return when (game) {
+        Game.StreetFighter6 -> moveType.equals("throw", ignoreCase = true) || guard.equals("t", ignoreCase = true)
+        Game.MK1,
+        Game.AVL,
+            -> moveType.equals("throw", ignoreCase = true)
+
+        else -> false
+    }
 }
 
 /**

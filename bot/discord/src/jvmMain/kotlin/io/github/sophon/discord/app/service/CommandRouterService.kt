@@ -57,6 +57,7 @@ internal class CommandRouterService(
             Command.Pc -> moveService.findMovesOfType(characterQuery = query, moveType = MoveType.PC)
             Command.Heat -> moveService.findMovesOfType(characterQuery = query, moveType = MoveType.HEAT)
             Command.Homing -> moveService.findMovesOfType(characterQuery = query, moveType = MoveType.HOMING)
+            Command.Throw -> moveService.findMovesOfType(characterQuery = query, moveType = MoveType.THROW)
             Command.Stance -> moveService.findStanceOrMove(query)
             Command.Strings -> moveService.findStrings(query)
             Command.Startup,
@@ -91,7 +92,6 @@ internal class CommandRouterService(
             Command.Gl -> glossaryService.findTerm(query)
 
             Command.Banlist,
-            Command.ThrowTK,
             Command.SpecialROA -> Result.Error(BotError.NotImplemented(command.name))
         }
 

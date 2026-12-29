@@ -1,6 +1,6 @@
 package io.github.sophon.wiki.app.outPort
 
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlinx.coroutines.flow.Flow
 import kotlin.time.Instant
 

@@ -10,8 +10,8 @@ import io.github.sophon.wiki.adapter.outbound.sqldelight.gameProperties.WavuSqlD
 import io.github.sophon.wiki.model.CharacterGameProperties
 import io.github.sophon.wiki.model.CharacterId
 import io.github.sophon.wiki.model.MoveGameProperties
-import io.github.sophon.wiki.model.wiki.Game
-import io.github.sophon.wiki.model.wiki.Wiki
+import io.github.sophon.wiki.model.Game
+import io.github.sophon.wiki.model.Wiki
 
 /**
  * Routes each game to its wiki's extension tables - a wiki without them doesn't compile.

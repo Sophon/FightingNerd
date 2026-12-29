@@ -1,5 +1,7 @@
-package io.github.sophon.wiki.model
+package io.github.sophon.wiki.model.wiki
 
+import io.github.sophon.wiki.model.Filter
+import io.github.sophon.wiki.model.Move
 import io.github.sophon.wiki.model.game.T8Properties
 import io.github.sophon.wiki.model.game.WavuMoveProperties
 
@@ -22,13 +24,6 @@ object WavuFilters {
         override val name: String = "Homing"
         override val predicate: (Move) -> Boolean = { move ->
             (move.gameProperties as? WavuMoveProperties)?.isHoming == true
-        }
-    }
-
-    object Throw: Filter {
-        override val name: String = "Throw"
-        override val predicate: (Move) -> Boolean = { move ->
-            move.isThrow && move.notes.isHitThrow().not()
         }
     }
 
@@ -63,13 +58,4 @@ object WavuFilters {
             inputStartsWithQuery && nextChar != '+'
         }
     }
-}
-
-
-private fun List<String>.isHitThrow(): Boolean {
-    val isHitThrow = any { note ->
-        val lowercaseNote = note.lowercase()
-        lowercaseNote.contains("attack throw") || lowercaseNote.contains("hit throw")
-    }
-    return isHitThrow
 }

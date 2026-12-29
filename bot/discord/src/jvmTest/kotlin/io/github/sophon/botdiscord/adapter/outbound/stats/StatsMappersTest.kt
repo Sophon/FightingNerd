@@ -11,7 +11,7 @@ import io.github.sophon.discord.app.model.discord.Command
 import io.github.sophon.model.DailyReport
 import io.github.sophon.model.StatsError
 import io.github.sophon.model.Usage
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlinx.datetime.LocalDate
 import kotlin.test.Test
 import io.github.sophon.model.Command as StatsCommand

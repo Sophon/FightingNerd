@@ -3,7 +3,7 @@ package io.github.sophon.discord.adapter.inbound.kord.ui
 import dev.kord.rest.builder.message.EmbedBuilder
 import io.github.sophon.discord.URL_IMG_FIGHTING_NERD
 import io.github.sophon.discord.app.model.UsageReport
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal fun dailyReportEmbed(usageReport: UsageReport): EmbedBuilder.() -> Unit = {
     val totalCount = usageReport.usageList.sumOf { usage -> usage.count }

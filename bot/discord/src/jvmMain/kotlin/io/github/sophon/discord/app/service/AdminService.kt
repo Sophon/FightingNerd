@@ -17,7 +17,7 @@ import io.github.sophon.discord.app.outPort.AdminPort
 import io.github.sophon.discord.app.outPort.BanPort
 import io.github.sophon.discord.app.outPort.LoadConfigPort
 import io.github.sophon.discord.inPort.RefreshWikiUseCase
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.seconds

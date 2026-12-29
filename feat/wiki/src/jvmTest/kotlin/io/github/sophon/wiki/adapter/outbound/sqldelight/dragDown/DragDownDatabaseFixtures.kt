@@ -5,7 +5,7 @@ import io.github.sophon.wiki.model.CharacterId
 import io.github.sophon.wiki.model.Move
 import io.github.sophon.wiki.model.game.Roa2CharProperties
 import io.github.sophon.wiki.model.game.Roa2MoveProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 // normalized, like the service hands them to the adapter
 // every property has a distinct value - a swapped column fails the round trip

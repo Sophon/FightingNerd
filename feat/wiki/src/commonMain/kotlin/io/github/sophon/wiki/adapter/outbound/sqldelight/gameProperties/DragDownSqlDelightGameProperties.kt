@@ -9,7 +9,7 @@ import io.github.sophon.wiki.model.CharacterId
 import io.github.sophon.wiki.model.MoveGameProperties
 import io.github.sophon.wiki.model.game.Roa2CharProperties
 import io.github.sophon.wiki.model.game.Roa2MoveProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal class DragDownSqlDelightGameProperties(
     wikiDatabase: LazyWikiDB,

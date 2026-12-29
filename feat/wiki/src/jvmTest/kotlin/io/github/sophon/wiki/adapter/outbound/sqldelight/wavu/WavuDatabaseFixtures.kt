@@ -5,7 +5,7 @@ import io.github.sophon.wiki.model.CharacterId
 import io.github.sophon.wiki.model.Move
 import io.github.sophon.wiki.model.game.T5Properties
 import io.github.sophon.wiki.model.game.Tag2Properties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 // normalized, like the service hands them to the adapter
 // neighbouring flags alternate - a swapped column fails the round trip

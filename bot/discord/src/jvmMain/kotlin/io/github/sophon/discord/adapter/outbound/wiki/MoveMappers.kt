@@ -10,7 +10,7 @@ import io.github.sophon.wiki.model.Character
 import io.github.sophon.wiki.model.Filter
 import io.github.sophon.wiki.model.Move
 import io.github.sophon.wiki.model.MoveGameProperties
-import io.github.sophon.wiki.model.WavuFilters
+import io.github.sophon.wiki.model.wiki.WavuFilters
 import io.github.sophon.wiki.model.game.AVLMoveProperties
 import io.github.sophon.wiki.model.game.BBMoveProperties
 import io.github.sophon.wiki.model.game.COTWMoveProperties
@@ -26,7 +26,7 @@ import io.github.sophon.wiki.model.game.SF6MoveProperties
 import io.github.sophon.wiki.model.game.T8Properties
 import io.github.sophon.wiki.model.game.Uni2MoveProperties
 import io.github.sophon.wiki.model.game.VSAVMoveProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal fun Move.toDomain(character: Character): MoveResponse {
     val isAlwaysExpanded = (character.id.game in setOf(Game.Tekken8, Game.Tag2, Game.Tekken5))
@@ -67,6 +67,7 @@ internal fun MoveType.toFilter(): Filter {
         MoveType.PC -> WavuFilters.PowerCrush
         MoveType.HEAT -> WavuFilters.Heat
         MoveType.HOMING -> WavuFilters.Homing
+        MoveType.THROW -> Filter.Throw
     }
 
     return filter

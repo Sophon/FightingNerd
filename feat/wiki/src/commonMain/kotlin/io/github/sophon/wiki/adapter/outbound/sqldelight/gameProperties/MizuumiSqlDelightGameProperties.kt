@@ -13,7 +13,7 @@ import io.github.sophon.wiki.model.game.MBTLMoveProperties
 import io.github.sophon.wiki.model.game.Uni2CharProperties
 import io.github.sophon.wiki.model.game.Uni2MoveProperties
 import io.github.sophon.wiki.model.game.VSAVMoveProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal class MizuumiSqlDelightGameProperties(
     wikiDatabase: LazyWikiDB,

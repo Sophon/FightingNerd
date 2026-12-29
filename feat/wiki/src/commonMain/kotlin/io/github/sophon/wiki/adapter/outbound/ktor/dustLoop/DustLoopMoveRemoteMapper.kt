@@ -12,7 +12,7 @@ import io.github.sophon.wiki.model.game.GBVSRMoveProperties
 import io.github.sophon.wiki.model.game.GGMoveProperties
 import io.github.sophon.wiki.model.game.GGXrdMoveProperties
 import io.github.sophon.wiki.model.game.MTFSMoveProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal fun DustLoopMoveListResponseDto.toDomain(
     game: Game,
@@ -44,6 +44,7 @@ private fun MoveDto.toDomain(
         guard = guard?.cleanHtml(),
         invulnerability = invuln?.cleanHtml()?.ifBlank { null },
         type = type?.cleanHtml(),
+        isThrow = isThrow(game),
         notes = notes.formNotes(),
         urls = Move.Urls(
             hitboxImageList = hitboxes.toImageUrlList(imageUrlMap),
@@ -160,3 +161,22 @@ private fun MoveDto.formMoveWikiUrl(character: Character): String {
     val url = "${character.wikiUrl}#$anchor"
     return url
 }
+
+private fun MoveDto.isThrow(game: Game): Boolean {
+    return when (game) {
+        Game.GGST,
+        Game.GGXRD,
+        Game.BBTag,
+        Game.GBVSR,
+            -> guard?.contains("throw", ignoreCase = true) ?: false
+
+        Game.BBCF -> guard?.contains(BBCF_THROW_REGEX) ?: false || guard?.contains("throw", ignoreCase = true) ?: false
+        Game.DBFZ -> false
+        Game.GBVSR -> false
+        Game.MTFS -> false
+        else -> false
+    }
+}
+
+
+private val BBCF_THROW_REGEX = Regex("""T\(\d+\)""")

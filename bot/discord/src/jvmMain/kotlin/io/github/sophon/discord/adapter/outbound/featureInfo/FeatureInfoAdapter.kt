@@ -5,7 +5,7 @@ import io.github.sophon.discord.app.model.response.ModulesResponse
 import io.github.sophon.discord.app.outPort.FeatureInfoPort
 import io.github.sophon.glossaryinfil.GlossaryFeatureInfo
 import io.github.sophon.wiki.WikiFeatureInfo
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal class FeatureInfoAdapter(
     private val ewgfFeatureInfo: EwgfFeatureInfo,

@@ -13,7 +13,7 @@ import io.github.sophon.wiki.app.outPort.DeleteMoveListPort
 import io.github.sophon.wiki.app.outPort.SaveWikiConfigPort
 import io.github.sophon.wiki.model.WikiConfig
 import io.github.sophon.wiki.model.WikiError
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 

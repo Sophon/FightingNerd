@@ -6,7 +6,7 @@ import io.github.sophon.wiki.model.CharacterGameProperties
 import io.github.sophon.wiki.model.CharacterId
 import io.github.sophon.wiki.model.game.MKCharProperties
 import io.github.sophon.wiki.model.game.SFCharProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal fun SuperComboCharacterListResponseDto.toDomain(
     game: Game,

@@ -13,8 +13,8 @@ import io.github.sophon.wiki.app.outPort.FetchGameDataPort
 import io.github.sophon.wiki.app.outPort.NormalizeMoveInputPort
 import io.github.sophon.wiki.model.Character
 import io.github.sophon.wiki.model.Move
-import io.github.sophon.wiki.model.wiki.Game
-import io.github.sophon.wiki.model.wiki.Wiki
+import io.github.sophon.wiki.model.Game
+import io.github.sophon.wiki.model.Wiki
 
 internal class KtorGameDataAdapter(
     private val wavuAdapter: WavuKtorGameDataAdapter,

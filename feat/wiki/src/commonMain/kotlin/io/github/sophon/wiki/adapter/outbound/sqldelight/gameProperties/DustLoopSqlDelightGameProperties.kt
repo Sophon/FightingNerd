@@ -29,7 +29,7 @@ import io.github.sophon.wiki.model.game.GGXrdCharProperties
 import io.github.sophon.wiki.model.game.GGXrdMoveProperties
 import io.github.sophon.wiki.model.game.MTFSCharProperties
 import io.github.sophon.wiki.model.game.MTFSMoveProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal class DustLoopSqlDelightGameProperties(
     wikiDatabase: LazyWikiDB,

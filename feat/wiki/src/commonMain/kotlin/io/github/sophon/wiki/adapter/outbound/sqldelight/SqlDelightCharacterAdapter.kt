@@ -4,7 +4,6 @@ import app.cash.sqldelight.coroutines.asFlow
 import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.sophon.core.architecture.DataError
 import io.github.sophon.core.architecture.EmptyResult
-import io.github.sophon.wiki.adapter.outbound.sqldelight.SqlDelightCharacterAdapter.Companion.STRIKE_LIMIT
 import io.github.sophon.wiki.adapter.outbound.sqldelight.mapper.toDomain
 import io.github.sophon.wiki.app.outPort.DeleteCharacterListPort
 import io.github.sophon.wiki.app.outPort.LoadCharacterListPort
@@ -15,7 +14,7 @@ import io.github.sophon.wiki.app.outPort.StrikeCharacterListPort
 import io.github.sophon.wiki.model.Character
 import io.github.sophon.wiki.model.CharacterId
 import io.github.sophon.wiki.model.Move
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.Flow

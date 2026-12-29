@@ -7,8 +7,8 @@ import io.github.sophon.discord.app.model.discord.DiscordConfig
 import io.github.sophon.wiki.model.Filter
 import io.github.sophon.wiki.model.WikiConfig
 import io.github.sophon.wiki.model.WikiError
-import io.github.sophon.wiki.model.wiki.CoreFilters
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.CoreFilters
+import io.github.sophon.wiki.model.Game
 
 internal fun DiscordConfig.toWikiConfig(): Result<WikiConfig, WikiError> {
     val gameSet = this.featureList

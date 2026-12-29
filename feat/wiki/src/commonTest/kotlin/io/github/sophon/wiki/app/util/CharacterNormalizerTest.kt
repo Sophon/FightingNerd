@@ -2,10 +2,9 @@ package io.github.sophon.wiki.app.util
 
 import assertk.assertThat
 import assertk.assertions.isEqualTo
-import io.github.sophon.wiki.app.util.normalize
 import io.github.sophon.wiki.model.Character
 import io.github.sophon.wiki.model.CharacterId
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlin.test.Test
 
 class CharacterNormalizerTest {

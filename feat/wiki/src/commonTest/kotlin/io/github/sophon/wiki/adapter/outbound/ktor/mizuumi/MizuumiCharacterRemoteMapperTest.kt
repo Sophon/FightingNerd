@@ -5,7 +5,7 @@ import assertk.assertions.isEqualTo
 import io.github.sophon.wiki.model.Character
 import io.github.sophon.wiki.model.CharacterId
 import io.github.sophon.wiki.model.game.Uni2CharProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlin.test.Test
 
 class MizuumiCharacterRemoteMapperTest {

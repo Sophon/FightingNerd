@@ -24,8 +24,8 @@ import io.github.sophon.wiki.model.CharacterId
 import io.github.sophon.wiki.model.Filter
 import io.github.sophon.wiki.model.Group
 import io.github.sophon.wiki.model.WikiEvent
-import io.github.sophon.wiki.model.WavuFilters
-import io.github.sophon.wiki.model.WavuGroups
+import io.github.sophon.wiki.model.wiki.WavuFilters
+import io.github.sophon.wiki.model.wiki.WavuGroups
 import io.github.sophon.wiki.model.WikiConfig
 import io.github.sophon.wiki.model.WikiError
 import kotlinx.coroutines.flow.Flow
@@ -39,7 +39,7 @@ import kotlin.time.Instant
 import io.github.sophon.wiki.model.Character as WikiCharacter
 import io.github.sophon.wiki.model.Move as WikiMove
 import io.github.sophon.wiki.model.game.T8Properties as WikiT8Properties
-import io.github.sophon.wiki.model.wiki.Game as WikiGame
+import io.github.sophon.wiki.model.Game as WikiGame
 
 internal class WikiAdapterTest {
     private val tekken8 = Game(

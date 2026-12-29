@@ -1,7 +1,6 @@
 package io.github.sophon.wiki.model
 
 import io.github.sophon.core.architecture.Result
-import io.github.sophon.wiki.model.wiki.Game
 
 @ConsistentCopyVisibility
 data class WikiConfig private constructor(

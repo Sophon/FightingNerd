@@ -4,4 +4,5 @@ enum class MoveType {
     PC,
     HEAT,
     HOMING,
+    THROW,
 }

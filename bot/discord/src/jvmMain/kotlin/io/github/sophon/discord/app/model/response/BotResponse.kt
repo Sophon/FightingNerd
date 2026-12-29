@@ -2,7 +2,7 @@ package io.github.sophon.discord.app.model.response
 
 import io.github.sophon.discord.EMBED_BUTTON_DURATION_DEFAULT_S
 import io.github.sophon.discord.app.model.frameData.MoveId
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 

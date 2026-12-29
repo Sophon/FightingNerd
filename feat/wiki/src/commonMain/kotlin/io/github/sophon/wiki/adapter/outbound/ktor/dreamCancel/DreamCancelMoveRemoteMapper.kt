@@ -8,7 +8,7 @@ import io.github.sophon.wiki.model.Move
 import io.github.sophon.wiki.model.MoveGameProperties
 import io.github.sophon.wiki.model.game.COTWMoveProperties
 import io.github.sophon.wiki.model.game.KOF15MoveProperties
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 
 internal fun DreamCancelMoveListResponseDto.toDomain(
     game: Game,
@@ -40,6 +40,7 @@ private fun MoveDto.toDomain(
         onHit = hitAdv?.cleanHtml(),
         recovery = recovery?.cleanHtml(),
         active = active?.cleanHtml(),
+        isThrow = isThrow(game),
         urls = Move.Urls(
             hitboxImageList = hitboxes.toImageUrlList(hitboxUrlMap),
             moveImageList = images.toImageUrlList(hitboxUrlMap),
@@ -57,6 +58,18 @@ private fun MoveDto.toGameProperties(game: Game): MoveGameProperties? {
         else -> null
     }
     return properties
+}
+
+private fun MoveDto.isThrow(game: Game): Boolean {
+    return when (game) {
+        Game.KoFXV,
+        Game.COTW,
+            -> moveId.contains("throw", ignoreCase = true)
+                || name?.contains("throw", ignoreCase = true)
+                ?: false
+
+        else -> false
+    }
 }
 
 private fun String?.toImageUrlList(imageUrlMap: Map<String, String>): List<String> {

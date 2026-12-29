@@ -1,6 +1,5 @@
 package io.github.sophon.wiki.model
 
-import io.github.sophon.wiki.model.wiki.Game
 import kotlinx.serialization.Serializable
 
 @Serializable

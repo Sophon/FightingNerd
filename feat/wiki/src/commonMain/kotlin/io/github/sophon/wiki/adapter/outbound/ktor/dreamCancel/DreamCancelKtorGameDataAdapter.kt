@@ -9,7 +9,7 @@ import io.github.sophon.wiki.adapter.outbound.ktor.KtorWikiAdapter
 import io.github.sophon.wiki.adapter.outbound.ktor.getWikiImageUrl
 import io.github.sophon.wiki.model.Character
 import io.github.sophon.wiki.model.Move
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter

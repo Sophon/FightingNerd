@@ -13,8 +13,8 @@ import io.github.sophon.wiki.model.WikiError
 import io.github.sophon.wiki.model.WikiEvent
 import io.github.sophon.wiki.model.Character as WikiCharacter
 import io.github.sophon.wiki.model.Move as WikiMove
-import io.github.sophon.wiki.model.wiki.Game as WikiGame
-import io.github.sophon.wiki.model.wiki.Wiki as WikiWiki
+import io.github.sophon.wiki.model.Game as WikiGame
+import io.github.sophon.wiki.model.Wiki as WikiWiki
 
 internal fun WikiEvent.Refresh.toDomain(): RefreshEvent {
     val refreshEvent = when (this) {

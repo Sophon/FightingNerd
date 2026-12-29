@@ -2,8 +2,9 @@ package io.github.sophon.wiki.adapter.outbound.ktor.dreamCancel
 
 import assertk.assertThat
 import assertk.assertions.isEqualTo
+import assertk.assertions.isTrue
 import io.github.sophon.wiki.model.Move
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlin.test.Test
 
 class DreamCancelMoveRemoteMapperTest {
@@ -64,6 +65,20 @@ class DreamCancelMoveRemoteMapperTest {
         assertThat(result.map { it.aliases }).isEqualTo(expected)
     }
     //endregion
+
+    //region throw
+    @Test
+    fun `detects throw from name`() {
+        //given
+        val dto = DreamCancelMoveSource.herculesThrow
+
+        //when
+        val result = dto.toMove(Game.COTW)
+
+        //then
+        assertThat(result.isThrow).isTrue()
+    }
+    //endregion
 }
 
 private fun List<MoveDto>.toResponseDto(): DreamCancelMoveListResponseDto {
@@ -71,13 +86,13 @@ private fun List<MoveDto>.toResponseDto(): DreamCancelMoveListResponseDto {
     return responseDto
 }
 
-private fun List<MoveDto>.toMoveList(): List<Move> {
-    val moveList = toResponseDto().toDomain(Game.KoFXV, hitboxUrlMap = emptyMap())
+private fun List<MoveDto>.toMoveList(game: Game = Game.KoFXV): List<Move> {
+    val moveList = toResponseDto().toDomain(game, hitboxUrlMap = emptyMap())
     return moveList
 }
 
-private fun MoveDto.toMove(): Move {
-    val move = listOf(this).toMoveList().single()
+private fun MoveDto.toMove(game: Game = Game.KoFXV): Move {
+    val move = listOf(this).toMoveList(game).single()
     return move
 }
 
@@ -119,5 +134,25 @@ private object DreamCancelMoveSource {
         blockAdv = "Unblockable",
         invul = "",
         guardDamage = "0",
+    )
+    val herculesThrow = MoveDto(
+        chara = "Tizoc",
+        moveId = "tizoc_236AC",
+        name = "Hercules Throw",
+        idle = "",
+        rank = "",
+        input = "236AC",
+        images = "COTW_Tizoc_236A.png",
+        hitboxes = "",
+        damage = "60",
+        guard = "Unblockable",
+        cancel = "rev",
+        startup = "7",
+        active = "2",
+        recovery = "36",
+        hitAdv = "HKD (+103 ~ +111 : Opponent in the corner)",
+        blockAdv = "",
+        invul = "",
+        guardDamage = "",
     )
 }

@@ -5,7 +5,7 @@ import assertk.assertions.isEqualTo
 import io.github.sophon.core.featureConfig.model.FeatureInfo
 import io.github.sophon.discord.adapter.outbound.featureInfo.toModule
 import io.github.sophon.discord.app.model.response.ModulesResponse
-import io.github.sophon.wiki.model.wiki.Game
+import io.github.sophon.wiki.model.Game
 import kotlin.test.Test
 
 class FeatureInfoMappersTest {

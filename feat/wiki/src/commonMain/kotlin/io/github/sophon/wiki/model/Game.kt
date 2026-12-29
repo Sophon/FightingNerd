@@ -1,4 +1,4 @@
-package io.github.sophon.wiki.model.wiki
+package io.github.sophon.wiki.model
 
 //TODO: refactor to a different model
 enum class Game(
