@@ -7,6 +7,7 @@ import io.github.sophon.core.architecture.EmptyResult
 import io.github.sophon.wiki.adapter.outbound.sqldelight.mapper.toDomain
 import io.github.sophon.wiki.app.outPort.DeleteMoveListPort
 import io.github.sophon.wiki.app.outPort.LoadLastUpdatePort
+import io.github.sophon.wiki.app.outPort.LoadMoveCountPort
 import io.github.sophon.wiki.app.outPort.LoadMoveListPort
 import io.github.sophon.wiki.app.outPort.LoadMovePort
 import io.github.sophon.wiki.model.CharacterId
@@ -15,6 +16,7 @@ import io.github.sophon.wiki.model.Game
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
@@ -26,6 +28,7 @@ internal class SqlDelightMoveAdapter(
     wikiDatabase: LazyWikiDB,
     private val gamePropertiesRouter: SqlDelightGamePropertiesRouter,
 ) : LoadMoveListPort,
+    LoadMoveCountPort,
     LoadMovePort,
     LoadLastUpdatePort,
     DeleteMoveListPort {
@@ -39,6 +42,19 @@ internal class SqlDelightMoveAdapter(
             emitAll(database.moveQueries.selectByCharacter(game = characterId.game.id, natural_id = characterId.naturalId).asFlow())
         }
             .map { loadMoveList(characterId) }
+            .flowOn(Dispatchers.IO)
+        return flow
+    }
+
+    override fun subscribeToCount(characterId: CharacterId): Flow<Int> {
+        val flow = flow {
+            emitAll(database.moveQueries.countByCharacter(game = characterId.game.id, natural_id = characterId.naturalId).asFlow())
+        }
+            .map { query ->
+                val moveCount = query.executeAsOne().toInt()
+                moveCount
+            }
+            .distinctUntilChanged()
             .flowOn(Dispatchers.IO)
         return flow
     }

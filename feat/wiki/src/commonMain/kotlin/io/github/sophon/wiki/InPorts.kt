@@ -45,6 +45,10 @@ interface GetGroupsUseCase {
     ): List<Group> = listOf(Default)
 }
 
+interface GetMoveCountUseCase {
+    operator fun invoke(characterId: CharacterId): Flow<Int>
+}
+
 interface GetMoveListUseCase {
     operator fun invoke(characterId: CharacterId): Flow<List<Move>>
 }

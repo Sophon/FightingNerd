@@ -101,4 +101,5 @@ CREATE TABLE move_alias (
 ### Model
 - lookup by input or alias - `findMove(characterId, input): Move?`
 - by ID - `LoadMovePort.get(characterId, input): Move?` over `selectByInput` - the complete input only, no alias
+- count - `LoadMoveCountPort.subscribeToCount(characterId): Flow<Int>` over `countByCharacter` - checks whether a character has moves without loading them
 - input variants (`d/f+1` vs `df1`) normalized by the wiki's remote adapter, both for the model and user input
