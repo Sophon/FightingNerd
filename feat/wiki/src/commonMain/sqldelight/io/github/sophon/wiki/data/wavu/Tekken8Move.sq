@@ -33,3 +33,8 @@ WHERE move_id IN (
     FROM move
     WHERE character_id = (SELECT id FROM character WHERE game = ? AND natural_id = ?)
 );
+
+selectByMove:
+SELECT *
+FROM tekken8_move
+WHERE move_id = ?;
