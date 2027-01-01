@@ -95,6 +95,31 @@ internal class WavuSqlDelightGameProperties(
         }
         return propertiesByMoveRowId
     }
+
+    override fun loadMoveProperties(
+        game: Game,
+        moveRowId: Long,
+    ): MoveGameProperties? {
+        val properties: MoveGameProperties? = when (game) {
+            Game.Tekken8 -> database.tekken8MoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.Tag2 -> database.tag2MoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.Tekken5 -> database.tekken5MoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            else -> null
+        }
+        return properties
+    }
 }
 
 private fun Tekken8_move.toDomain(): T8Properties {

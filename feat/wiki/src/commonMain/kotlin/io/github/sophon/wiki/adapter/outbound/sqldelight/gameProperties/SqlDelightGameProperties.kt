@@ -34,4 +34,9 @@ internal interface SqlDelightGameProperties {
      * Keyed by the `move` row ID.
      */
     fun loadMoveProperties(characterId: CharacterId): Map<Long, MoveGameProperties>
+
+    fun loadMoveProperties(
+        game: Game,
+        moveRowId: Long,
+    ): MoveGameProperties?
 }

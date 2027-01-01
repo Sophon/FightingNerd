@@ -166,6 +166,31 @@ internal class MizuumiSqlDelightGameProperties(
         }
         return propertiesByMoveRowId
     }
+
+    override fun loadMoveProperties(
+        game: Game,
+        moveRowId: Long,
+    ): MoveGameProperties? {
+        val properties: MoveGameProperties? = when (game) {
+            Game.MBTL -> database.mbtlMoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.Uni2 -> database.uni2MoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.VSAV -> database.vsavMoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            else -> null
+        }
+        return properties
+    }
 }
 
 private fun Uni2_character.toDomain(): Uni2CharProperties {

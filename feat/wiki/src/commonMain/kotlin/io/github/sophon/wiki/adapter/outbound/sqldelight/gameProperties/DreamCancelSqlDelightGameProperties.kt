@@ -66,6 +66,26 @@ internal class DreamCancelSqlDelightGameProperties(
         }
         return propertiesByMoveRowId
     }
+
+    override fun loadMoveProperties(
+        game: Game,
+        moveRowId: Long,
+    ): MoveGameProperties? {
+        val properties: MoveGameProperties? = when (game) {
+            Game.KoFXV -> database.kofxvMoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.COTW -> database.cotwMoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            else -> null
+        }
+        return properties
+    }
 }
 
 private fun Kofxv_move.toDomain(): KOF15MoveProperties {

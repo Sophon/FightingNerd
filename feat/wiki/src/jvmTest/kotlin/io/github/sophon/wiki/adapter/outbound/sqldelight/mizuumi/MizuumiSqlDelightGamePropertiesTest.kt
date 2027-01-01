@@ -38,6 +38,20 @@ internal class MizuumiSqlDelightGamePropertiesTest {
     }
 
     @Test
+    fun `UNI2 character properties are loaded by ID`() = runTest {
+        // given
+        val database = TestWikiDatabase()
+        val expected = hyde
+
+        // when
+        database.save(hyde)
+
+        // then
+        val character = database.characterAdapter.getCharacter(hyde.id)
+        assertThat(character).isEqualTo(expected)
+    }
+
+    @Test
     fun `UNI2 move properties are loaded back`() = runTest {
         // given
         val database = TestWikiDatabase()
@@ -62,6 +76,26 @@ internal class MizuumiSqlDelightGamePropertiesTest {
 
         // then
         val moveList = database.moveAdapter.subscribe(morrigan.id).first()
+        assertThat(moveList).isEqualTo(expected)
+    }
+
+    @Test
+    fun `move properties are loaded by input in every game`() = runTest {
+        // given
+        val database = TestWikiDatabase()
+        val expected = listOf(arcueidStandingA, hydeStandingA, morriganStandingJab)
+
+        // when
+        database.save(arcueid, listOf(arcueidStandingA))
+        database.save(hyde, listOf(hydeStandingA))
+        database.save(morrigan, listOf(morriganStandingJab))
+
+        // then
+        val moveList = listOf(
+            database.moveAdapter.get(arcueid.id, arcueidStandingA.input),
+            database.moveAdapter.get(hyde.id, hydeStandingA.input),
+            database.moveAdapter.get(morrigan.id, morriganStandingJab.input),
+        )
         assertThat(moveList).isEqualTo(expected)
     }
 }

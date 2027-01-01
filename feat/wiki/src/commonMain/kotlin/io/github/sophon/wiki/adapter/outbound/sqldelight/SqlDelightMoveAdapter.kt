@@ -110,26 +110,22 @@ internal class SqlDelightMoveAdapter(
     }
 
     private fun loadMove(characterId: CharacterId, input: String): Move? {
+        val game = characterId.game
         val move = database.transactionWithResult {
-            val aliasListByRowId = database.moveAliasQueries
-                .selectAliasByCharacter(game = characterId.game.id, natural_id = characterId.naturalId) { moveRowId, alias ->
-                    moveRowId to alias
-                }
-                .executeAsList()
-                .groupBy(
-                    keySelector = { (moveRowId, _) -> moveRowId },
-                    valueTransform = { (_, alias) -> alias },
-                )
-            val propertiesByRowId = gamePropertiesRouter.of(characterId.game).loadMoveProperties(characterId)
-
             val loadedMove = database.moveQueries
-                .selectByInput(game = characterId.game.id, natural_id = characterId.naturalId, input = input)
+                .selectByInput(game = game.id, natural_id = characterId.naturalId, input = input)
                 .executeAsOneOrNull()
                 ?.let { entity ->
-                    entity.toDomain(
-                        aliases = aliasListByRowId[entity.id].orEmpty(),
-                        gameProperties = propertiesByRowId[entity.id],
+                    val aliasList = database.moveAliasQueries
+                        .selectAliasByMove(move_id = entity.id)
+                        .executeAsList()
+                    val properties = gamePropertiesRouter.of(game)
+                        .loadMoveProperties(game = game, moveRowId = entity.id)
+                    val domainMove = entity.toDomain(
+                        aliases = aliasList,
+                        gameProperties = properties,
                     )
+                    domainMove
                 }
             loadedMove
         }

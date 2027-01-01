@@ -129,6 +129,17 @@ internal class DragDownSqlDelightGameProperties(
             .associate { row -> row.move_id to row.toDomain() }
         return propertiesByMoveRowId
     }
+
+    override fun loadMoveProperties(
+        game: Game,
+        moveRowId: Long,
+    ): MoveGameProperties? {
+        val properties = database.roa2MoveQueries
+            .selectByMove(move_id = moveRowId)
+            .executeAsOneOrNull()
+            ?.toDomain()
+        return properties
+    }
 }
 
 private fun Roa2_character.toDomain(): Roa2CharProperties {
