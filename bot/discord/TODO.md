@@ -2,6 +2,9 @@
 
 ## High prio
 
+- rename `throw` to `throws`
+  - it's way more logical
+
 ## Low prio
 
 - `help` - *wrong move* bullet point
