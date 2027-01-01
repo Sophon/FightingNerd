@@ -41,7 +41,7 @@ internal class SqlDelightCharacterAdapterTest {
         database.save(armorKing)
 
         // then
-        val character = database.characterAdapter.get(armorKing.id)
+        val character = database.characterAdapter.getCharacter(armorKing.id)
         assertThat(character).isEqualTo(expected)
     }
 
@@ -54,7 +54,7 @@ internal class SqlDelightCharacterAdapterTest {
         database.save(jin)
 
         // then
-        val character = database.characterAdapter.get(armorKing.id)
+        val character = database.characterAdapter.getCharacter(armorKing.id)
         assertThat(character).isNull()
     }
 

@@ -32,6 +32,7 @@ interface GetCharacterListUseCase {
 
 interface GetCharacterUseCase {
     suspend operator fun invoke(characterId: CharacterId): Result<Character, WikiError>
+    suspend operator fun invoke(query: String): Result<Character, WikiError>
 }
 
 interface GetFiltersUseCase {

@@ -75,7 +75,7 @@ CREATE TABLE character_alias (
 ```
 
 ### Model
-- match is exact (equality) on display name or alias, so the lookup is a key lookup in SQL - `findCharacter(game, name): Character?`
+- match is exact (equality) on natural ID or alias, so the lookup is done in SQL - `LoadCharacterPort.get(query): Character?` over `selectNaturalKeyByQuery`
 - by ID - `LoadCharacterPort.get(characterId): Character?` over `selectByNaturalId`
 - lowercase normalization of display name, aliases and query input
 

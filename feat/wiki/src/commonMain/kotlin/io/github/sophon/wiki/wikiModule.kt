@@ -25,7 +25,7 @@ import io.github.sophon.wiki.app.outPort.DeleteCharacterListPort
 import io.github.sophon.wiki.app.outPort.DeleteMoveListPort
 import io.github.sophon.wiki.app.outPort.FetchGameDataPort
 import io.github.sophon.wiki.app.outPort.LoadCharacterListPort
-import io.github.sophon.wiki.app.outPort.LoadCharacterPort
+import io.github.sophon.wiki.app.outPort.GetCharacterPort
 import io.github.sophon.wiki.app.outPort.LoadLastUpdatePort
 import io.github.sophon.wiki.app.outPort.LoadMoveCountPort
 import io.github.sophon.wiki.app.outPort.LoadMoveListPort
@@ -126,7 +126,7 @@ fun wikiModule(databaseDirectory: String? = null): Module = module {
     single<DeleteMoveListPort> { get<SqlDelightMoveAdapter>() }
     single<FetchGameDataPort> { get<KtorGameDataAdapter>() }
     single<LoadCharacterListPort> { get<SqlDelightCharacterAdapter>() }
-    single<LoadCharacterPort> { get<SqlDelightCharacterAdapter>() }
+    single<GetCharacterPort> { get<SqlDelightCharacterAdapter>() }
     single<LoadLastUpdatePort> { get<SqlDelightMoveAdapter>() }
     single<LoadMoveCountPort> { get<SqlDelightMoveAdapter>() }
     single<LoadMoveListPort> { get<SqlDelightMoveAdapter>() }
