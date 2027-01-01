@@ -1,6 +1,9 @@
 # BOT CHANGELOG
 
-## [v18.0.0] - TODO
+## [v19.0.0] - TODO
+- renamed `throw` to `throws` for clarity
+
+## [v18.0.0] - 2026-12-29
 - `throw` - lists all throws of a character
 - `ewgf` - updated the help embed
 - reworded most command descriptions
