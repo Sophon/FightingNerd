@@ -157,24 +157,21 @@ internal class SqlDelightCharacterAdapter(
     private fun loadCharacter(characterId: CharacterId): Character? {
         val game = characterId.game
         val character = database.transactionWithResult {
-            val aliasListByRowId = database.characterAliasQueries
-                .selectAliasByGame(game = game.id) { characterRowId, alias -> characterRowId to alias }
-                .executeAsList()
-                .groupBy(
-                    keySelector = { (characterRowId, _) -> characterRowId },
-                    valueTransform = { (_, alias) -> alias },
-                )
-            val propertiesByRowId = gamePropertiesRouter.of(game).loadCharacterProperties(game)
-
             val loadedCharacter = database.characterQueries
                 .selectByNaturalId(game = game.id, natural_id = characterId.naturalId)
                 .executeAsOneOrNull()
                 ?.let { entity ->
-                    entity.toDomain(
+                    val aliasList = database.characterAliasQueries
+                        .selectAliasByCharacter(character_id = entity.id)
+                        .executeAsList()
+                    val properties = gamePropertiesRouter.of(game)
+                        .loadCharacterProperties(game = game, characterRowId = entity.id)
+                    val domainCharacter = entity.toDomain(
                         game = game,
-                        aliasList = aliasListByRowId[entity.id].orEmpty(),
-                        gameProperties = propertiesByRowId[entity.id],
+                        aliasList = aliasList,
+                        gameProperties = properties,
                     )
+                    domainCharacter
                 }
             loadedCharacter
         }

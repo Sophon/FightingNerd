@@ -55,7 +55,8 @@
   - a single join returns empty for both
 - lookup by ID - `GetCharacterUseCase(characterId)`, then `GetMoveUseCase(characterId, input)`
   - exact - a keyed select on the natural key, no alias or query matching; e.g. the bot's Details button
-  - same steps as the list loads - aliases and game properties load per character (per game for character properties), the one base row is picked by row ID
+  - character - the base row loads first, then only its own aliases and game properties by row ID
+  - move - same steps as the list load - aliases and game properties load per character, the one base row is picked by row ID
   - a missing row is `null` from the port, the service maps it to `WikiError.UnknownCharacter` / `WikiError.UnknownMove`
 
 ## Character

@@ -130,6 +130,21 @@ internal class MizuumiSqlDelightGameProperties(
         return propertiesByCharacterRowId
     }
 
+    override fun loadCharacterProperties(
+        game: Game,
+        characterRowId: Long,
+    ): CharacterGameProperties? {
+        val properties = when (game) {
+            Game.Uni2 -> database.uni2CharacterQueries
+                .selectByCharacter(character_id = characterRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            else -> null
+        }
+        return properties
+    }
+
     override fun loadMoveProperties(characterId: CharacterId): Map<Long, MoveGameProperties> {
         val propertiesByMoveRowId: Map<Long, MoveGameProperties> = when (characterId.game) {
             Game.MBTL -> database.mbtlMoveQueries

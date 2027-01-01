@@ -111,6 +111,17 @@ internal class DragDownSqlDelightGameProperties(
         return propertiesByCharacterRowId
     }
 
+    override fun loadCharacterProperties(
+        game: Game,
+        characterRowId: Long,
+    ): CharacterGameProperties? {
+        val properties = database.roa2CharacterQueries
+            .selectByCharacter(character_id = characterRowId)
+            .executeAsOneOrNull()
+            ?.toDomain()
+        return properties
+    }
+
     override fun loadMoveProperties(characterId: CharacterId): Map<Long, MoveGameProperties> {
         val propertiesByMoveRowId = database.roa2MoveQueries
             .selectByCharacter(game = characterId.game.id, natural_id = characterId.naturalId)
