@@ -313,8 +313,8 @@ sealed class Command(
             ),
         ),
     )
-    object Throw : Command(
-        name = "Throw",
+    object Throws : Command(
+        name = "Throws",
         description = "Lists throws of a character",
         argumentList = listOf(
             Argument(
