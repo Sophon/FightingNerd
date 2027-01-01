@@ -10,6 +10,7 @@ import io.github.sophon.wiki.app.outPort.LoadLastUpdatePort
 import io.github.sophon.wiki.app.outPort.LoadMoveListPort
 import io.github.sophon.wiki.app.outPort.LoadMovePort
 import io.github.sophon.wiki.model.CharacterId
+import io.github.sophon.wiki.model.Filter
 import io.github.sophon.wiki.model.Move
 import io.github.sophon.wiki.model.Game
 import kotlinx.coroutines.Dispatchers
@@ -33,7 +34,7 @@ internal class SqlDelightMoveAdapter(
 
     private val database by wikiDatabase
 
-    override fun subscribe(characterId: CharacterId): Flow<List<Move>> {
+    override fun subscribe(characterId: CharacterId, filterSet: Set<Filter>): Flow<List<Move>> {
         // the query is built inside the flow - the first use opens the database, which belongs on IO
         val flow = flow {
             emitAll(database.moveQueries.selectByCharacter(game = characterId.game.id, natural_id = characterId.naturalId).asFlow())
