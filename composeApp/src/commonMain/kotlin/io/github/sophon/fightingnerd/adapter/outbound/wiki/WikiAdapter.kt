@@ -28,6 +28,7 @@ import io.github.sophon.wiki.GetAvailableGamesUseCase
 import io.github.sophon.wiki.GetCharacterListUseCase
 import io.github.sophon.wiki.GetFiltersUseCase
 import io.github.sophon.wiki.GetGroupsUseCase
+import io.github.sophon.wiki.GetMoveCountUseCase
 import io.github.sophon.wiki.GetMoveListUseCase
 import io.github.sophon.wiki.GetUpdateTimeStampUseCase
 import io.github.sophon.wiki.RefreshDataUseCase
@@ -50,6 +51,7 @@ internal class WikiAdapter(
     private val subscribeToWikiEventsUseCase: SubscribeToWikiEventsUseCase,
     private val getAvailableGamesUseCase: GetAvailableGamesUseCase,
     private val getCharacterListUseCase: GetCharacterListUseCase,
+    private val getMoveCountUseCase: GetMoveCountUseCase,
     private val getMoveListUseCase: GetMoveListUseCase,
     private val getFiltersUseCase: GetFiltersUseCase,
     private val getGroupsUseCase: GetGroupsUseCase,
@@ -141,6 +143,16 @@ internal class WikiAdapter(
         } else {
             getMoveListUseCase(CharacterId(game = wikiGame, naturalId = characterId))
                 .map { wikiMoveList -> wikiMoveList.toDomain(wikiGame) }
+        }
+        return flow
+    }
+
+    override fun subscribeToMoveListSize(gameId: String, characterId: String): Flow<Int> {
+        val wikiGame = WikiGame.fromId(gameId)
+        val flow = if (wikiGame == null) {
+            flowOf(0)
+        } else {
+            getMoveCountUseCase(CharacterId(game = wikiGame, naturalId = characterId))
         }
         return flow
     }

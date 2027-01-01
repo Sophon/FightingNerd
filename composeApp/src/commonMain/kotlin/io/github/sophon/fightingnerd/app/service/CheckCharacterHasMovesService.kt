@@ -14,8 +14,8 @@ internal class CheckCharacterHasMovesService(
         game: Game,
         characterId: String,
     ): Flow<Boolean> {
-        val flow = movePort.subscribeToMoves(game.id, characterId)
-            .map { moveList -> moveList.isNotEmpty() }
+        val flow = movePort.subscribeToMoveListSize(game.id, characterId)
+            .map { moveListSize -> moveListSize > 0 }
             .distinctUntilChanged()
         return flow
     }
