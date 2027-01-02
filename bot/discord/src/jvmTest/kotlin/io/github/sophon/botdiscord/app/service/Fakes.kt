@@ -51,7 +51,10 @@ import io.github.sophon.wiki.model.Game
 internal class FakeCharactersPort(
     private val characterList: List<CharacterResponse>,
 ): CharactersPort {
-    override suspend fun getCharacters(): List<CharacterResponse> = characterList
+    override suspend fun getCharacters(game: Game?): List<CharacterResponse> {
+        val filtered = characterList.filter { (game == null) || (it.game == game) }
+        return filtered
+    }
 
     override suspend fun findCharacter(characterId: CharacterId): Result<CharacterResponse, BotError> {
         val result = characterList

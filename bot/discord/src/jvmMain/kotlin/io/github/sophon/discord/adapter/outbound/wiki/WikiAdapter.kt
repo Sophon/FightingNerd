@@ -93,10 +93,16 @@ internal class WikiAdapter(
         return result
     }
 
-    override suspend fun getCharacters(): List<CharacterResponse> {
-        val characterList = getCharacterListUseCase()
-            .first()
-            .map { it.toDomain() }
+    override suspend fun getCharacters(game: Game?): List<CharacterResponse> {
+        val characterList = if (game == null) {
+            getCharacterListUseCase()
+        } else {
+            getCharacterListUseCase(game)
+        }.let { characterListFlow ->
+            characterListFlow
+                .first()
+                .map { it.toDomain() }
+        }
         return characterList
     }
 

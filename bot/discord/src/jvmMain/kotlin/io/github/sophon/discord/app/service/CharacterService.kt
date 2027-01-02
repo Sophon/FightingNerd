@@ -58,8 +58,9 @@ internal class CharacterServiceImpl(
         val result = if (gameQuery.isBlank()) {
             Result.Success(createGamePromptResponse(gamePort.getGameList()))
         } else {
-            val game = Game.fromId(gameQuery)
-            val gameCharacterList = getCharacters().filter { it.game == game }
+            val gameCharacterList = Game.fromId(gameQuery)
+                ?.let { game -> charactersPort.getCharacters(game) }
+                .orEmpty()
             if (gameCharacterList.isEmpty()) {
                 Result.Error(BotError.UnsupportedGame(gameQuery))
             } else {
