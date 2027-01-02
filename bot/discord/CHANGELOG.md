@@ -2,6 +2,8 @@
 
 ## [v19.0.0] - TODO
 - renamed `throw` to `throws` for clarity
+- `wiki`
+  - improved efficiency of SQL queries
 
 ## [v18.0.0] - 2026-12-29
 - `throw` - lists all throws of a character
