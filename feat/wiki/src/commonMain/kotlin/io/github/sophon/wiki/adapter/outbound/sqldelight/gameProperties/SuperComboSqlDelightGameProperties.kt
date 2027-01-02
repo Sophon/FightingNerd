@@ -130,6 +130,26 @@ internal class SuperComboSqlDelightGameProperties(
         return propertiesByCharacterRowId
     }
 
+    override fun loadCharacterProperties(
+        game: Game,
+        characterRowId: Long,
+    ): CharacterGameProperties? {
+        val properties: CharacterGameProperties? = when (game) {
+            Game.StreetFighter6 -> database.streetFighter6CharacterQueries
+                .selectByCharacter(character_id = characterRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.MK1 -> database.mk1CharacterQueries
+                .selectByCharacter(character_id = characterRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            else -> null
+        }
+        return properties
+    }
+
     override fun loadMoveProperties(characterId: CharacterId): Map<Long, MoveGameProperties> {
         val propertiesByMoveRowId: Map<Long, MoveGameProperties> = when (characterId.game) {
             Game.StreetFighter6 -> database.streetFighter6MoveQueries
@@ -150,6 +170,31 @@ internal class SuperComboSqlDelightGameProperties(
             else -> emptyMap()
         }
         return propertiesByMoveRowId
+    }
+
+    override fun loadMoveProperties(
+        game: Game,
+        moveRowId: Long,
+    ): MoveGameProperties? {
+        val properties: MoveGameProperties? = when (game) {
+            Game.StreetFighter6 -> database.streetFighter6MoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.MK1 -> database.mk1MoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.AVL -> database.avlMoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            else -> null
+        }
+        return properties
     }
 }
 

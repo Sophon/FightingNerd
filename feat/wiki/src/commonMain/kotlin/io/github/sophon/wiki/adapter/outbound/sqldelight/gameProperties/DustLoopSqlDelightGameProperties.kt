@@ -275,6 +275,48 @@ internal class DustLoopSqlDelightGameProperties(
         return propertiesByCharacterRowId
     }
 
+    override fun loadCharacterProperties(
+        game: Game,
+        characterRowId: Long,
+    ): CharacterGameProperties? {
+        val properties: CharacterGameProperties? = when (game) {
+            Game.GGST -> database.ggstCharacterQueries
+                .selectByCharacter(character_id = characterRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.DBFZ -> database.dbfzCharacterQueries
+                .selectByCharacter(character_id = characterRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.GBVSR -> database.gbvsrCharacterQueries
+                .selectByCharacter(character_id = characterRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.BBCF,
+            Game.BBTag,
+                -> database.bbcfCharacterQueries
+                .selectByCharacter(character_id = characterRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.GGXRD -> database.ggxrdCharacterQueries
+                .selectByCharacter(character_id = characterRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.MTFS -> database.mtfsCharacterQueries
+                .selectByCharacter(character_id = characterRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            else -> null
+        }
+        return properties
+    }
+
     override fun loadMoveProperties(characterId: CharacterId): Map<Long, MoveGameProperties> {
         val propertiesByMoveRowId: Map<Long, MoveGameProperties> = when (characterId.game) {
             Game.GGST -> database.ggstMoveQueries
@@ -312,6 +354,48 @@ internal class DustLoopSqlDelightGameProperties(
             else -> emptyMap()
         }
         return propertiesByMoveRowId
+    }
+
+    override fun loadMoveProperties(
+        game: Game,
+        moveRowId: Long,
+    ): MoveGameProperties? {
+        val properties: MoveGameProperties? = when (game) {
+            Game.GGST -> database.ggstMoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.DBFZ -> database.dbfzMoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.GBVSR -> database.gbvsrMoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.BBCF,
+            Game.BBTag,
+                -> database.bbcfMoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.GGXRD -> database.ggxrdMoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.MTFS -> database.mtfsMoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            else -> null
+        }
+        return properties
     }
 }
 

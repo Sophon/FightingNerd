@@ -7,7 +7,7 @@ import io.github.sophon.core.architecture.EmptyResult
 import io.github.sophon.wiki.adapter.outbound.sqldelight.mapper.toDomain
 import io.github.sophon.wiki.app.outPort.DeleteCharacterListPort
 import io.github.sophon.wiki.app.outPort.LoadCharacterListPort
-import io.github.sophon.wiki.app.outPort.LoadCharacterPort
+import io.github.sophon.wiki.app.outPort.GetCharacterPort
 import io.github.sophon.wiki.app.outPort.SaveCharacterListPort
 import io.github.sophon.wiki.app.outPort.SaveMoveListPort
 import io.github.sophon.wiki.app.outPort.StrikeCharacterListPort
@@ -30,7 +30,7 @@ internal class SqlDelightCharacterAdapter(
     private val gamePropertiesRouter: SqlDelightGamePropertiesRouter,
     private val clock: Clock,
 ) : LoadCharacterListPort,
-    LoadCharacterPort,
+    GetCharacterPort,
     SaveCharacterListPort,
     SaveMoveListPort,
     StrikeCharacterListPort,
@@ -47,8 +47,13 @@ internal class SqlDelightCharacterAdapter(
         return flow
     }
 
-    override suspend fun get(characterId: CharacterId): Character? {
+    override suspend fun getCharacter(characterId: CharacterId): Character? {
         val character = withContext(Dispatchers.IO) { loadCharacter(characterId) }
+        return character
+    }
+
+    override suspend fun getCharacter(query: String): Character? {
+        val character = withContext(Dispatchers.IO) { loadCharacter(query) }
         return character
     }
 
@@ -107,6 +112,7 @@ internal class SqlDelightCharacterAdapter(
         return result
     }
 
+
     private fun loadCharacterList(game: Game): List<Character> {
         val characterList = database.transactionWithResult {
             val aliasListByRowId = database.characterAliasQueries
@@ -133,27 +139,39 @@ internal class SqlDelightCharacterAdapter(
         return characterList
     }
 
+    private fun loadCharacter(query: String): Character? {
+        val character = database.transactionWithResult {
+            val matchingCharacter = database.characterQueries
+                .selectNaturalKeyByQuery(query = query)
+                .executeAsOneOrNull()
+                ?.let { naturalKey ->
+                    val loadedCharacter = Game.fromId(naturalKey.game)
+                        ?.let { game -> loadCharacter(CharacterId(game = game, naturalId = naturalKey.natural_id)) }
+                    loadedCharacter
+                }
+            matchingCharacter
+        }
+        return character
+    }
+
     private fun loadCharacter(characterId: CharacterId): Character? {
         val game = characterId.game
         val character = database.transactionWithResult {
-            val aliasListByRowId = database.characterAliasQueries
-                .selectAliasByGame(game = game.id) { characterRowId, alias -> characterRowId to alias }
-                .executeAsList()
-                .groupBy(
-                    keySelector = { (characterRowId, _) -> characterRowId },
-                    valueTransform = { (_, alias) -> alias },
-                )
-            val propertiesByRowId = gamePropertiesRouter.of(game).loadCharacterProperties(game)
-
             val loadedCharacter = database.characterQueries
                 .selectByNaturalId(game = game.id, natural_id = characterId.naturalId)
                 .executeAsOneOrNull()
                 ?.let { entity ->
-                    entity.toDomain(
+                    val aliasList = database.characterAliasQueries
+                        .selectAliasByCharacter(character_id = entity.id)
+                        .executeAsList()
+                    val properties = gamePropertiesRouter.of(game)
+                        .loadCharacterProperties(game = game, characterRowId = entity.id)
+                    val domainCharacter = entity.toDomain(
                         game = game,
-                        aliasList = aliasListByRowId[entity.id].orEmpty(),
-                        gameProperties = propertiesByRowId[entity.id],
+                        aliasList = aliasList,
+                        gameProperties = properties,
                     )
+                    domainCharacter
                 }
             loadedCharacter
         }

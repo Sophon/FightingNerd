@@ -69,6 +69,11 @@ internal class WavuSqlDelightGameProperties(
 
     override fun loadCharacterProperties(game: Game): Map<Long, CharacterGameProperties> = emptyMap()
 
+    override fun loadCharacterProperties(
+        game: Game,
+        characterRowId: Long,
+    ): CharacterGameProperties? = null
+
     override fun loadMoveProperties(characterId: CharacterId): Map<Long, MoveGameProperties> {
         val propertiesByMoveRowId: Map<Long, MoveGameProperties> = when (characterId.game) {
             Game.Tekken8 -> database.tekken8MoveQueries
@@ -89,6 +94,31 @@ internal class WavuSqlDelightGameProperties(
             else -> emptyMap()
         }
         return propertiesByMoveRowId
+    }
+
+    override fun loadMoveProperties(
+        game: Game,
+        moveRowId: Long,
+    ): MoveGameProperties? {
+        val properties: MoveGameProperties? = when (game) {
+            Game.Tekken8 -> database.tekken8MoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.Tag2 -> database.tag2MoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.Tekken5 -> database.tekken5MoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            else -> null
+        }
+        return properties
     }
 }
 

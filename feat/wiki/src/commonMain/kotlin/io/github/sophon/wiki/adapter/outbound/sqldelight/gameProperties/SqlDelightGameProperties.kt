@@ -25,8 +25,18 @@ internal interface SqlDelightGameProperties {
      */
     fun loadCharacterProperties(game: Game): Map<Long, CharacterGameProperties>
 
+    fun loadCharacterProperties(
+        game: Game,
+        characterRowId: Long,
+    ): CharacterGameProperties?
+
     /**
      * Keyed by the `move` row ID.
      */
     fun loadMoveProperties(characterId: CharacterId): Map<Long, MoveGameProperties>
+
+    fun loadMoveProperties(
+        game: Game,
+        moveRowId: Long,
+    ): MoveGameProperties?
 }

@@ -28,10 +28,12 @@ interface GetAvailableGamesUseCase {
 
 interface GetCharacterListUseCase {
     operator fun invoke(): Flow<List<Character>>
+    operator fun invoke(game: Game): Flow<List<Character>>
 }
 
 interface GetCharacterUseCase {
     suspend operator fun invoke(characterId: CharacterId): Result<Character, WikiError>
+    suspend operator fun invoke(query: String): Result<Character, WikiError>
 }
 
 interface GetFiltersUseCase {
@@ -43,6 +45,10 @@ interface GetGroupsUseCase {
         game: Game,
         extras: List<String> = emptyList(),
     ): List<Group> = listOf(Default)
+}
+
+interface GetMoveCountUseCase {
+    operator fun invoke(characterId: CharacterId): Flow<Int>
 }
 
 interface GetMoveListUseCase {

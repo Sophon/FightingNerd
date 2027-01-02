@@ -60,3 +60,8 @@ ON CONFLICT (character_id) DO UPDATE SET
 selectAll:
 SELECT *
 FROM gbvsr_character;
+
+selectByCharacter:
+SELECT *
+FROM gbvsr_character
+WHERE character_id = ?;

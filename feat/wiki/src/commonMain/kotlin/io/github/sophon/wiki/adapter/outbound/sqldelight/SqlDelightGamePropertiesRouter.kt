@@ -54,5 +54,15 @@ private object NoGameProperties : SqlDelightGameProperties {
 
     override fun loadCharacterProperties(game: Game): Map<Long, CharacterGameProperties> = emptyMap()
 
+    override fun loadCharacterProperties(
+        game: Game,
+        characterRowId: Long,
+    ): CharacterGameProperties? = null
+
     override fun loadMoveProperties(characterId: CharacterId): Map<Long, MoveGameProperties> = emptyMap()
+
+    override fun loadMoveProperties(
+        game: Game,
+        moveRowId: Long,
+    ): MoveGameProperties? = null
 }

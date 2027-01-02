@@ -310,6 +310,11 @@ internal class WikiAdapterTest {
             val flow = flowOf(characterList)
             return flow
         }
+
+        override fun invoke(game: WikiGame): Flow<List<WikiCharacter>> {
+            val flow = flowOf(characterList.filter { character -> character.id.game == game })
+            return flow
+        }
     }
 
     private class FakeGetMoveListUseCase(

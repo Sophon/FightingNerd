@@ -24,6 +24,20 @@ internal class DragDownSqlDelightGamePropertiesTest {
     }
 
     @Test
+    fun `RoA2 character properties are loaded by ID`() = runTest {
+        // given
+        val database = TestWikiDatabase()
+        val expected = clairen
+
+        // when
+        database.save(clairen)
+
+        // then
+        val character = database.characterAdapter.getCharacter(clairen.id)
+        assertThat(character).isEqualTo(expected)
+    }
+
+    @Test
     fun `RoA2 move properties are loaded back`() = runTest {
         // given
         val database = TestWikiDatabase()
@@ -35,5 +49,19 @@ internal class DragDownSqlDelightGamePropertiesTest {
         // then
         val moveList = database.moveAdapter.subscribe(clairen.id).first()
         assertThat(moveList).isEqualTo(expected)
+    }
+
+    @Test
+    fun `RoA2 move properties are loaded by input`() = runTest {
+        // given
+        val database = TestWikiDatabase()
+        val expected = clairenJab
+
+        // when
+        database.save(clairen, listOf(clairenJab))
+
+        // then
+        val move = database.moveAdapter.get(clairen.id, clairenJab.input)
+        assertThat(move).isEqualTo(expected)
     }
 }

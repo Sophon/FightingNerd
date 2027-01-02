@@ -25,8 +25,9 @@ import io.github.sophon.wiki.app.outPort.DeleteCharacterListPort
 import io.github.sophon.wiki.app.outPort.DeleteMoveListPort
 import io.github.sophon.wiki.app.outPort.FetchGameDataPort
 import io.github.sophon.wiki.app.outPort.LoadCharacterListPort
-import io.github.sophon.wiki.app.outPort.LoadCharacterPort
+import io.github.sophon.wiki.app.outPort.GetCharacterPort
 import io.github.sophon.wiki.app.outPort.LoadLastUpdatePort
+import io.github.sophon.wiki.app.outPort.LoadMoveCountPort
 import io.github.sophon.wiki.app.outPort.LoadMoveListPort
 import io.github.sophon.wiki.app.outPort.LoadMovePort
 import io.github.sophon.wiki.app.outPort.LoadWikiConfigPort
@@ -43,6 +44,7 @@ import io.github.sophon.wiki.app.service.GetCharacterListService
 import io.github.sophon.wiki.app.service.GetCharacterService
 import io.github.sophon.wiki.app.service.GetFiltersService
 import io.github.sophon.wiki.app.service.GetGroupsService
+import io.github.sophon.wiki.app.service.GetMoveCountService
 import io.github.sophon.wiki.app.service.GetMoveListService
 import io.github.sophon.wiki.app.service.GetMoveService
 import io.github.sophon.wiki.app.service.GetUpdateTimeStampService
@@ -67,6 +69,7 @@ fun wikiModule(databaseDirectory: String? = null): Module = module {
     singleOf(::GetCharacterService)
     singleOf(::GetFiltersService)
     singleOf(::GetGroupsService)
+    singleOf(::GetMoveCountService)
     singleOf(::GetMoveListService)
     singleOf(::GetMoveService)
     singleOf(::GetUpdateTimeStampService)
@@ -80,6 +83,7 @@ fun wikiModule(databaseDirectory: String? = null): Module = module {
     single<GetCharacterUseCase> { get<GetCharacterService>() }
     single<GetFiltersUseCase> { get<GetFiltersService>() }
     single<GetGroupsUseCase> { get<GetGroupsService>() }
+    single<GetMoveCountUseCase> { get<GetMoveCountService>() }
     single<GetMoveListUseCase> { get<GetMoveListService>() }
     single<GetMoveUseCase> { get<GetMoveService>() }
     single<GetUpdateTimeStampUseCase> { get<GetUpdateTimeStampService>() }
@@ -122,8 +126,9 @@ fun wikiModule(databaseDirectory: String? = null): Module = module {
     single<DeleteMoveListPort> { get<SqlDelightMoveAdapter>() }
     single<FetchGameDataPort> { get<KtorGameDataAdapter>() }
     single<LoadCharacterListPort> { get<SqlDelightCharacterAdapter>() }
-    single<LoadCharacterPort> { get<SqlDelightCharacterAdapter>() }
+    single<GetCharacterPort> { get<SqlDelightCharacterAdapter>() }
     single<LoadLastUpdatePort> { get<SqlDelightMoveAdapter>() }
+    single<LoadMoveCountPort> { get<SqlDelightMoveAdapter>() }
     single<LoadMoveListPort> { get<SqlDelightMoveAdapter>() }
     single<LoadMovePort> { get<SqlDelightMoveAdapter>() }
     single<LoadWikiConfigPort> { get<InMemoryWikiConfigAdapter>() }

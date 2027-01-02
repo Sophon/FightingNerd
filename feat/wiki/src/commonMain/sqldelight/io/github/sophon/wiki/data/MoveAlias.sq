@@ -29,6 +29,12 @@ FROM move_alias
 WHERE character_id = (SELECT id FROM character WHERE game = ? AND natural_id = ?) AND is_input = 0
 ORDER BY rowid;
 
+selectAliasByMove:
+SELECT alias
+FROM move_alias
+WHERE move_id = ? AND is_input = 0
+ORDER BY rowid;
+
 deleteByCharacter:
 DELETE FROM move_alias
 WHERE character_id = ?;
