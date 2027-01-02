@@ -29,6 +29,10 @@ internal class GetCharacterListService(
         return flow
     }
 
+    override fun invoke(game: Game): Flow<List<Character>> {
+        return loadCharacterListPort.subscribe(game)
+    }
+
     /**
      * One list in [gameSet] order - `combine` of no flows never emits, so an empty set is an empty list.
      */

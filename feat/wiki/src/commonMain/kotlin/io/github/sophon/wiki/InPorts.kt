@@ -28,6 +28,7 @@ interface GetAvailableGamesUseCase {
 
 interface GetCharacterListUseCase {
     operator fun invoke(): Flow<List<Character>>
+    operator fun invoke(game: Game): Flow<List<Character>>
 }
 
 interface GetCharacterUseCase {
