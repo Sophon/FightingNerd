@@ -1,6 +1,9 @@
 # BOT CHANGELOG
 
-## [v19.0.0] - TODO
+## [v19.0.1] - 2027-01-02
+- `wiki` - fixed bug where search queries didn't respect game order
+
+## [v19.0.0] - 2027-01-02
 - renamed `throw` to `throws` for clarity
 - clarified the descriptions of command parameters
 - `wiki`
