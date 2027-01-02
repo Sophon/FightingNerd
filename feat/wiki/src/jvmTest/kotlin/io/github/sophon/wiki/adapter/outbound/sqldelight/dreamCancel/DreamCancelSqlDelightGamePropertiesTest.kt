@@ -35,4 +35,22 @@ internal class DreamCancelSqlDelightGamePropertiesTest {
         val moveList = database.moveAdapter.subscribe(terry.id).first()
         assertThat(moveList).isEqualTo(expected)
     }
+
+    @Test
+    fun `move properties are loaded by input in every game`() = runTest {
+        // given
+        val database = TestWikiDatabase()
+        val expected = listOf(kyoCloseC, terryStandingC)
+
+        // when
+        database.save(kyo, listOf(kyoCloseC))
+        database.save(terry, listOf(terryStandingC))
+
+        // then
+        val moveList = listOf(
+            database.moveAdapter.get(kyo.id, kyoCloseC.input),
+            database.moveAdapter.get(terry.id, terryStandingC.input),
+        )
+        assertThat(moveList).isEqualTo(expected)
+    }
 }

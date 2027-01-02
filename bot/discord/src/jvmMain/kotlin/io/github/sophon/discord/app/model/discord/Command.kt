@@ -20,7 +20,7 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "url",
-                description = "Steam lobby URL",
+                description = "Starts with steam://joinlobby/",
             ),
             Argument(
                 name = "password",
@@ -43,7 +43,7 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "feedback",
-                description = "Feedback",
+                description = "Bug, suggestion or question",
             ),
         )
     )
@@ -53,11 +53,11 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "recipient",
-                description = "username-id-serverId",
+                description = "username-id-channelId",
             ),
             Argument(
                 name = "message",
-                description = "Reply"
+                description = "Text to send"
             )
         )
     )
@@ -66,8 +66,8 @@ sealed class Command(
         description = "Bans a user from using FEEDBACK",
         argumentList = listOf(
             Argument(
-                name = "ban",
-                description = "User ID",
+                name = "user",
+                description = "username-id-channelId",
             )
         )
     )
@@ -76,8 +76,8 @@ sealed class Command(
         description = "Unbans a user from using FEEDBACK",
         argumentList = listOf(
             Argument(
-                name = "unban",
-                description = "User ID",
+                name = "user",
+                description = "username-id-channelId",
             )
         )
     )
@@ -88,7 +88,7 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "game",
-                description = "Game",
+                description = "Game ID - see MODULES",
                 autoCompleteType = Argument.AutoCompleteType.Other,
                 isRequired = false,
             ),
@@ -102,12 +102,12 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "character",
-                description = "Character name",
+                description = "Name or alias",
                 autoCompleteType = Argument.AutoCompleteType.Character,
             ),
             Argument(
                 name = "move",
-                description = "Move (input, name, alias)",
+                description = "Input, name or alias",
                 autoCompleteType = Argument.AutoCompleteType.Move,
             ),
         ),
@@ -119,7 +119,7 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "character",
-                description = "Character name or alias",
+                description = "Name or alias",
                 autoCompleteType = Argument.AutoCompleteType.Character,
             ),
         ),
@@ -131,7 +131,7 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "game",
-                description = "Game",
+                description = "Game ID - see MODULES",
                 autoCompleteType = Argument.AutoCompleteType.Other,
             ),
         )
@@ -144,7 +144,7 @@ sealed class Command(
 //        argumentList = listOf(
 //            Argument(
 //                name = "character",
-//                description = "Character name",
+//                description = "Name or alias",
 //                autoCompleteType = Argument.AutoCompleteType.Character,
 //            ),
 //        ),
@@ -156,7 +156,7 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "character",
-                description = "Character name",
+                description = "Name or alias",
                 autoCompleteType = Argument.AutoCompleteType.Character,
             ),
             Argument(
@@ -177,7 +177,7 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "character",
-                description = "Character name",
+                description = "Name or alias",
                 autoCompleteType = Argument.AutoCompleteType.Character,
             ),
             Argument(
@@ -198,7 +198,7 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "character",
-                description = "Character name",
+                description = "Name or alias",
                 autoCompleteType = Argument.AutoCompleteType.Character,
             ),
             Argument(
@@ -219,7 +219,7 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "character",
-                description = "Character name",
+                description = "Name or alias",
                 autoCompleteType = Argument.AutoCompleteType.Character,
             ),
             Argument(
@@ -240,7 +240,7 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "term",
-                description = "Term",
+                description = "FGC term",
             ),
         )
     )
@@ -251,12 +251,12 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "character",
-                description = "Character name",
+                description = "Name or alias",
                 autoCompleteType = Argument.AutoCompleteType.Character,
             ),
             Argument(
                 name = "move",
-                description = "Move",
+                description = "Input, name or alias",
                 autoCompleteType = Argument.AutoCompleteType.Move,
             ),
         ),
@@ -269,7 +269,7 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "character",
-                description = "Character name",
+                description = "Name or alias",
                 autoCompleteType = Argument.AutoCompleteType.Character,
             ),
         ),
@@ -280,7 +280,7 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "character",
-                description = "Character name",
+                description = "Name or alias",
                 autoCompleteType = Argument.AutoCompleteType.Character,
             ),
         ),
@@ -291,7 +291,7 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "character",
-                description = "Character name",
+                description = "Name or alias",
                 autoCompleteType = Argument.AutoCompleteType.Character,
             ),
         ),
@@ -302,24 +302,24 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "character",
-                description = "Character name",
+                description = "Name or alias",
                 autoCompleteType = Argument.AutoCompleteType.Character,
             ),
             Argument(
                 name = "stance",
-                description = "Stance",
+                description = "Specific stance, leave empty to see all stances",
                 isRequired = false,
                 autoCompleteType = Argument.AutoCompleteType.Other,
             ),
         ),
     )
-    object Throw : Command(
-        name = "Throw",
+    object Throws : Command(
+        name = "Throws",
         description = "Lists throws of a character",
         argumentList = listOf(
             Argument(
                 name = "character",
-                description = "Character name",
+                description = "Name or alias",
                 autoCompleteType = Argument.AutoCompleteType.Character,
             ),
         ),
@@ -330,12 +330,12 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "character",
-                description = "Character name",
+                description = "Name or alias",
                 autoCompleteType = Argument.AutoCompleteType.Character,
             ),
             Argument(
                 name = "move",
-                description = "Starting with",
+                description = "Starting input",
             ),
         ),
     )
@@ -348,7 +348,7 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "character",
-                description = "Character name",
+                description = "Name or alias",
                 autoCompleteType = Argument.AutoCompleteType.Character,
             )
         )
@@ -362,12 +362,12 @@ sealed class Command(
         argumentList = listOf(
             Argument(
                 name = "operation",
-                description = "Help | Register | Update | Unregister",
+                description = "help, register, update, unregister or @player",
                 isRequired = false,
             ),
             Argument(
                 name = "polarisid",
-                description = "Tekken ID",
+                description = "Tekken ID - the 12-character code",
                 isRequired = false,
             )
         )

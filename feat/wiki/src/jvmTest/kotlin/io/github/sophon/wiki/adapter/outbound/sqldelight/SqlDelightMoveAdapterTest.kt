@@ -1,14 +1,19 @@
 package io.github.sophon.wiki.adapter.outbound.sqldelight
 
+import app.cash.turbine.test
 import assertk.assertThat
 import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
 import assertk.assertions.isNull
 import io.github.sophon.wiki.model.Game
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Instant
 
 internal class SqlDelightMoveAdapterTest {
@@ -24,6 +29,72 @@ internal class SqlDelightMoveAdapterTest {
         // then
         val moveList = database.moveAdapter.subscribe(jin.id).first()
         assertThat(moveList).isEqualTo(expected)
+    }
+
+    @Test
+    fun `saving another character's moves doesn't re-emit the move list`() = runTest {
+        // given
+        val database = TestWikiDatabase()
+        database.save(jin, listOf(demonsPaw))
+        database.save(asuka)
+
+        database.moveAdapter.subscribe(jin.id).test {
+            awaitItem()
+
+            // when
+            database.save(asuka, listOf(spinningSidekick))
+            // real time - the reload runs on IO, which the test scheduler doesn't wait for
+            withContext(Dispatchers.Default) { delay(500.milliseconds) }
+
+            // then
+            expectNoEvents()
+        }
+    }
+
+    @Test
+    fun `only the character's own moves are counted`() = runTest {
+        // given
+        val database = TestWikiDatabase()
+        val expected = 2
+
+        // when
+        database.save(jin, listOf(demonsPaw, midLeftPunch))
+        database.save(asuka, listOf(spinningSidekick))
+
+        // then
+        val moveCount = database.moveAdapter.subscribeToCount(jin.id).first()
+        assertThat(moveCount).isEqualTo(expected)
+    }
+
+    @Test
+    fun `an unknown character has a move count of zero`() = runTest {
+        // given
+        val database = TestWikiDatabase()
+        val expected = 0
+
+        // when
+        val moveCount = database.moveAdapter.subscribeToCount(jin.id).first()
+
+        // then
+        assertThat(moveCount).isEqualTo(expected)
+    }
+
+    @Test
+    fun `saving moves re-emits the move count`() = runTest {
+        // given
+        val database = TestWikiDatabase()
+        database.save(jin)
+        val expected = 2
+
+        database.moveAdapter.subscribeToCount(jin.id).test {
+            assertThat(awaitItem()).isEqualTo(0)
+
+            // when
+            database.save(jin, listOf(demonsPaw, midLeftPunch))
+
+            // then
+            assertThat(awaitItem()).isEqualTo(expected)
+        }
     }
 
     @Test

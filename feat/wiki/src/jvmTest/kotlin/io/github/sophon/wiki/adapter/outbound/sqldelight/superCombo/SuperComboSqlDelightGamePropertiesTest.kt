@@ -52,6 +52,20 @@ internal class SuperComboSqlDelightGamePropertiesTest {
     }
 
     @Test
+    fun `character properties are loaded by ID in every game`() = runTest {
+        // given
+        val database = TestWikiDatabase()
+        val expected = listOf(ryu, liuKang)
+
+        // when
+        expected.forEach { character -> database.save(character) }
+
+        // then
+        val characterList = expected.map { character -> database.characterAdapter.getCharacter(character.id) }
+        assertThat(characterList).isEqualTo(expected)
+    }
+
+    @Test
     fun `MK1 move properties are loaded back`() = runTest {
         // given
         val database = TestWikiDatabase()
@@ -76,6 +90,26 @@ internal class SuperComboSqlDelightGamePropertiesTest {
 
         // then
         val moveList = database.moveAdapter.subscribe(aang.id).first()
+        assertThat(moveList).isEqualTo(expected)
+    }
+
+    @Test
+    fun `move properties are loaded by input in every game`() = runTest {
+        // given
+        val database = TestWikiDatabase()
+        val expected = listOf(ryuStandingMediumPunch, liuKangBackOne, aangStandingLight)
+
+        // when
+        database.save(ryu, listOf(ryuStandingMediumPunch))
+        database.save(liuKang, listOf(liuKangBackOne))
+        database.save(aang, listOf(aangStandingLight))
+
+        // then
+        val moveList = listOf(
+            database.moveAdapter.get(ryu.id, ryuStandingMediumPunch.input),
+            database.moveAdapter.get(liuKang.id, liuKangBackOne.input),
+            database.moveAdapter.get(aang.id, aangStandingLight.input),
+        )
         assertThat(moveList).isEqualTo(expected)
     }
 }

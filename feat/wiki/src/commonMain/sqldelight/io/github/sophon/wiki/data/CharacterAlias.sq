@@ -19,6 +19,12 @@ FROM character_alias
 WHERE game = ?
 ORDER BY rowid;
 
+selectAliasByCharacter:
+SELECT alias
+FROM character_alias
+WHERE character_id = ?
+ORDER BY rowid;
+
 deleteByCharacter:
 DELETE FROM character_alias
 WHERE character_id = ?;

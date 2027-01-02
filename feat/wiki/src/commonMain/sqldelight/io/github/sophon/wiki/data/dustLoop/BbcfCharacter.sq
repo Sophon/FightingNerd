@@ -16,3 +16,8 @@ ON CONFLICT (character_id) DO UPDATE SET
 selectAll:
 SELECT *
 FROM bbcf_character;
+
+selectByCharacter:
+SELECT *
+FROM bbcf_character
+WHERE character_id = ?;

@@ -185,7 +185,7 @@ internal fun commandsEmbed(
 ): EmbedBuilder.() -> Unit {
     val coreCommands = listOf(
         Command.Fd,
-        Command.Throw,
+        Command.Throws,
         Command.Media,
         Command.Char,
         Command.Alias,

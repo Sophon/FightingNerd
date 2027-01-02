@@ -1,6 +1,7 @@
 # APP CHANGELOG
 
 ## [v5.5.0] - TODO
+- performance improvements
 - `wiki` - deletes data for all disabled games
 - `MoveList` - Trait and Vorpal trait for Uni
 

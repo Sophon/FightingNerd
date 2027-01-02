@@ -45,6 +45,11 @@ internal class DreamCancelSqlDelightGameProperties(
 
     override fun loadCharacterProperties(game: Game): Map<Long, CharacterGameProperties> = emptyMap()
 
+    override fun loadCharacterProperties(
+        game: Game,
+        characterRowId: Long,
+    ): CharacterGameProperties? = null
+
     override fun loadMoveProperties(characterId: CharacterId): Map<Long, MoveGameProperties> {
         val propertiesByMoveRowId: Map<Long, MoveGameProperties> = when (characterId.game) {
             Game.KoFXV -> database.kofxvMoveQueries
@@ -60,6 +65,26 @@ internal class DreamCancelSqlDelightGameProperties(
             else -> emptyMap()
         }
         return propertiesByMoveRowId
+    }
+
+    override fun loadMoveProperties(
+        game: Game,
+        moveRowId: Long,
+    ): MoveGameProperties? {
+        val properties: MoveGameProperties? = when (game) {
+            Game.KoFXV -> database.kofxvMoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            Game.COTW -> database.cotwMoveQueries
+                .selectByMove(move_id = moveRowId)
+                .executeAsOneOrNull()
+                ?.toDomain()
+
+            else -> null
+        }
+        return properties
     }
 }
 

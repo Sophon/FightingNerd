@@ -169,6 +169,48 @@ internal class GetCharacterListServiceTest {
             assertThat(result).isEqualTo(expected)
         }
     }
+
+    @Test
+    fun `characters of one game leave out the other enabled games`() = runTest {
+        // given
+        val service = getCharacterListService(
+            configPort = FakeCharacterListConfigPort(
+                wikiConfig(
+                    availableGameSet = setOf(Game.Tekken8, Game.StreetFighter6),
+                    enabledGameSet = setOf(Game.Tekken8, Game.StreetFighter6),
+                )
+            ),
+        )
+        val expected = listOf(ryu)
+
+        // when
+        val result = service(Game.StreetFighter6).first()
+
+        // then
+        assertThat(result).isEqualTo(expected)
+    }
+
+    @Test
+    fun `a stored character list update of one game re-emits`() = runTest {
+        // given
+        val characterListPort = FakeLoadCharacterListPort(Game.Tekken8 to listOf(jin))
+        val service = getCharacterListService(
+            configPort = FakeCharacterListConfigPort(wikiConfig = null),
+            characterListPort = characterListPort,
+        )
+        val expected = listOf(jin, kazuya)
+
+        service(Game.Tekken8).test {
+            awaitItem()
+
+            // when
+            characterListPort.store(Game.Tekken8, listOf(jin, kazuya))
+            val result = awaitItem()
+
+            // then
+            assertThat(result).isEqualTo(expected)
+        }
+    }
 }
 
 private fun getCharacterListService(

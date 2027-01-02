@@ -57,3 +57,8 @@ ON CONFLICT (character_id) DO UPDATE SET
 selectAll:
 SELECT *
 FROM street_fighter6_character;
+
+selectByCharacter:
+SELECT *
+FROM street_fighter6_character
+WHERE character_id = ?;
