@@ -100,6 +100,20 @@ internal class WikiAdapter(
         return characterList
     }
 
+    override suspend fun findCharacter(characterId: CharacterId): Result<CharacterResponse, BotError> {
+        val result = getCharacterUseCase(characterId.toWikiCharacterId())
+            .map { it.toDomain() }
+            .mapError { it.toDomainError() }
+        return result
+    }
+
+    override suspend fun findCharacter(characterQuery: String): Result<CharacterResponse, BotError> {
+        val result = getCharacterUseCase(characterQuery)
+            .map { it.toDomain() }
+            .mapError { it.toDomainError() }
+        return result
+    }
+
     override suspend fun getGameList(): GameList {
         val gameList = getAvailableGamesUseCase()
             .first()

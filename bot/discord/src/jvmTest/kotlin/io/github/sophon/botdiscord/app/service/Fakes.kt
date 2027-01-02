@@ -52,6 +52,23 @@ internal class FakeCharactersPort(
     private val characterList: List<CharacterResponse>,
 ): CharactersPort {
     override suspend fun getCharacters(): List<CharacterResponse> = characterList
+
+    override suspend fun findCharacter(characterId: CharacterId): Result<CharacterResponse, BotError> {
+        val result = characterList
+            .firstOrNull { (it.game == characterId.game) && (it.id == characterId.characterId) }
+            ?.let { Result.Success(it) }
+            ?: Result.Error(BotError.UnknownCharacter(characterId.characterId))
+        return result
+    }
+
+    override suspend fun findCharacter(characterQuery: String): Result<CharacterResponse, BotError> {
+        val query = characterQuery.lowercase()
+        val result = characterList
+            .firstOrNull { (it.id == query) || (query in it.aliasList) }
+            ?.let { Result.Success(it) }
+            ?: Result.Error(BotError.UnknownCharacter(characterQuery))
+        return result
+    }
 }
 
 internal class FakeGamePort(

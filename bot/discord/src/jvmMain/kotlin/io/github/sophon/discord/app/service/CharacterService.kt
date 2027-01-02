@@ -38,31 +38,16 @@ internal class CharacterServiceImpl(
     ): Result<CharacterResponse, BotError> {
         val encodedCharacter = EncodedCharacter.decode(characterQuery)
         val result = if (encodedCharacter == null) {
-            getCharacters()
-                .filter { requireProperties.not() || it.propertyList.isNotEmpty() }
-                .firstOrNull { it.matches(characterQuery) }
-                ?.let { Result.Success(it) }
-                ?: Result.Error(BotError.UnknownCharacter(characterQuery))
+            findCharacterByQuery(characterQuery = characterQuery, requireProperties = requireProperties)
         } else {
-            gamePort.findGame(encodedCharacter.gameId)
-                .flatMap { game ->
-                    val characterId = CharacterId(game = game, characterId = encodedCharacter.characterId)
-                    findCharacter(characterId)
-                }
+            findCharacterByCode(encodedCharacter)
         }
 
         return result
     }
 
     override suspend fun findCharacter(characterId: CharacterId): Result<CharacterResponse, BotError> {
-        val character = getCharacters()
-            .firstOrNull { it.game == characterId.game && it.id == characterId.characterId }
-        val result = if (character != null) {
-            Result.Success(character)
-        } else {
-            Result.Error(BotError.UnknownCharacter(characterId.characterId))
-        }
-
+        val result = charactersPort.findCharacter(characterId)
         return result
     }
 
@@ -89,6 +74,32 @@ internal class CharacterServiceImpl(
         return characterList
     }
 
+
+    private suspend fun findCharacterByQuery(
+        characterQuery: String,
+        requireProperties: Boolean,
+    ): Result<CharacterResponse, BotError> {
+        val result = if (requireProperties) {
+            // needs the full list - the port's first match may have no properties while a later one does
+            getCharacters()
+                .filter { it.propertyList.isNotEmpty() }
+                .firstOrNull { it.matches(characterQuery) }
+                ?.let { Result.Success(it) }
+                ?: Result.Error(BotError.UnknownCharacter(characterQuery))
+        } else {
+            charactersPort.findCharacter(characterQuery)
+        }
+        return result
+    }
+
+    private suspend fun findCharacterByCode(encodedCharacter: EncodedCharacter): Result<CharacterResponse, BotError> {
+        val result = gamePort.findGame(encodedCharacter.gameId)
+            .flatMap { game ->
+                val characterId = CharacterId(game = game, characterId = encodedCharacter.characterId)
+                findCharacter(characterId)
+            }
+        return result
+    }
 
     private fun createGamePromptResponse(gameList: GameList): AliasResponse {
         val response = AliasResponse.GamePrompt(

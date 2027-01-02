@@ -99,6 +99,20 @@ class CharacterServiceTest {
     }
 
     @Test
+    fun `match without properties doesn't hide a later one that has them`() = runTest {
+        // given
+        val cotwTerryWithProperties = cotwTerry.copy(propertyList = sol.propertyList)
+        val expected = Result.Success(cotwTerryWithProperties)
+        val service = characterService(characterList = listOf(sf6Terry, cotwTerryWithProperties))
+
+        // when
+        val result = service.findCharacter(characterQuery = "TERRY", requireProperties = true)
+
+        // then
+        assertThat(result).isEqualTo(expected)
+    }
+
+    @Test
     fun `autocomplete value finds the character in its game`() = runTest {
         // given
         val expected = Result.Success(sol)
