@@ -15,6 +15,7 @@ import io.github.sophon.fightingnerd.app.model.game.Character
 import io.github.sophon.fightingnerd.app.model.game.Move
 import io.github.sophon.fightingnerd.app.model.Question
 import io.github.sophon.fightingnerd.app.outPort.CharacterPort
+import io.github.sophon.fightingnerd.app.outPort.MoveCountPort
 import io.github.sophon.fightingnerd.app.outPort.MovePort
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
@@ -81,6 +82,30 @@ internal class GenerateQuestionsServiceTest {
         // then
         val characterList = (result as? Result.Success)?.data?.map { question -> question.character }
         assertThat(characterList).isNotNull().containsOnly(expected)
+    }
+
+    @Test
+    fun `moves are loaded once and only for the characters in the questions`() = runTest {
+        // given
+        val characterList = List(COUNT_QUESTIONS * 2) { index ->
+            Character(id = "character_$index", displayName = "Character $index")
+        }
+        val moveListByCharacterId = characterList.associate { character -> character.id to kazuyaMoveList }
+        val movePort = FakeMovePort(moveListByCharacterId)
+        val service = generateQuestionsService(
+            characterList = characterList,
+            moveListByCharacterId = moveListByCharacterId,
+            movePort = movePort,
+        )
+
+        // when
+        val result = service("Tekken_8", characterId = null)
+
+        // then
+        val expected = (result as? Result.Success)?.data
+            ?.map { question -> question.character.id }
+            ?.distinct()
+        assertThat(movePort.loadedCharacterIdList).isEqualTo(expected)
     }
 
     @Test
@@ -152,10 +177,12 @@ internal class GenerateQuestionsServiceTest {
     private fun generateQuestionsService(
         characterList: List<Character>,
         moveListByCharacterId: Map<String, List<Move>>,
+        movePort: FakeMovePort = FakeMovePort(moveListByCharacterId),
     ): GenerateQuestionsService {
         val service = GenerateQuestionsService(
             characterPort = FakeCharacterPort(characterList),
-            movePort = FakeMovePort(moveListByCharacterId),
+            movePort = movePort,
+            moveCountPort = FakeMoveCountPort(moveListByCharacterId),
         )
         return service
     }
@@ -171,8 +198,19 @@ internal class GenerateQuestionsServiceTest {
     private class FakeMovePort(
         private val moveListByCharacterId: Map<String, List<Move>>,
     ): MovePort {
+        val loadedCharacterIdList = mutableListOf<String>()
+
         override fun subscribeToMoves(gameId: String, characterId: String): Flow<List<Move>> {
+            loadedCharacterIdList.add(characterId)
             return flowOf(moveListByCharacterId[characterId].orEmpty())
+        }
+    }
+
+    private class FakeMoveCountPort(
+        private val moveListByCharacterId: Map<String, List<Move>>,
+    ): MoveCountPort {
+        override fun subscribeToMoveCount(gameId: String, characterId: String): Flow<Int> {
+            return flowOf(moveListByCharacterId[characterId].orEmpty().size)
         }
     }
 }

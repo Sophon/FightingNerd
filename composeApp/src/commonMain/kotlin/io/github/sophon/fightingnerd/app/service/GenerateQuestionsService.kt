@@ -8,6 +8,7 @@ import io.github.sophon.fightingnerd.app.model.game.Character
 import io.github.sophon.fightingnerd.app.model.game.Move
 import io.github.sophon.fightingnerd.app.model.Question
 import io.github.sophon.fightingnerd.app.outPort.CharacterPort
+import io.github.sophon.fightingnerd.app.outPort.MoveCountPort
 import io.github.sophon.fightingnerd.app.outPort.MovePort
 import io.github.sophon.fightingnerd.inPort.GenerateQuestionsUseCase
 import kotlinx.coroutines.flow.first
@@ -15,6 +16,7 @@ import kotlinx.coroutines.flow.first
 internal class GenerateQuestionsService(
     private val characterPort: CharacterPort,
     private val movePort: MovePort,
+    private val moveCountPort: MoveCountPort,
 ): GenerateQuestionsUseCase {
     override suspend fun invoke(
         gameId: String,
@@ -30,14 +32,18 @@ internal class GenerateQuestionsService(
 
 
     private suspend fun generateQuestionsForCharacters(gameId: String): Result<List<Question>, AppError> {
-        val moveListByCharacter = characterPort.subscribeToCharacters(gameId)
+        val playableCharacterList = characterPort.subscribeToCharacters(gameId)
             .first()
-            .associateWith { character -> movePort.subscribeToMoves(gameId, character.id).first() }
-            .filterValues { moveList -> moveList.isNotEmpty() }
-        if (moveListByCharacter.isEmpty()) return Result.Error(AppError.WikiError("$gameId has no moves"))
+            .filter { character -> (moveCountPort.subscribeToMoveCount(gameId, character.id).first() > 0) }
+        if (playableCharacterList.isEmpty()) return Result.Error(AppError.WikiError("$gameId has no moves"))
 
-        val questionList = List(COUNT_QUESTIONS) {
-            val (character, moveList) = moveListByCharacter.entries.random()
+        val pickedCharacterList = List(COUNT_QUESTIONS) { playableCharacterList.random() }
+        val moveListByCharacter = pickedCharacterList
+            .distinct()
+            .associateWith { character -> movePort.subscribeToMoves(gameId, character.id).first() }
+
+        val questionList = pickedCharacterList.map { character ->
+            val moveList = moveListByCharacter.getValue(character)
             moveList.random().toQuestion(character, moveList)
         }
         val result = Result.Success(questionList)
