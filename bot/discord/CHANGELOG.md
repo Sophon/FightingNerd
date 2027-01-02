@@ -2,6 +2,7 @@
 
 ## [v19.0.0] - TODO
 - renamed `throw` to `throws` for clarity
+- clarified the descriptions of command parameters
 - `wiki`
   - improved efficiency of SQL queries
 
