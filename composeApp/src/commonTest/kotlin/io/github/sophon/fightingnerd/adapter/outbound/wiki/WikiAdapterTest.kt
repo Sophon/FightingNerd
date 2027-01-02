@@ -104,6 +104,19 @@ internal class WikiAdapterTest {
     }
 
     @Test
+    fun `unknown game has no characters`() = runTest {
+        // given
+        val adapter = wikiAdapter(characterList = listOf(jin, ryu, armorKing))
+        val expected = emptyList<Character>()
+
+        // when
+        val result = adapter.subscribeToCharacters("Tekken_9").first()
+
+        // then
+        assertThat(result).isEqualTo(expected)
+    }
+
+    @Test
     fun `moves come from the character's move list`() = runTest {
         // given
         val adapter = wikiAdapter(
@@ -336,8 +349,7 @@ internal class WikiAdapterTest {
         private val characterList: List<WikiCharacter>,
     ): GetCharacterListUseCase {
         override fun invoke(): Flow<List<WikiCharacter>> {
-            val flow = flowOf(characterList)
-            return flow
+            error("not used")
         }
 
         override fun invoke(game: WikiGame): Flow<List<WikiCharacter>> {

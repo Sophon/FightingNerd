@@ -128,15 +128,14 @@ internal class WikiAdapter(
         return flow
     }
 
-    override fun subscribeToCharacters(gameId: String): Flow<List<Character>> {
-        val flow = getCharacterListUseCase().map { wikiCharacterList ->
-            val characterList = wikiCharacterList
-                .filter { wikiCharacter -> wikiCharacter.id.game.id == gameId }
-                .map { wikiCharacter -> wikiCharacter.toDomain() }
-            characterList
-        }
-        return flow
-    }
+    override fun subscribeToCharacters(gameId: String): Flow<List<Character>> =
+        WikiGame.fromId(gameId)
+            ?.let { wikiGame -> getCharacterListUseCase(wikiGame) }
+            ?.map { wikiCharacterList ->
+                val characterList = wikiCharacterList.map { wikiCharacter -> wikiCharacter.toDomain() }
+                characterList
+            }
+            ?: flowOf(emptyList())
 
     override fun subscribeToMoves(gameId: String, characterId: String): Flow<List<Move>> {
         val wikiGame = WikiGame.fromId(gameId)
