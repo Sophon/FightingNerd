@@ -49,11 +49,14 @@ SELECT *
 FROM character
 WHERE game = ? AND natural_id = ?;
 
-selectNaturalKeyByQuery:
-SELECT game, natural_id
+selectNaturalIdByQuery:
+SELECT natural_id
 FROM character
-WHERE natural_id = :query
-    OR id IN (SELECT character_id FROM character_alias WHERE alias = :query)
+WHERE game = :game
+    AND (
+        natural_id = :query
+        OR id IN (SELECT character_id FROM character_alias WHERE game = :game AND alias = :query)
+    )
 ORDER BY display_name COLLATE NOCASE
 LIMIT 1;
 
