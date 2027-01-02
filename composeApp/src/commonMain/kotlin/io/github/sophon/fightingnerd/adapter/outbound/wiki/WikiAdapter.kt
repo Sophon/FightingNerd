@@ -18,6 +18,7 @@ import io.github.sophon.fightingnerd.app.outPort.AvailableWikisPort
 import io.github.sophon.fightingnerd.app.outPort.CharacterPort
 import io.github.sophon.fightingnerd.app.outPort.ConfigureWikiPort
 import io.github.sophon.fightingnerd.app.outPort.LastUpdatePort
+import io.github.sophon.fightingnerd.app.outPort.MoveCountPort
 import io.github.sophon.fightingnerd.app.outPort.MoveFilterPort
 import io.github.sophon.fightingnerd.app.outPort.MoveGroupPort
 import io.github.sophon.fightingnerd.app.outPort.MovePort
@@ -28,6 +29,7 @@ import io.github.sophon.wiki.GetAvailableGamesUseCase
 import io.github.sophon.wiki.GetCharacterListUseCase
 import io.github.sophon.wiki.GetFiltersUseCase
 import io.github.sophon.wiki.GetGroupsUseCase
+import io.github.sophon.wiki.GetMoveCountUseCase
 import io.github.sophon.wiki.GetMoveListUseCase
 import io.github.sophon.wiki.GetUpdateTimeStampUseCase
 import io.github.sophon.wiki.RefreshDataUseCase
@@ -51,6 +53,7 @@ internal class WikiAdapter(
     private val getAvailableGamesUseCase: GetAvailableGamesUseCase,
     private val getCharacterListUseCase: GetCharacterListUseCase,
     private val getMoveListUseCase: GetMoveListUseCase,
+    private val getMoveCountUseCase: GetMoveCountUseCase,
     private val getFiltersUseCase: GetFiltersUseCase,
     private val getGroupsUseCase: GetGroupsUseCase,
     private val getUpdateTimeStampUseCase: GetUpdateTimeStampUseCase,
@@ -61,6 +64,7 @@ internal class WikiAdapter(
     AvailableWikisPort,
     CharacterPort,
     MovePort,
+    MoveCountPort,
     MoveFilterPort,
     MoveGroupPort,
     LastUpdatePort {
@@ -142,6 +146,13 @@ internal class WikiAdapter(
             getMoveListUseCase(CharacterId(game = wikiGame, naturalId = characterId))
                 .map { wikiMoveList -> wikiMoveList.toDomain(wikiGame) }
         }
+        return flow
+    }
+
+    override fun subscribeToMoveCount(gameId: String, characterId: String): Flow<Int> {
+        val flow = WikiGame.fromId(gameId)
+            ?.let { wikiGame -> getMoveCountUseCase(CharacterId(game = wikiGame, naturalId = characterId)) }
+            ?: flowOf(0)
         return flow
     }
 

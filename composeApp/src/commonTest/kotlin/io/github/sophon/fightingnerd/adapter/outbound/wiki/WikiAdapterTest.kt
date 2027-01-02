@@ -16,6 +16,7 @@ import io.github.sophon.wiki.GetAvailableGamesUseCase
 import io.github.sophon.wiki.GetCharacterListUseCase
 import io.github.sophon.wiki.GetFiltersUseCase
 import io.github.sophon.wiki.GetGroupsUseCase
+import io.github.sophon.wiki.GetMoveCountUseCase
 import io.github.sophon.wiki.GetMoveListUseCase
 import io.github.sophon.wiki.GetUpdateTimeStampUseCase
 import io.github.sophon.wiki.RefreshDataUseCase
@@ -191,6 +192,32 @@ internal class WikiAdapterTest {
     }
 
     @Test
+    fun `move count is the character's`() = runTest {
+        // given
+        val adapter = wikiAdapter(moveCountById = mapOf(jin.id to 2, armorKing.id to 3))
+        val expected = 2
+
+        // when
+        val result = adapter.subscribeToMoveCount(tekken8.id, "jin").first()
+
+        // then
+        assertThat(result).isEqualTo(expected)
+    }
+
+    @Test
+    fun `unknown game has a move count of zero`() = runTest {
+        // given
+        val adapter = wikiAdapter()
+        val expected = 0
+
+        // when
+        val result = adapter.subscribeToMoveCount("Tekken_9", "jin").first()
+
+        // then
+        assertThat(result).isEqualTo(expected)
+    }
+
+    @Test
     fun `filters are the game's filter names`() {
         // given
         val adapter = wikiAdapter(filterSet = setOf(WavuFilters.Heat, WavuFilters.PowerCrush))
@@ -284,6 +311,7 @@ internal class WikiAdapterTest {
     private fun wikiAdapter(
         characterList: List<WikiCharacter> = emptyList(),
         moveListById: Map<CharacterId, List<WikiMove>> = emptyMap(),
+        moveCountById: Map<CharacterId, Int> = emptyMap(),
         filterSet: Set<Filter> = emptySet(),
         groupList: List<Group> = emptyList(),
         availableGameSet: Set<WikiGame> = emptySet(),
@@ -296,6 +324,7 @@ internal class WikiAdapterTest {
             getAvailableGamesUseCase = FakeGetAvailableGamesUseCase(availableGameSet),
             getCharacterListUseCase = FakeGetCharacterListUseCase(characterList),
             getMoveListUseCase = FakeGetMoveListUseCase(moveListById),
+            getMoveCountUseCase = FakeGetMoveCountUseCase(moveCountById),
             getFiltersUseCase = FakeGetFiltersUseCase(filterSet),
             getGroupsUseCase = FakeGetGroupsUseCase(groupList),
             getUpdateTimeStampUseCase = UnusedGetUpdateTimeStampUseCase(),
@@ -322,6 +351,15 @@ internal class WikiAdapterTest {
     ): GetMoveListUseCase {
         override fun invoke(characterId: CharacterId): Flow<List<WikiMove>> {
             val flow = flowOf(moveListById[characterId].orEmpty())
+            return flow
+        }
+    }
+
+    private class FakeGetMoveCountUseCase(
+        private val moveCountById: Map<CharacterId, Int>,
+    ): GetMoveCountUseCase {
+        override fun invoke(characterId: CharacterId): Flow<Int> {
+            val flow = flowOf(moveCountById[characterId] ?: 0)
             return flow
         }
     }

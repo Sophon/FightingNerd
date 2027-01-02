@@ -4,9 +4,8 @@ import app.cash.turbine.test
 import assertk.assertThat
 import assertk.assertions.isEqualTo
 import io.github.sophon.fightingnerd.app.model.game.Game
-import io.github.sophon.fightingnerd.app.model.game.Move
 import io.github.sophon.fightingnerd.app.model.Wiki
-import io.github.sophon.fightingnerd.app.outPort.MovePort
+import io.github.sophon.fightingnerd.app.outPort.MoveCountPort
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -20,26 +19,11 @@ internal class CheckCharacterHasMovesServiceTest {
         iconUrl = "https://i.imgur.com/Yl6j809.png",
         wiki = Wiki(name = "Wavu Wiki", url = "https://wavu.wiki/", iconUrl = "https://wavu.wiki/android-chrome-512x512.png"),
     )
-    private val jab = Move(
-        input = "1",
-        urls = Move.Urls(wikiUrl = "https://wavu.wiki/t/Jin_movelist#Jin-1"),
-        groupId = "n",
-    )
-    private val oneTwo = Move(
-        input = "1,2",
-        urls = Move.Urls(wikiUrl = "https://wavu.wiki/t/Jin_movelist#Jin-1,2"),
-        groupId = "n",
-    )
-    private val electric = Move(
-        input = "f,n,d,d/f+2",
-        urls = Move.Urls(wikiUrl = "https://wavu.wiki/t/Jin_movelist#Jin-f,n,d,df+2"),
-        groupId = "Motion input",
-    )
 
     @Test
     fun `character without moves has no moves`() = runTest {
         // given
-        val service = CheckCharacterHasMovesService(FakeMovePort(moveList = emptyList()))
+        val service = CheckCharacterHasMovesService(FakeMoveCountPort(moveCount = 0))
         val expected = false
 
         // when
@@ -52,7 +36,7 @@ internal class CheckCharacterHasMovesServiceTest {
     @Test
     fun `character with moves has moves`() = runTest {
         // given
-        val service = CheckCharacterHasMovesService(FakeMovePort(moveList = listOf(jab, oneTwo)))
+        val service = CheckCharacterHasMovesService(FakeMoveCountPort(moveCount = 2))
         val expected = true
 
         // when
@@ -65,15 +49,15 @@ internal class CheckCharacterHasMovesServiceTest {
     @Test
     fun `downloaded moves are emitted`() = runTest {
         // given
-        val movePort = FakeMovePort(moveList = emptyList())
-        val service = CheckCharacterHasMovesService(movePort)
+        val moveCountPort = FakeMoveCountPort(moveCount = 0)
+        val service = CheckCharacterHasMovesService(moveCountPort)
         val expected = true
 
         service(tekken8, "jin").test {
             awaitItem()
 
             // when
-            movePort.moveList.value = listOf(jab, oneTwo)
+            moveCountPort.moveCount.value = 2
 
             // then
             assertThat(awaitItem()).isEqualTo(expected)
@@ -81,16 +65,16 @@ internal class CheckCharacterHasMovesServiceTest {
     }
 
     @Test
-    fun `move list changes don't re-emit`() = runTest {
+    fun `move count changes don't re-emit`() = runTest {
         // given
-        val movePort = FakeMovePort(moveList = listOf(jab, oneTwo))
-        val service = CheckCharacterHasMovesService(movePort)
+        val moveCountPort = FakeMoveCountPort(moveCount = 2)
+        val service = CheckCharacterHasMovesService(moveCountPort)
 
         service(tekken8, "jin").test {
             awaitItem()
 
             // when
-            movePort.moveList.value = listOf(jab, oneTwo, electric)
+            moveCountPort.moveCount.value = 3
 
             // then
             expectNoEvents()
@@ -98,11 +82,11 @@ internal class CheckCharacterHasMovesServiceTest {
     }
 
 
-    private class FakeMovePort(moveList: List<Move>): MovePort {
-        val moveList = MutableStateFlow(moveList)
+    private class FakeMoveCountPort(moveCount: Int): MoveCountPort {
+        val moveCount = MutableStateFlow(moveCount)
 
-        override fun subscribeToMoves(gameId: String, characterId: String): Flow<List<Move>> {
-            return moveList
+        override fun subscribeToMoveCount(gameId: String, characterId: String): Flow<Int> {
+            return moveCount
         }
     }
 }
