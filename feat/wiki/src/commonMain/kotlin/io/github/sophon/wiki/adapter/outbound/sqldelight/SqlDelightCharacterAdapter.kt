@@ -52,8 +52,8 @@ internal class SqlDelightCharacterAdapter(
         return character
     }
 
-    override suspend fun getCharacter(query: String): Character? {
-        val character = withContext(Dispatchers.IO) { loadCharacter(query) }
+    override suspend fun getCharacter(game: Game, query: String): Character? {
+        val character = withContext(Dispatchers.IO) { loadCharacter(game, query) }
         return character
     }
 
@@ -139,16 +139,15 @@ internal class SqlDelightCharacterAdapter(
         return characterList
     }
 
-    private fun loadCharacter(query: String): Character? {
+    private fun loadCharacter(
+        game: Game,
+        query: String,
+    ): Character? {
         val character = database.transactionWithResult {
             val matchingCharacter = database.characterQueries
-                .selectNaturalKeyByQuery(query = query)
+                .selectNaturalIdByQuery(game = game.id, query = query)
                 .executeAsOneOrNull()
-                ?.let { naturalKey ->
-                    val loadedCharacter = Game.fromId(naturalKey.game)
-                        ?.let { game -> loadCharacter(CharacterId(game = game, naturalId = naturalKey.natural_id)) }
-                    loadedCharacter
-                }
+                ?.let { naturalId -> loadCharacter(CharacterId(game = game, naturalId = naturalId)) }
             matchingCharacter
         }
         return character

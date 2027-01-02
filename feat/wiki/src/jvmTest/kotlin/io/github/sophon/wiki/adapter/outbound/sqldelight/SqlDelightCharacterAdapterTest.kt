@@ -8,6 +8,7 @@ import assertk.assertions.isNull
 import io.github.sophon.core.architecture.DataError
 import io.github.sophon.core.architecture.Result
 import io.github.sophon.wiki.model.Character
+import io.github.sophon.wiki.model.CharacterId
 import io.github.sophon.wiki.model.Game
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -56,6 +57,38 @@ internal class SqlDelightCharacterAdapterTest {
         // then
         val character = database.characterAdapter.getCharacter(armorKing.id)
         assertThat(character).isNull()
+    }
+
+    @Test
+    fun `a query finds the character of the given game`() = runTest {
+        // given
+        val database = TestWikiDatabase()
+        val tag2Jin = jin.copy(id = CharacterId(Game.Tag2, "jin"))
+        database.save(tag2Jin)
+        database.save(jin)
+
+        // when
+        val tekken8Character = database.characterAdapter.getCharacter(Game.Tekken8, "jin")
+        val tag2Character = database.characterAdapter.getCharacter(Game.Tag2, "jin")
+
+        // then
+        assertThat(tekken8Character).isEqualTo(jin)
+        assertThat(tag2Character).isEqualTo(tag2Jin)
+    }
+
+    @Test
+    fun `an alias query ignores other games`() = runTest {
+        // given
+        val database = TestWikiDatabase()
+        database.save(armorKing)
+
+        // when
+        val tekken8Character = database.characterAdapter.getCharacter(Game.Tekken8, "ak")
+        val tag2Character = database.characterAdapter.getCharacter(Game.Tag2, "ak")
+
+        // then
+        assertThat(tekken8Character).isEqualTo(armorKing)
+        assertThat(tag2Character).isNull()
     }
 
     @Test

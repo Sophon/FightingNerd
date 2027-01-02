@@ -75,8 +75,9 @@ CREATE TABLE character_alias (
 ```
 
 ### Model
-- match is exact (equality) on natural ID or alias, so the lookup is done in SQL - `LoadCharacterPort.get(query): Character?` over `selectNaturalKeyByQuery`
-- by ID - `LoadCharacterPort.get(characterId): Character?` over `selectByNaturalId`
+- match is exact (equality) on natural ID or alias, so the lookup is done in SQL - `GetCharacterPort.getCharacter(game, query): Character?` over `selectNaturalIdByQuery`
+  - one query per enabled game, in config order - games share characters, so the first enabled game wins
+- by ID - `GetCharacterPort.getCharacter(characterId): Character?` over `selectByNaturalId`
 - lowercase normalization of display name, aliases and query input
 
 ## Move
