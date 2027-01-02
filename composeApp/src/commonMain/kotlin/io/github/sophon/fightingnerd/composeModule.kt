@@ -30,6 +30,7 @@ import io.github.sophon.fightingnerd.app.outPort.CharacterPort
 import io.github.sophon.fightingnerd.app.outPort.LastUpdatePort
 import io.github.sophon.fightingnerd.app.outPort.LastSeenReleasePort
 import io.github.sophon.fightingnerd.app.outPort.MediaPort
+import io.github.sophon.fightingnerd.app.outPort.MoveCountPort
 import io.github.sophon.fightingnerd.app.outPort.MoveFilterPort
 import io.github.sophon.fightingnerd.app.outPort.MoveGroupPort
 import io.github.sophon.fightingnerd.app.outPort.MovePort
@@ -213,6 +214,7 @@ internal fun composeModule() = module {
         bind<AvailableWikisPort>()
         bind<CharacterPort>()
         bind<MovePort>()
+        bind<MoveCountPort>()
         bind<MoveFilterPort>()
         bind<MoveGroupPort>()
         bind<LastUpdatePort>()
