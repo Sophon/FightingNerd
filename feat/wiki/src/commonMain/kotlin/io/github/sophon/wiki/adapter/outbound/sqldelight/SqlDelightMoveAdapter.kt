@@ -42,6 +42,7 @@ internal class SqlDelightMoveAdapter(
             emitAll(database.moveQueries.selectByCharacter(game = characterId.game.id, natural_id = characterId.naturalId).asFlow())
         }
             .map { loadMoveList(characterId) }
+            .distinctUntilChanged()
             .flowOn(Dispatchers.IO)
         return flow
     }

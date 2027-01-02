@@ -6,10 +6,14 @@ import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
 import assertk.assertions.isNull
 import io.github.sophon.wiki.model.Game
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Instant
 
 internal class SqlDelightMoveAdapterTest {
@@ -25,6 +29,26 @@ internal class SqlDelightMoveAdapterTest {
         // then
         val moveList = database.moveAdapter.subscribe(jin.id).first()
         assertThat(moveList).isEqualTo(expected)
+    }
+
+    @Test
+    fun `saving another character's moves doesn't re-emit the move list`() = runTest {
+        // given
+        val database = TestWikiDatabase()
+        database.save(jin, listOf(demonsPaw))
+        database.save(asuka)
+
+        database.moveAdapter.subscribe(jin.id).test {
+            awaitItem()
+
+            // when
+            database.save(asuka, listOf(spinningSidekick))
+            // real time - the reload runs on IO, which the test scheduler doesn't wait for
+            withContext(Dispatchers.Default) { delay(500.milliseconds) }
+
+            // then
+            expectNoEvents()
+        }
     }
 
     @Test
